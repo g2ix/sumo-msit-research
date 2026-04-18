@@ -1,0 +1,61 @@
+Project: talamban_sim — SUMO microsimulation, Banilad-Talamban corridor, Cebu City
+Python 3.11 | React 18 TypeScript | SUMO 1.26.0
+
+ARCHITECTURE RULES:
+- All config reads from config/corridor_config.json — never hardcode values
+- All SUMO asset files use dot notation: map.net.xml, bus_stop.add.xml, detector.add.xml, taz_gate.add.xml, vtypes.add.xml
+- Every Python module has a CLI entry point for standalone manual testing
+- Full type hints on all functions — no exceptions
+- Pydantic v2 for all config/data models
+- TraCI calls always wrapped in try/except with meaningful error messages
+- Never import from a module that does not exist yet
+
+SUMO RULES:
+- step_length is per-scenario from scenario JSON — never a global default
+- Always check traci.simulation.getMinExpectedNumber() > 0 before vehicle queries
+- Route file covers ALL 7 time bands at absolute departure times (t=0–82800)
+- SUMO begin/end in sumocfg enforces scenario isolation — not the route file
+- KPI collection only after kpi_collection_begin — warmup data excluded
+- Sublane model enabled for mixed traffic (motorcycles share lane width with cars)
+
+VEHICLE RULES:
+- puv_bus: stochastic_stop_probability=1.0 — bus stops only, no mid-block stops
+- puv_traditional/puv_modern: eligible for PuvStopManager mid-block stops
+- veh_passenger, veh_motorcycle, veh_bicycle, veh_coaster, veh_cargo_van: no stops
+- _inner vtype variants (higher sigma/impatience) represent inner-lane-preferring PUVs
+
+BUS STOP RULES:
+- bus_stop.add.xml is AUTHORITATIVE for stop lane/position — config edge values are docs only
+- bs_8 (USC Gate Bunzel A): conditional, active 21600–72000, lane 539763476#1_0
+- bs_14 (USC Gate Bunzel C): conditional_dual, primary 0–21600 and 72000–82800, overflow during school hours
+- get_stops_for_band(route_id, band_id) is single source of truth for stop lists
+- FixedTimeController uses STATIC XML stops only — no runtime stop switching (intentional baseline)
+- ActuatedGapOutController manages bs_8/bs_14 switching via TraCI
+
+DETECTOR RULES:
+- Aggregate E2 detectors (e2_usc_1_a_left, etc.) used by ActuatedGapOut for gap-out control
+- Per-vtype E2 detectors (e2_usc_1_a_left_car, _moto, _puv) are passive — read by KpiCollector only
+- All 15 E1 and 28 E2 detector IDs must match detector.add.xml exactly
+
+TAZ RULES:
+- taz_4 (USC entry): sink_only during peak_1, campus_balance tracks entries for exit generation
+- taz_5 (USC exit): source_only during peak_2 16:00–20:00, linked to taz_4 campus_balance
+- taz_3 (UV Gullas): separate school, inactive outside school hours
+- School TAZ active window: 21600–72000 (06:00–20:00)
+
+PEDESTRIAN CROSSING (USC Gate area):
+- Crossing defined as  element in map.net.xml (Approach A — SUMO native)
+- TraCI observes crossing events via traci.person.getStage() — does not control them
+- Vehicle yielding at crossing is handled automatically by SUMO
+- Crossing delays appear in AVD KPI naturally
+
+NO DOCKER — native execution only
+- Backend: uvicorn on port 8000
+- Frontend: vite dev on port 5173
+- Makefile targets for all operations
+
+Key interfaces — never change without updating all dependents:
+- ConfigParser.get_stops_for_band(route_id, band_id) -> list[str]
+- BaseController.step(sim_time: float) -> list[ControllerResult]
+- KpiCollector.to_dataframe() column names
+- RunResult SQLModel table columns
