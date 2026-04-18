@@ -1,3 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Scaffold placeholder — replace with real TAZ / gate definitions -->
-<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd"/>
+
+<!-- generated on 2026-04-15T08:47:02.387901+08:00 by Eclipse SUMO netedit 1.26.0
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <!-- TAZs -->
+    <taz id="taz_0" shape="1300.57,718.04 1295.91,700.62 1300.69,699.41 1305.16,716.89 1300.51,718.04 1300.57,718.04" color="red">
+        <tazSink id="1472074768" weight="1.00"/>
+        <tazSource id="34233959#4" weight="1.00"/>
+        <tazSink id="34233959#4" weight="1.00"/>
+    </taz>
+    <taz id="taz_1" shape="1374.18,648.12 1368.18,630.55 1373.75,628.73 1379.53,646.40 1374.07,648.22 1374.18,648.12" color="red">
+        <tazSource id="-137631289" weight="1.00"/>
+        <tazSink id="-137631289" weight="1.00"/>
+        <tazSource id="137631289" weight="1.00"/>
+        <tazSink id="137631289" weight="1.00"/>
+    </taz>
+    <taz id="taz_10" shape="1520.98,1561.67 1531.40,1571.41 1535.49,1567.42 1524.59,1557.58 1520.59,1561.48 1520.89,1561.67 1520.98,1561.67" color="red">
+        <tazSource id="-959692369#0" weight="1.00"/>
+        <tazSink id="959692369#0" weight="1.00"/>
+    </taz>
+    <taz id="taz_11" shape="1518.69,1654.66 1515.62,1639.22 1522.34,1637.93 1525.52,1653.48 1518.45,1654.54 1518.69,1654.66" color="red">
+        <tazSource id="-1472052226#0" weight="1.00"/>
+        <tazSink id="93289829" weight="1.00"/>
+    </taz>
+    <taz id="taz_12" shape="1840.09,1477.41 1855.74,1463.21 1849.06,1456.11 1832.78,1470.31 1840.29,1477.41 1840.09,1477.41" color="red">
+        <tazSource id="-95910733#0" weight="1.00"/>
+        <tazSink id="95910733#0" weight="1.00"/>
+    </taz>
+    <taz id="taz_13" shape="1481.44,1097.47 1474.14,1077.64 1483.32,1074.72 1490.84,1094.55 1481.03,1097.05 1481.44,1097.47" color="red">
+        <tazSource id="-95910737#0" weight="1.00"/>
+        <tazSink id="95910737#0" weight="1.00"/>
+    </taz>
+    <taz id="taz_14" shape="1938.31,1334.74 1970.98,1297.60 1952.19,1282.39 1920.41,1318.63 1938.31,1334.74" color="red">
+        <tazSource id="-93415259#0" weight="1.00"/>
+        <tazSink id="93415259#0" weight="1.00"/>
+    </taz>
+    <taz id="taz_15" shape="1695.36,1818.44 1730.31,1808.11 1725.39,1788.91 1689.94,1800.72 1695.85,1818.94 1695.36,1818.44" color="red">
+        <tazSource id="-93289841#0" weight="1.00"/>
+        <tazSink id="1315889488" weight="1.00"/>
+    </taz>
+    <taz id="taz_16" shape="1450.59,1970.59 1442.83,1931.39 1459.84,1930.28 1467.60,1968.00 1450.22,1971.33 1450.59,1970.59" color="red">
+        <tazSource id="668588596#1" weight="1.00"/>
+        <tazSink id="93415267" weight="1.00"/>
+    </taz>
+    <taz id="taz_2" shape="1366.65,531.11 1362.00,504.37 1369.76,502.99 1374.59,529.73 1366.48,531.11 1366.65,531.11" color="red">
+        <tazSource id="1472074765" weight="1.00"/>
+        <tazSink id="1472074765" weight="1.00"/>
+        <tazSource id="34131203#3" weight="1.00"/>
+    </taz>
+    <taz id="taz_3" shape="1351.74,370.49 1342.88,332.59 1354.80,329.84 1363.36,368.05 1351.13,370.49 1351.74,370.49" color="red">
+        <tazSource id="-93827101#0" weight="1.00"/>
+        <tazSink id="-93827101#0" weight="1.00"/>
+        <tazSource id="1472074760" weight="1.00"/>
+        <tazSink id="1472074760" weight="1.00"/>
+    </taz>
+    <taz id="taz_4" shape="1384.05,1065.39 1377.28,1045.39 1382.66,1043.71 1389.59,1063.84 1384.05,1065.39" color="red">
+        <tazSink id="626932716#1" weight="1.00"/>
+    </taz>
+    <taz id="taz_5" shape="1344.72,797.82 1348.81,796.96 1351.17,806.68 1347.04,807.68 1344.67,797.73 1344.72,797.82" color="red">
+        <tazSource id="539763083#2" weight="1.00"/>
+    </taz>
+    <taz id="taz_6" shape="1393.88,813.63 1390.27,800.38 1396.21,798.83 1399.62,811.97 1393.59,813.53 1393.88,813.63" color="red">
+        <tazSource id="-138533723#0" weight="1.00"/>
+        <tazSink id="1472066137" weight="1.00"/>
+    </taz>
+    <taz id="taz_7" shape="1411.03,1218.10 1420.75,1230.28 1425.94,1226.52 1415.83,1214.60 1410.90,1218.10 1411.03,1218.10" color="red">
+        <tazSource id="-676726424" weight="1.00"/>
+        <tazSink id="-676726424" weight="1.00"/>
+        <tazSource id="38192163" weight="1.00"/>
+        <tazSink id="38192163" weight="1.00"/>
+    </taz>
+    <taz id="taz_8" shape="1546.49,1250.29 1534.51,1234.04 1541.78,1229.05 1553.47,1245.73 1546.20,1250.15 1546.49,1250.29" color="red">
+        <tazSource id="-93289821#0" weight="1.00"/>
+        <tazSink id="93289821#0" weight="1.00"/>
+    </taz>
+    <taz id="taz_9" shape="1467.61,1356.11 1482.72,1354.82 1482.15,1348.12 1467.33,1349.40 1467.75,1356.39 1467.61,1356.11" color="red">
+        <tazSource id="-93289824" weight="1.00"/>
+        <tazSink id="93289823#1" weight="1.00"/>
+    </taz>
+</additional>

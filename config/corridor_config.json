@@ -1,3 +1,2014 @@
 {
-  "_comment": "Scaffold placeholder — replace with full corridor configuration per project rules."
+  "_schema_version": "3.0",
+  "_file": "config/corridor_config.json",
+  "_notes": [
+    "Master config for talamban_sim. Single source of truth.",
+    "Replaces: puv_profile.json, routes_master.json, routes.txt, macro_zones.json.",
+    "Separate files: config/demand/[scenario].json (volumes per scenario),",
+    "  config/scenarios/[scenario].json (SUMO window params),",
+    "  config/stochastic_stops.json (runtime mid-block stop behavior).",
+    "All time values in seconds from simulation midnight (t=0 = 00:00:00).",
+    "FILL = value you must supply.",
+    "Variables prefixed with $ are cross-referenced within this file."
+  ],
+  "seed": 42,
+  "time_windows": {
+    "_notes": [
+      "Precise second-based operational windows independent of band boundaries.",
+      "Used by TraCI controllers, TAZ state machine, and person demand generator.",
+      "All values adjustable \u2014 these are the primary tuning parameters for school behavior."
+    ],
+    "simulation_start": 0,
+    "simulation_end": 82800,
+    "school": {
+      "gates_open": 21600,
+      "gates_close": 72000,
+      "bs8_accessible_start": 21600,
+      "bs8_accessible_end": 72000,
+      "morning_arrival_start": 23401,
+      "morning_arrival_end": 30600,
+      "dismissal_start": 57601,
+      "dismissal_end": 68400,
+      "notes": "gates_open=06:00, gates_close=20:00. bs8 follows same window. Morning arrival=peak_1. Dismissal=peak_2 through 19:00."
+    },
+    "turn_restrictions": {
+      "usc_right_turn_only": {
+        "edge_from": "539763083#2",
+        "edge_to": "-39819194#36_2",
+        "restriction": "right_turn_only",
+        "active_start": 59400,
+        "active_end": 68400,
+        "notes": "16:30-19:00. Outside this window left turn is permitted. TraCI enforces via lane access."
+      }
+    },
+    "taz_transitions": {
+      "campus_source_handoff": {
+        "taz_primary": "taz_4",
+        "taz_secondary": "taz_5",
+        "taz_5_source_closes": 72000,
+        "taz_4_takes_over": 72000,
+        "notes": "taz_5 closes as source at 20:00. taz_4 absorbs residual after that."
+      }
+    }
+  },
+  "time_bands": {
+    "offpeak_1": {
+      "begin": 0,
+      "end": 18000,
+      "period": "morning",
+      "level": "off_peak",
+      "wall_clock": "00:00-05:00",
+      "step_length": 1.0,
+      "school_open": false
+    },
+    "normal_1": {
+      "begin": 18001,
+      "end": 23400,
+      "period": "morning",
+      "level": "normal",
+      "wall_clock": "05:00-06:30",
+      "step_length": 0.5,
+      "school_open": true
+    },
+    "peak_1": {
+      "begin": 23401,
+      "end": 30600,
+      "period": "morning",
+      "level": "peak",
+      "wall_clock": "06:30-08:30",
+      "step_length": 0.1,
+      "school_open": true
+    },
+    "normal_2": {
+      "begin": 30601,
+      "end": 43200,
+      "period": "morning",
+      "level": "normal",
+      "wall_clock": "08:30-12:00",
+      "step_length": 0.5,
+      "school_open": true
+    },
+    "normal_3": {
+      "begin": 43201,
+      "end": 57600,
+      "period": "afternoon",
+      "level": "normal",
+      "wall_clock": "12:00-16:00",
+      "step_length": 0.5,
+      "school_open": true
+    },
+    "peak_2": {
+      "begin": 57601,
+      "end": 64800,
+      "period": "evening",
+      "level": "peak",
+      "wall_clock": "16:00-18:00",
+      "step_length": 0.1,
+      "school_open": true
+    },
+    "offpeak_2": {
+      "begin": 64801,
+      "end": 82800,
+      "period": "evening",
+      "level": "off_peak",
+      "wall_clock": "18:00-23:00",
+      "step_length": 1.0,
+      "school_open": false
+    }
+  },
+  "vehicle_types": {
+    "puv_traditional": {
+      "sigma": 0.7,
+      "impatience": 0.7,
+      "dwell_seconds": [
+        10,
+        20
+      ],
+      "stochastic_stop_probability": 0.7,
+      "length": 6.0,
+      "min_gap": 1.0,
+      "accel": 1.2,
+      "decel": 3.0,
+      "max_speed": 13.89,
+      "vclass": "taxi",
+      "pcu": 2.0,
+      "demand_share_pct": 12
+    },
+    "puv_modern": {
+      "sigma": 0.5,
+      "impatience": 0.6,
+      "dwell_seconds": [
+        12,
+        20
+      ],
+      "stochastic_stop_probability": 0.85,
+      "length": 6.0,
+      "min_gap": 1.0,
+      "accel": 1.5,
+      "decel": 3.5,
+      "max_speed": 15.28,
+      "vclass": "taxi",
+      "pcu": 2.0,
+      "demand_share_pct": 12
+    },
+    "puv_bus": {
+      "sigma": 0.3,
+      "impatience": 0.4,
+      "dwell_seconds": [
+        18,
+        28
+      ],
+      "stochastic_stop_probability": 1.0,
+      "length": 10.0,
+      "min_gap": 2.0,
+      "accel": 1.0,
+      "decel": 3.0,
+      "max_speed": 12.5,
+      "vclass": "bus",
+      "pcu": 2.5,
+      "demand_share_pct": 5
+    },
+    "veh_passenger": {
+      "sigma": 0.5,
+      "impatience": 0.5,
+      "dwell_seconds": [
+        0,
+        0
+      ],
+      "stochastic_stop_probability": 0.0,
+      "length": 4.5,
+      "min_gap": 2.5,
+      "accel": 2.6,
+      "decel": 4.5,
+      "max_speed": 16.67,
+      "vclass": "passenger",
+      "pcu": 1.0,
+      "demand_share_pct": 45
+    },
+    "veh_motorcycle": {
+      "sigma": 0.9,
+      "impatience": 0.8,
+      "dwell_seconds": [
+        0,
+        0
+      ],
+      "stochastic_stop_probability": 0.0,
+      "length": 2.2,
+      "min_gap": 0.5,
+      "accel": 3.5,
+      "decel": 4.5,
+      "max_speed": 16.67,
+      "vclass": "motorcycle",
+      "pcu": 0.5,
+      "demand_share_pct": 35
+    },
+    "veh_bicycle": {
+      "sigma": 0.7,
+      "impatience": 0.3,
+      "dwell_seconds": [
+        0,
+        0
+      ],
+      "stochastic_stop_probability": 0.0,
+      "length": 1.8,
+      "min_gap": 0.5,
+      "accel": 1.5,
+      "decel": 3.0,
+      "max_speed": 5.56,
+      "vclass": "bicycle",
+      "pcu": 0.25,
+      "demand_share_pct": 3
+    },
+    "veh_coaster": {
+      "sigma": 0.6,
+      "impatience": 0.5,
+      "dwell_seconds": [
+        0,
+        0
+      ],
+      "stochastic_stop_probability": 0.0,
+      "length": 7.5,
+      "min_gap": 1.5,
+      "accel": 1.4,
+      "decel": 3.5,
+      "max_speed": 13.89,
+      "vclass": "bus",
+      "pcu": 1.5,
+      "demand_share_pct": 0
+    },
+    "veh_cargo_van": {
+      "sigma": 0.5,
+      "impatience": 0.4,
+      "dwell_seconds": [
+        0,
+        0
+      ],
+      "stochastic_stop_probability": 0.0,
+      "length": 5.5,
+      "min_gap": 2.0,
+      "accel": 1.8,
+      "decel": 4.0,
+      "max_speed": 13.89,
+      "vclass": "delivery",
+      "pcu": 1.5,
+      "demand_share_pct": 0
+    }
+  },
+  "vtype_variants": {
+    "puv_traditional_inner": {
+      "based_on": "puv_traditional",
+      "sigma": 0.8,
+      "impatience": 0.75
+    },
+    "puv_modern_inner": {
+      "based_on": "puv_modern",
+      "sigma": 0.55,
+      "impatience": 0.65
+    },
+    "puv_bus_inner": {
+      "based_on": "puv_bus",
+      "sigma": 0.35,
+      "impatience": 0.45
+    }
+  },
+  "bus_stops": {
+    "_notes": "active_start/active_end in seconds. Overrides band-based logic where precision needed.",
+    "bs_0": {
+      "edge": "1472049211#3",
+      "lane": 1,
+      "position": 76.19,
+      "length": 10.0,
+      "friendly_name": "Silver Hills",
+      "stop_type": "primary",
+      "active_start": 0,
+      "active_end": 82800
+    },
+    "bs_1": {
+      "edge": "-1472049211#8",
+      "lane": 1,
+      "position": 13.62,
+      "length": 6.65,
+      "friendly_name": "Piazza Elesia",
+      "stop_type": "primary",
+      "active_start": 0,
+      "active_end": 82800
+    },
+    "bs_2": {
+      "edge": "39819194#3",
+      "lane": 1,
+      "position": 11.72,
+      "length": 10.0,
+      "friendly_name": "Petron - Cabangcalan",
+      "stop_type": "primary",
+      "active_start": 0,
+      "active_end": 82800
+    },
+    "bs_3": {
+      "edge": "-39819194#4",
+      "lane": 1,
+      "position": 6.78,
+      "length": 10.0,
+      "friendly_name": "JMart - Cabangcalan",
+      "stop_type": "primary",
+      "active_start": 0,
+      "active_end": 82800
+    },
+    "bs_4": {
+      "edge": "39819194#10",
+      "lane": 0,
+      "position": 50,
+      "length": 20,
+      "friendly_name": "Nasipit Rd. Intersection",
+      "stop_type": "primary",
+      "active_start": 0,
+      "active_end": 82800
+    },
+    "bs_5": {
+      "edge": "-39819194#18",
+      "lane": 1,
+      "position": 6.48,
+      "length": 10.0,
+      "friendly_name": "EV English Academy",
+      "stop_type": "primary",
+      "active_start": 0,
+      "active_end": 82800
+    },
+    "bs_6": {
+      "edge": "39819194#25",
+      "lane": 1,
+      "position": 5.58,
+      "length": 10.0,
+      "friendly_name": "Family Park",
+      "stop_type": "primary",
+      "active_start": 0,
+      "active_end": 82800
+    },
+    "bs_7": {
+      "edge": "-39819194#26",
+      "lane": 1,
+      "position": 4.7,
+      "length": 9.39,
+      "friendly_name": "RD Pawnshop",
+      "stop_type": "primary",
+      "active_start": 0,
+      "active_end": 82800
+    },
+    "bs_8": {
+      "edge": "539763476#1",
+      "lane": 0,
+      "position": 47.29,
+      "length": 8.44,
+      "friendly_name": "USC Gate (Bunzel A)",
+      "stop_type": "conditional",
+      "active_start": 21600,
+      "active_end": 72000,
+      "inactive_reason": "Outside school hours 06:00-20:00",
+      "overflow_to": "bs_14",
+      "overflow_trigger": "queue_length",
+      "overflow_threshold": 3,
+      "traci_managed": true,
+      "notes": "Lane 1 = inner lane. TraCI deactivates outside active window. bs_14 is primary outside window."
+    },
+    "bs_9": {
+      "edge": "-39819194#36",
+      "lane": 1,
+      "position": 18.9,
+      "length": 10.0,
+      "friendly_name": "USC Gate (Bunzel B)",
+      "stop_type": "primary",
+      "active_start": 0,
+      "active_end": 82800
+    },
+    "bs_10": {
+      "edge": "1472066136#2",
+      "lane": 1,
+      "position": 2.61,
+      "length": 5.22,
+      "friendly_name": "Rosedalle",
+      "stop_type": "primary",
+      "active_start": 0,
+      "active_end": 82800
+    },
+    "bs_11": {
+      "edge": "-1472066136#6",
+      "lane": 1,
+      "position": 3.31,
+      "length": 6.61,
+      "friendly_name": "Little India",
+      "stop_type": "primary",
+      "active_start": 0,
+      "active_end": 82800
+    },
+    "bs_12": {
+      "edge": "-1472066136#13",
+      "lane": 1,
+      "position": 7.54,
+      "length": 9.93,
+      "friendly_name": "St. Nino Village",
+      "stop_type": "primary",
+      "active_start": 0,
+      "active_end": 82800
+    },
+    "bs_13": {
+      "edge": "1472066136#22",
+      "lane": 1,
+      "position": 4.53,
+      "length": 9.05,
+      "friendly_name": "UV Gullas College",
+      "stop_type": "primary",
+      "active_start": 0,
+      "active_end": 82800
+    },
+    "bs_14": {
+      "edge": "39819194#35",
+      "lane": 1,
+      "position": 38.41,
+      "length": 10.0,
+      "friendly_name": "USC Gate (Bunzel C)",
+      "stop_type": "conditional_dual",
+      "primary_window": {
+        "start": 0,
+        "end": 21600,
+        "notes": "00:00-06:00 primary"
+      },
+      "primary_window_2": {
+        "start": 72000,
+        "end": 82800,
+        "notes": "20:00-23:00 primary"
+      },
+      "overflow_window": {
+        "start": 21600,
+        "end": 72000,
+        "notes": "06:00-20:00 overflow for bs_8"
+      },
+      "overflow_for": "bs_8",
+      "overflow_threshold": 3,
+      "traci_managed": true,
+      "notes": "Lane 0 = outer lane. Primary when school closed. Overflow for bs_8 when school open."
+    }
+  },
+  "macro_zones": {
+    "talamban": {
+      "label": "Talamban Terminal Area",
+      "corridor_edges": [
+        "1472049211#0",
+        "1472049211#1",
+        "1472049211#3",
+        "1472049211#7",
+        "1472049211#8",
+        "1472049211#9",
+        "1472049211#10",
+        "1472049211#11",
+        "1472049211#12"
+      ],
+      "entry_edge_southbound": "1472049211#0",
+      "exit_edge_northbound": "-1472049211#0",
+      "taz_ids": [
+        "taz_16"
+      ]
+    },
+    "center": {
+      "label": "City Center / Lahug Area",
+      "corridor_edges": [
+        "1472066136#0",
+        "1472066136#1",
+        "1472066136#2",
+        "1472066136#3",
+        "1472066136#4",
+        "1472066136#6",
+        "1472066136#7",
+        "1472066136#9",
+        "1472066136#10",
+        "1472066136#11",
+        "1472066136#12",
+        "1472066136#13",
+        "1472066136#15",
+        "1472066136#16",
+        "1472066136#17",
+        "1472066136#19",
+        "1472066136#20",
+        "1472066136#22"
+      ],
+      "entry_edge_northbound": "1472066136#22",
+      "exit_edge_southbound": "-1472066136#22",
+      "taz_ids": [
+        "taz_0",
+        "taz_1",
+        "taz_2",
+        "taz_3",
+        "taz_6",
+        "taz_7",
+        "taz_8",
+        "taz_9",
+        "taz_10",
+        "taz_11",
+        "taz_13"
+      ]
+    },
+    "mandaue": {
+      "label": "Mandaue / Cabangcalan Area",
+      "corridor_edges": [
+        "363679482#0",
+        "363679482#1",
+        "363679482#2",
+        "363679482#3",
+        "363679482#4",
+        "363679482#5",
+        "363679482#6",
+        "363679482#9",
+        "363679482#10",
+        "363679482#11",
+        "363679482#12",
+        "363679482#13"
+      ],
+      "entry_edge": "363679482#13",
+      "exit_edge": "-363679482#12",
+      "taz_ids": [
+        "taz_12",
+        "taz_14",
+        "taz_15"
+      ]
+    },
+    "usc_campus": {
+      "label": "USC Talamban Campus Zone",
+      "corridor_edges": [],
+      "corridor_edges_note": "Not used \u2014 campus accessed via fixed_edges routes. Boundaries defined by taz_4/taz_5 source/sink edges.",
+      "taz_ids": [
+        "taz_4",
+        "taz_5"
+      ],
+      "notes": "taz_4 = campus entry and parking. taz_5 = dismissal exit zone."
+    }
+  },
+  "vss_bottlenecks": {
+    "vss_bottleneck_talamban_in": {
+      "edge": "-1472049211#0",
+      "to_junction": "1095977913",
+      "direction": "inbound",
+      "description": "Talamban corridor entry"
+    },
+    "vss_bottleneck_mandaue_out": {
+      "edge": "363679482#13",
+      "to_junction": "5864663409",
+      "direction": "outbound",
+      "description": "Mandaue branch exit"
+    },
+    "vss_bottleneck_center_out": {
+      "edge": "1472066136#22",
+      "to_junction": "13524951139",
+      "direction": "outbound",
+      "description": "City center exit"
+    }
+  },
+  "traffic_controls": {
+    "_notes": [
+      "TraCI-enforced access restrictions and turn controls.",
+      "All active_start/active_end in seconds.",
+      "type=lane_access: restricts which vtypes can use the lane.",
+      "type=turn_restriction: blocks or permits specific turning movements."
+    ],
+    "usc_right_turn_only_peak2": {
+      "type": "turn_restriction",
+      "description": "Right turn only from USC exit during dismissal peak",
+      "edge_from": "539763083#2",
+      "edge_to_blocked": "-39819194#36_2",
+      "edge_to_allowed": "1472066136#0",
+      "restriction": "right_turn_only",
+      "active_start": 59400,
+      "active_end": 68400,
+      "active_wall_clock": "16:30-19:00",
+      "enforce_vtypes": [
+        "veh_passenger",
+        "veh_motorcycle",
+        "veh_coaster",
+        "veh_cargo_van"
+      ],
+      "traci_method": "traci.lane.setAllowed",
+      "notes": "TraCI removes left-turn permission at active_start, restores at active_end."
+    },
+    "usc_campus_inbound_lane": {
+      "type": "lane_access",
+      "description": "Left lane for USC campus inbound during school hours",
+      "edge": "-39819194#29",
+      "lane_index": 2,
+      "allowed_vtypes": [
+        "veh_passenger",
+        "veh_motorcycle",
+        "veh_coaster"
+      ],
+      "active_start": 23401,
+      "active_end": 57600,
+      "active_wall_clock": "06:30-16:00",
+      "notes": "Lane 2 of -39819194#29 leads to 1380229377 into taz_4."
+    },
+    "usc_dropoff_lane": {
+      "type": "lane_access",
+      "description": "Drop-off lane to bs_8 via 1519100542",
+      "edge": "1519100542",
+      "lane_index": 2,
+      "allowed_vtypes": [
+        "veh_passenger",
+        "veh_coaster"
+      ],
+      "active_start": 21600,
+      "active_end": 72000,
+      "active_wall_clock": "06:00-20:00",
+      "notes": "Lane 2 of 1519100542 routes to 539763476#1 for bs_8 drop-off."
+    }
+  },
+  "taz_state_machine": {
+    "_notes": [
+      "Defines how TAZ source/sink availability changes over simulation time.",
+      "TraCI reads this at startup and schedules state transitions.",
+      "mode = source_only | sink_only | both | inactive",
+      "campus_balance: TraCI counts taz_4 entries during morning_arrival,",
+      "  uses that count \u00d7 exit_ratio to set combined taz_4+taz_5 exits during dismissal."
+    ],
+    "taz_0": {
+      "label": "Talamban Residential / Terminal",
+      "default_mode": "both",
+      "transitions": []
+    },
+    "taz_1": {
+      "label": "Residential Zone 1",
+      "default_mode": "both",
+      "transitions": []
+    },
+    "taz_2": {
+      "label": "Residential Zone 2",
+      "default_mode": "both",
+      "transitions": []
+    },
+    "taz_3": {
+      "label": "UV Gullas College",
+      "default_mode": "inactive",
+      "transitions": [
+        {
+          "at_second": 0,
+          "mode": "inactive",
+          "notes": "Inactive before school opens"
+        },
+        {
+          "at_second": 23401,
+          "mode": "sink_only",
+          "notes": "peak_1 \u2014 vehicles arriving at campus"
+        },
+        {
+          "at_second": 30601,
+          "mode": "both",
+          "notes": "normal_2 \u2014 movement both ways"
+        },
+        {
+          "at_second": 64801,
+          "mode": "inactive",
+          "notes": "offpeak_2 \u2014 school closed"
+        }
+      ]
+    },
+    "taz_4": {
+      "label": "USC Campus Entry / Parking",
+      "default_mode": "inactive",
+      "transitions": [
+        {
+          "at_second": 0,
+          "mode": "inactive",
+          "notes": "Campus closed"
+        },
+        {
+          "at_second": 23401,
+          "mode": "sink_only",
+          "notes": "peak_1 \u2014 vehicles entering campus"
+        },
+        {
+          "at_second": 30601,
+          "mode": "both",
+          "notes": "normal_2 \u2014 residual arrivals + early departures"
+        },
+        {
+          "at_second": 57601,
+          "mode": "source_only",
+          "notes": "peak_2 \u2014 taz_5 handles main exit, taz_4 handles residual"
+        },
+        {
+          "at_second": 72000,
+          "mode": "source_only",
+          "notes": "After 20:00 \u2014 taz_5 closes, taz_4 absorbs all residual"
+        },
+        {
+          "at_second": 75600,
+          "mode": "inactive",
+          "notes": "21:00 \u2014 campus fully closed"
+        }
+      ],
+      "campus_balance": {
+        "enabled": true,
+        "mode": "demand_driven",
+        "count_entries_window": {
+          "start": 23401,
+          "end": 30600
+        },
+        "generate_exits_window": {
+          "start": 57601,
+          "end": 68400
+        },
+        "exit_ratio": 0.85,
+        "notes": "TraCI counts taz_4 entries during peak_1. Combined taz_4+taz_5 exits = entries \u00d7 0.85 during peak_2. 15% assumed parked overnight.",
+        "fallback_mode": "fixed_values",
+        "fallback_ref": "turning_movement_demand.campus_outbound_to_center and campus_outbound_to_talamban fallback values"
+      }
+    },
+    "taz_5": {
+      "label": "USC Campus Exit / Dismissal Zone",
+      "default_mode": "inactive",
+      "transitions": [
+        {
+          "at_second": 0,
+          "mode": "inactive",
+          "notes": "Campus closed"
+        },
+        {
+          "at_second": 57601,
+          "mode": "source_only",
+          "notes": "peak_2 \u2014 main dismissal exit source"
+        },
+        {
+          "at_second": 72000,
+          "mode": "inactive",
+          "notes": "20:00 \u2014 taz_5 closes, taz_4 absorbs residual"
+        }
+      ],
+      "linked_to": "taz_4",
+      "link_type": "campus_balance",
+      "notes": "Primary dismissal exit. Volume from taz_4 campus_balance counter."
+    },
+    "taz_6": {
+      "label": "Residential near Center",
+      "default_mode": "both",
+      "transitions": []
+    },
+    "taz_7": {
+      "label": "Workplace Zone",
+      "default_mode": "both",
+      "transitions": [
+        {
+          "at_second": 0,
+          "mode": "sink_only",
+          "notes": "Pre-dawn \u2014 only early workers arriving"
+        },
+        {
+          "at_second": 18001,
+          "mode": "both",
+          "notes": "normal_1 \u2014 workers arrive and some leave"
+        }
+      ]
+    },
+    "taz_8": {
+      "label": "Residential",
+      "default_mode": "both",
+      "transitions": []
+    },
+    "taz_9": {
+      "label": "Residential",
+      "default_mode": "both",
+      "transitions": []
+    },
+    "taz_10": {
+      "label": "Residential",
+      "default_mode": "both",
+      "transitions": []
+    },
+    "taz_11": {
+      "label": "Residential",
+      "default_mode": "both",
+      "transitions": []
+    },
+    "taz_12": {
+      "label": "Residential",
+      "default_mode": "both",
+      "transitions": []
+    },
+    "taz_13": {
+      "label": "Residential",
+      "default_mode": "both",
+      "transitions": []
+    },
+    "taz_14": {
+      "label": "Residential",
+      "default_mode": "both",
+      "transitions": []
+    },
+    "taz_15": {
+      "label": "Workplace",
+      "default_mode": "both",
+      "transitions": []
+    },
+    "taz_16": {
+      "label": "Residential",
+      "default_mode": "both",
+      "transitions": []
+    }
+  },
+  "puv_routes": {
+    "talamban_to_center": {
+      "label": "City Bound Route",
+      "direction": "southbound",
+      "from_zone": "talamban",
+      "to_zone": "center",
+      "status": "active",
+      "eligible_vtypes": [
+        "puv_traditional",
+        "puv_traditional_inner",
+        "puv_modern",
+        "puv_modern_inner",
+        "puv_bus"
+      ],
+      "keep_first_last_stops": false,
+      "stochastic_stop_probability_multiplier": 0.75,
+      "vtype_variant_mix": {
+        "puv_traditional": {
+          "variant": "puv_traditional_inner",
+          "share": 0.9
+        },
+        "puv_modern": {
+          "variant": "puv_modern_inner",
+          "share": 0.9
+        },
+        "puv_bus": {
+          "variant": "puv_bus_inner",
+          "share": 0.9
+        }
+      },
+      "edges": [
+        "1472049211#0",
+        "1472049211#1",
+        "1472049211#3",
+        "1472049211#7",
+        "1472049211#8",
+        "1472049211#9",
+        "1472049211#10",
+        "1472049211#11",
+        "1472049211#12",
+        "39819194#2",
+        "39819194#3",
+        "39819194#4",
+        "39819194#6",
+        "39819194#7",
+        "39819194#8",
+        "39819194#9",
+        "39819194#10",
+        "39819194#11",
+        "39819194#12",
+        "39819194#13",
+        "39819194#14",
+        "39819194#15",
+        "39819194#17",
+        "39819194#18",
+        "39819194#21",
+        "39819194#22",
+        "39819194#25",
+        "39819194#26",
+        "39819194#27",
+        "39819194#28",
+        "39819194#29",
+        "39819194#30",
+        "39819194#32",
+        "39819194#33",
+        "39819194#34",
+        "539763476#1",
+        "539763476#2",
+        "539763476#3",
+        "39819194#35",
+        "39819194#36",
+        "39819194#38",
+        "1472066136#0",
+        "1472066136#1",
+        "1472066136#2",
+        "1472066136#3",
+        "1472066136#4",
+        "1472066136#6",
+        "1472066136#7",
+        "1472066136#9",
+        "1472066136#10",
+        "1472066136#11",
+        "1472066136#12",
+        "1472066136#13",
+        "1472066136#15",
+        "1472066136#16",
+        "1472066136#17",
+        "1472066136#19",
+        "1472066136#20",
+        "1472066136#22"
+      ],
+      "stop_schedule": {
+        "offpeak_1": [
+          "bs_0",
+          "bs_2",
+          "bs_4",
+          "bs_6",
+          "bs_14",
+          "bs_10",
+          "bs_13"
+        ],
+        "normal_1": [
+          "bs_0",
+          "bs_2",
+          "bs_4",
+          "bs_6",
+          "bs_8",
+          "bs_10",
+          "bs_13"
+        ],
+        "peak_1": [
+          "bs_0",
+          "bs_2",
+          "bs_4",
+          "bs_6",
+          "bs_8",
+          "bs_10",
+          "bs_13"
+        ],
+        "normal_2": [
+          "bs_0",
+          "bs_2",
+          "bs_4",
+          "bs_6",
+          "bs_8",
+          "bs_10",
+          "bs_13"
+        ],
+        "normal_3": [
+          "bs_0",
+          "bs_2",
+          "bs_4",
+          "bs_6",
+          "bs_8",
+          "bs_10",
+          "bs_13"
+        ],
+        "peak_2": [
+          "bs_0",
+          "bs_2",
+          "bs_4",
+          "bs_6",
+          "bs_8",
+          "bs_10",
+          "bs_13"
+        ],
+        "offpeak_2": [
+          "bs_0",
+          "bs_2",
+          "bs_4",
+          "bs_6",
+          "bs_14",
+          "bs_10",
+          "bs_13"
+        ]
+      },
+      "overflow_rules": {
+        "bs_8": {
+          "overflow_stop": "bs_14",
+          "trigger": "queue_length",
+          "threshold": 3,
+          "active_window": {
+            "start": 21600,
+            "end": 72000
+          }
+        }
+      },
+      "frequency_per_hour": {
+        "offpeak_1": {
+          "puv_modern": 2,
+          "puv_traditional": 5,
+          "puv_bus": 0
+        },
+        "normal_1": {
+          "puv_modern": 20,
+          "puv_traditional": 20,
+          "puv_bus": 0
+        },
+        "peak_1": {
+          "puv_modern": 35,
+          "puv_traditional": 25,
+          "puv_bus": 0
+        },
+        "normal_2": {
+          "puv_modern": 60,
+          "puv_traditional": 40,
+          "puv_bus": 0
+        },
+        "normal_3": {
+          "puv_modern": 40,
+          "puv_traditional": 30,
+          "puv_bus": 0
+        },
+        "peak_2": {
+          "puv_modern": 35,
+          "puv_traditional": 25,
+          "puv_bus": 0
+        },
+        "offpeak_2": {
+          "puv_modern": 4,
+          "puv_traditional": 6,
+          "puv_bus": 0
+        }
+      }
+    },
+    "center_to_talamban": {
+      "label": "North Bound Route (Talamban)",
+      "direction": "northbound",
+      "from_zone": "center",
+      "to_zone": "talamban",
+      "status": "active",
+      "eligible_vtypes": [
+        "puv_traditional",
+        "puv_traditional_inner",
+        "puv_modern",
+        "puv_modern_inner"
+      ],
+      "prepend_edges": [
+        "-1472066136#22"
+      ],
+      "keep_first_last_stops": false,
+      "stochastic_stop_probability_multiplier": 0.75,
+      "vtype_variant_mix": {
+        "puv_traditional": {
+          "variant": "puv_traditional_inner",
+          "share": 0.9
+        },
+        "puv_modern": {
+          "variant": "puv_modern_inner",
+          "share": 0.9
+        }
+      },
+      "edges": [
+        "-1472066136#20",
+        "-1472066136#19",
+        "-1472066136#17",
+        "-1472066136#16",
+        "-1472066136#15",
+        "-1472066136#13",
+        "-1472066136#12",
+        "-1472066136#11",
+        "-1472066136#10",
+        "-1472066136#9",
+        "-1472066136#7",
+        "-1472066136#6",
+        "-1472066136#4",
+        "-1472066136#3",
+        "-1472066136#2",
+        "-1472066136#1",
+        "-1472066136#0",
+        "-39819194#38",
+        "-39819194#36",
+        "1519100542",
+        "-39819194#34",
+        "-39819194#33",
+        "-39819194#32",
+        "-39819194#30",
+        "-39819194#29",
+        "-39819194#28",
+        "-39819194#27",
+        "-39819194#26",
+        "-39819194#25",
+        "-39819194#22",
+        "-39819194#21",
+        "-39819194#18",
+        "-39819194#17",
+        "-39819194#15",
+        "-39819194#14",
+        "-39819194#13",
+        "-39819194#12",
+        "-39819194#11",
+        "-39819194#10",
+        "-39819194#9",
+        "-39819194#8",
+        "-39819194#7",
+        "-39819194#6",
+        "-39819194#4",
+        "-39819194#3",
+        "-39819194#2",
+        "-39819194#0",
+        "-1472049211#11",
+        "-1472049211#10",
+        "-1472049211#9",
+        "-1472049211#8",
+        "-1472049211#7",
+        "-1472049211#3",
+        "-1472049211#1"
+      ],
+      "bus_stops": [
+        "bs_12",
+        "bs_11",
+        "bs_9",
+        "bs_7",
+        "bs_5",
+        "bs_3",
+        "bs_1"
+      ],
+      "frequency_per_hour": {
+        "offpeak_1": {
+          "puv_modern": 2,
+          "puv_traditional": 5,
+          "puv_bus": 0
+        },
+        "normal_1": {
+          "puv_modern": 20,
+          "puv_traditional": 20,
+          "puv_bus": 0
+        },
+        "peak_1": {
+          "puv_modern": 35,
+          "puv_traditional": 25,
+          "puv_bus": 0
+        },
+        "normal_2": {
+          "puv_modern": 60,
+          "puv_traditional": 40,
+          "puv_bus": 0
+        },
+        "normal_3": {
+          "puv_modern": 40,
+          "puv_traditional": 30,
+          "puv_bus": 0
+        },
+        "peak_2": {
+          "puv_modern": 60,
+          "puv_traditional": 40,
+          "puv_bus": 0
+        },
+        "offpeak_2": {
+          "puv_modern": 4,
+          "puv_traditional": 6,
+          "puv_bus": 0
+        }
+      }
+    },
+    "center_to_mandaue": {
+      "label": "North Bound Route (Cabangcalan)",
+      "direction": "northbound_mandaue",
+      "from_zone": "center",
+      "to_zone": "mandaue",
+      "status": "active",
+      "eligible_vtypes": [
+        "puv_bus"
+      ],
+      "prepend_edges": [
+        "-1472066136#22"
+      ],
+      "append_edges": [
+        "363679482#13"
+      ],
+      "edges": [
+        "-1472066136#20",
+        "-1472066136#19",
+        "-1472066136#17",
+        "-1472066136#16",
+        "-1472066136#15",
+        "-1472066136#13",
+        "-1472066136#12",
+        "-1472066136#11",
+        "-1472066136#10",
+        "-1472066136#9",
+        "-1472066136#7",
+        "-1472066136#6",
+        "-1472066136#4",
+        "-1472066136#3",
+        "-1472066136#2",
+        "-1472066136#1",
+        "-1472066136#0",
+        "-39819194#38",
+        "-39819194#36",
+        "1519100542",
+        "-39819194#34",
+        "-39819194#33",
+        "-39819194#32",
+        "-39819194#30",
+        "-39819194#29",
+        "-39819194#28",
+        "-39819194#27",
+        "-39819194#26",
+        "-39819194#25",
+        "-39819194#22",
+        "-39819194#21",
+        "-39819194#18",
+        "-39819194#17",
+        "-39819194#15",
+        "-39819194#14",
+        "-39819194#13",
+        "-39819194#12",
+        "-39819194#11",
+        "-39819194#10",
+        "-39819194#9",
+        "-39819194#8",
+        "-39819194#7",
+        "-39819194#6",
+        "-39819194#4",
+        "-39819194#3",
+        "-39819194#2",
+        "32744073",
+        "363679482#0",
+        "363679482#1",
+        "363679482#2",
+        "363679482#3",
+        "363679482#4",
+        "363679482#5",
+        "363679482#6",
+        "363679482#9",
+        "363679482#10",
+        "363679482#11",
+        "363679482#12"
+      ],
+      "bus_stops": [
+        "bs_12",
+        "bs_11",
+        "bs_9",
+        "bs_7",
+        "bs_5"
+      ],
+      "frequency_per_hour": {
+        "offpeak_1": {
+          "puv_bus": 0
+        },
+        "normal_1": {
+          "puv_bus": 1
+        },
+        "peak_1": {
+          "puv_bus": 4
+        },
+        "normal_2": {
+          "puv_bus": 1
+        },
+        "normal_3": {
+          "puv_bus": 1
+        },
+        "peak_2": {
+          "puv_bus": 4
+        },
+        "offpeak_2": {
+          "puv_bus": 0
+        }
+      }
+    },
+    "mandaue_to_center": {
+      "label": "Center Bound Route (via Cabangcalan)",
+      "direction": "southbound_from_mandaue",
+      "from_zone": "mandaue",
+      "to_zone": "center",
+      "status": "active",
+      "eligible_vtypes": [
+        "puv_bus"
+      ],
+      "append_edges": [
+        "1472066136#22"
+      ],
+      "edges": [
+        "-363679482#12",
+        "-363679482#11",
+        "-363679482#10",
+        "-363679482#9",
+        "-363679482#6",
+        "-363679482#5",
+        "-363679482#4",
+        "-363679482#3",
+        "-363679482#2",
+        "-363679482#1",
+        "-363679482#0",
+        "-32744073",
+        "39819194#2",
+        "39819194#3",
+        "39819194#4",
+        "39819194#6",
+        "39819194#7",
+        "39819194#8",
+        "39819194#9",
+        "39819194#10",
+        "39819194#11",
+        "39819194#12",
+        "39819194#13",
+        "39819194#14",
+        "39819194#15",
+        "39819194#17",
+        "39819194#18",
+        "39819194#21",
+        "39819194#22",
+        "39819194#25",
+        "39819194#26",
+        "39819194#27",
+        "39819194#28",
+        "39819194#29",
+        "39819194#30",
+        "39819194#32",
+        "39819194#33",
+        "39819194#34",
+        "39819194#35",
+        "39819194#36",
+        "39819194#38",
+        "1472066136#0",
+        "1472066136#1",
+        "1472066136#2",
+        "1472066136#3",
+        "1472066136#4",
+        "1472066136#6",
+        "1472066136#7",
+        "1472066136#9",
+        "1472066136#10",
+        "1472066136#11",
+        "1472066136#12",
+        "1472066136#13",
+        "1472066136#15",
+        "1472066136#16",
+        "1472066136#17",
+        "1472066136#19",
+        "1472066136#20",
+        "1472066136#22"
+      ],
+      "stop_schedule": {
+        "offpeak_1": [
+          "bs_2",
+          "bs_4",
+          "bs_6",
+          "bs_14",
+          "bs_10",
+          "bs_13"
+        ],
+        "normal_1": [
+          "bs_2",
+          "bs_4",
+          "bs_6",
+          "bs_14",
+          "bs_10",
+          "bs_13"
+        ],
+        "peak_1": [
+          "bs_2",
+          "bs_4",
+          "bs_6",
+          "bs_14",
+          "bs_10",
+          "bs_13"
+        ],
+        "normal_2": [
+          "bs_2",
+          "bs_4",
+          "bs_6",
+          "bs_14",
+          "bs_10",
+          "bs_13"
+        ],
+        "normal_3": [
+          "bs_2",
+          "bs_4",
+          "bs_6",
+          "bs_14",
+          "bs_10",
+          "bs_13"
+        ],
+        "peak_2": [
+          "bs_2",
+          "bs_4",
+          "bs_6",
+          "bs_14",
+          "bs_10",
+          "bs_13"
+        ],
+        "offpeak_2": [
+          "bs_2",
+          "bs_4",
+          "bs_6",
+          "bs_14",
+          "bs_10",
+          "bs_13"
+        ]
+      },
+      "frequency_per_hour": {
+        "offpeak_1": {
+          "puv_bus": 0
+        },
+        "normal_1": {
+          "puv_bus": 1
+        },
+        "peak_1": {
+          "puv_bus": 4
+        },
+        "normal_2": {
+          "puv_bus": 1
+        },
+        "normal_3": {
+          "puv_bus": 1
+        },
+        "peak_2": {
+          "puv_bus": 4
+        },
+        "offpeak_2": {
+          "puv_bus": 0
+        }
+      }
+    },
+    "talamban_to_mandaue": {
+      "label": "South Bound Route (via Cabangcalan)",
+      "direction": "southbound_to_mandaue",
+      "from_zone": "talamban",
+      "to_zone": "mandaue",
+      "status": "placeholder",
+      "eligible_vtypes": [
+        "puv_bus"
+      ],
+      "edges": [
+        "1472049211#0",
+        "1472049211#1",
+        "1472049211#3",
+        "1472049211#7",
+        "1472049211#8",
+        "1472049211#9",
+        "1472049211#10",
+        "1472049211#11",
+        "1472049211#12",
+        "32744073",
+        "363679482#0",
+        "363679482#1",
+        "363679482#2",
+        "363679482#3",
+        "363679482#4",
+        "363679482#5",
+        "363679482#6",
+        "363679482#9",
+        "363679482#10",
+        "363679482#11",
+        "363679482#12"
+      ],
+      "bus_stops": [
+        "bs_0"
+      ],
+      "notes": "No frequency scheduled. Placeholder \u2014 activate when scheduled.",
+      "frequency_per_hour": {
+        "offpeak_1": {
+          "puv_bus": 0
+        },
+        "normal_1": {
+          "puv_bus": 0
+        },
+        "peak_1": {
+          "puv_bus": 0
+        },
+        "normal_2": {
+          "puv_bus": 0
+        },
+        "normal_3": {
+          "puv_bus": 0
+        },
+        "peak_2": {
+          "puv_bus": 0
+        },
+        "offpeak_2": {
+          "puv_bus": 0
+        }
+      }
+    },
+    "mandaue_to_talamban": {
+      "label": "North Bound Route (via Cabangcalan)",
+      "direction": "northbound_from_mandaue",
+      "from_zone": "mandaue",
+      "to_zone": "talamban",
+      "status": "placeholder",
+      "eligible_vtypes": [
+        "puv_bus"
+      ],
+      "edges": [
+        "-363679482#12",
+        "-363679482#11",
+        "-363679482#10",
+        "-363679482#9",
+        "-363679482#6",
+        "-363679482#5",
+        "-363679482#4",
+        "-363679482#3",
+        "-363679482#2",
+        "-363679482#1",
+        "-363679482#0",
+        "-32744073",
+        "-39819194#0",
+        "-1472049211#11",
+        "-1472049211#10",
+        "-1472049211#9",
+        "-1472049211#8",
+        "-1472049211#7",
+        "-1472049211#3",
+        "-1472049211#1"
+      ],
+      "bus_stops": [
+        "bs_1"
+      ],
+      "notes": "No frequency scheduled. Placeholder \u2014 activate when scheduled.",
+      "frequency_per_hour": {
+        "offpeak_1": {
+          "puv_bus": 0
+        },
+        "normal_1": {
+          "puv_bus": 0
+        },
+        "peak_1": {
+          "puv_bus": 0
+        },
+        "normal_2": {
+          "puv_bus": 0
+        },
+        "normal_3": {
+          "puv_bus": 0
+        },
+        "peak_2": {
+          "puv_bus": 0
+        },
+        "offpeak_2": {
+          "puv_bus": 0
+        }
+      }
+    }
+  },
+  "private_routes": {
+    "corridor_main": [
+      {
+        "id": "priv_talamban_to_center",
+        "from_zone": "talamban",
+        "to_zone": "center",
+        "routing": "edge",
+        "from_edge": "1472049211#0",
+        "to_edge": "1472066136#22",
+        "eligible_vtypes": [
+          "veh_passenger",
+          "veh_motorcycle",
+          "veh_bicycle",
+          "veh_coaster",
+          "veh_cargo_van"
+        ],
+        "demand_source": {
+          "type": "flows_main_corridors",
+          "corridor_id": "talamban_to_center"
+        }
+      },
+      {
+        "id": "priv_center_to_talamban",
+        "from_zone": "center",
+        "to_zone": "talamban",
+        "routing": "edge",
+        "from_edge": "-1472066136#22",
+        "to_edge": "-1472049211#0",
+        "eligible_vtypes": [
+          "veh_passenger",
+          "veh_motorcycle",
+          "veh_bicycle",
+          "veh_coaster",
+          "veh_cargo_van"
+        ],
+        "demand_source": {
+          "type": "flows_main_corridors",
+          "corridor_id": "center_to_talamban"
+        }
+      },
+      {
+        "id": "priv_talamban_to_mandaue",
+        "from_zone": "talamban",
+        "to_zone": "mandaue",
+        "routing": "edge",
+        "from_edge": "1472049211#0",
+        "to_edge": "363679482#13",
+        "eligible_vtypes": [
+          "veh_passenger",
+          "veh_motorcycle",
+          "veh_coaster",
+          "veh_cargo_van"
+        ],
+        "demand_source": {
+          "type": "flows_main_corridors",
+          "corridor_id": "talamban_to_mandaue"
+        }
+      },
+      {
+        "id": "priv_mandaue_to_talamban",
+        "from_zone": "mandaue",
+        "to_zone": "talamban",
+        "routing": "edge",
+        "from_edge": "-363679482#12",
+        "to_edge": "-1472049211#0",
+        "eligible_vtypes": [
+          "veh_passenger",
+          "veh_motorcycle",
+          "veh_coaster",
+          "veh_cargo_van"
+        ],
+        "demand_source": {
+          "type": "flows_main_corridors",
+          "corridor_id": "mandaue_to_talamban"
+        }
+      },
+      {
+        "id": "priv_center_to_mandaue",
+        "from_zone": "center",
+        "to_zone": "mandaue",
+        "routing": "edge",
+        "from_edge": "-1472066136#22",
+        "to_edge": "363679482#13",
+        "eligible_vtypes": [
+          "veh_passenger",
+          "veh_motorcycle",
+          "veh_cargo_van"
+        ],
+        "demand_source": {
+          "type": "flows_main_corridors",
+          "corridor_id": "center_to_mandaue"
+        }
+      },
+      {
+        "id": "priv_mandaue_to_center",
+        "from_zone": "mandaue",
+        "to_zone": "center",
+        "routing": "edge",
+        "from_edge": "-363679482#12",
+        "to_edge": "1472066136#22",
+        "eligible_vtypes": [
+          "veh_passenger",
+          "veh_motorcycle",
+          "veh_cargo_van"
+        ],
+        "demand_source": {
+          "type": "flows_main_corridors",
+          "corridor_id": "mandaue_to_center"
+        }
+      }
+    ],
+    "taz_micro": {
+      "_notes": "DemandParser generates from macro_composition percentage rules in demand JSONs.",
+      "demand_source": {
+        "type": "macro_composition",
+        "base_ref": "demand_json#/macro_composition/base_private_total_for_percent_rules",
+        "rules_ref": "demand_json#/macro_composition/rules",
+        "taz_zones_ref": "demand_json#/taz_zones",
+        "eligible_vtypes": [
+          "veh_passenger",
+          "veh_motorcycle"
+        ],
+        "vtype_split_ratio": {
+          "veh_passenger": 0.526,
+          "veh_motorcycle": 0.474
+        },
+        "rounding": "stochastic",
+        "seed": 42,
+        "notes": "Split from base_private_total: 300 passenger / 570 = 0.526, 270 motorcycle / 570 = 0.474"
+      }
+    },
+    "campus_routes": {
+      "_notes": [
+        "Fixed-edge routes for school zone vehicles.",
+        "Volumes from turning_movement_demand section.",
+        "TraCI enforces time windows from traffic_controls section.",
+        "campus_balance in taz_state_machine controls peak_2 exit volumes."
+      ],
+      "campus_inbound_via_left_turn": {
+        "id": "campus_inbound_left",
+        "label": "USC Campus Inbound \u2014 Left turn from corridor into campus",
+        "routing": "fixed_edges",
+        "approach_edge": "-39819194#29",
+        "approach_lane": 2,
+        "edges": [
+          "-39819194#29",
+          "1380229377",
+          "626932716#1"
+        ],
+        "sink_taz": "taz_4",
+        "eligible_vtypes": [
+          "veh_passenger",
+          "veh_coaster",
+          "veh_motorcycle"
+        ],
+        "active_window": {
+          "start": 23401,
+          "end": 57600
+        },
+        "active_bands": [
+          "peak_1",
+          "normal_2",
+          "normal_3"
+        ],
+        "peak_band": "peak_1",
+        "notes": "Primary campus arrival. Peak_1 highest demand. Lane 2 of -39819194#29."
+      },
+      "dropoff_via_bs8": {
+        "id": "dropoff_bs8",
+        "label": "USC Drop-off \u2014 via 1519100542 to bs_8",
+        "routing": "fixed_edges",
+        "edges": [
+          "1519100542",
+          "539763476#1"
+        ],
+        "dropoff_stop": "bs_8",
+        "eligible_vtypes": [
+          "veh_passenger",
+          "veh_coaster"
+        ],
+        "active_window": {
+          "start": 21600,
+          "end": 72000
+        },
+        "active_bands": [
+          "normal_1",
+          "peak_1",
+          "normal_2",
+          "normal_3",
+          "peak_2"
+        ],
+        "notes": "Drop-off only \u2014 vehicle stops at bs_8 then continues. Lane 2 of 1519100542."
+      },
+      "campus_outbound_to_center": {
+        "id": "campus_outbound_right",
+        "label": "USC Campus Outbound \u2014 Right turn toward Center",
+        "routing": "fixed_edges",
+        "source_taz": "taz_5",
+        "edges": [
+          "539763083#2",
+          "1472066136#0"
+        ],
+        "eligible_vtypes": [
+          "veh_passenger",
+          "veh_coaster",
+          "veh_motorcycle"
+        ],
+        "active_window": {
+          "start": 57601,
+          "end": 72000
+        },
+        "active_bands": [
+          "peak_2"
+        ],
+        "notes": "Right turn always permitted. Vehicles heading toward city center."
+      },
+      "campus_outbound_to_talamban": {
+        "id": "campus_outbound_left",
+        "label": "USC Campus Outbound \u2014 Left turn toward Talamban",
+        "routing": "fixed_edges",
+        "source_taz": "taz_5",
+        "edges": [
+          "539763083#2",
+          "-39819194#36"
+        ],
+        "eligible_vtypes": [
+          "veh_passenger",
+          "veh_coaster",
+          "veh_motorcycle"
+        ],
+        "active_window": {
+          "start": 57601,
+          "end": 72000
+        },
+        "active_bands": [
+          "peak_2"
+        ],
+        "turn_restriction_ref": "traffic_controls.usc_right_turn_only_peak2",
+        "notes": "Left turn blocked 16:30-19:00 by TraCI. Available 16:00-16:30 and after 19:00."
+      }
+    },
+    "bicycle_derived": {
+      "_notes": "1% of total vehicles. DemandParser distributes stochastically across corridor flows.",
+      "demand_source": {
+        "type": "derived_vehicle_rules",
+        "rule_id": "bicycles",
+        "ref": "demand_json#/derived_vehicle_rules/bicycles"
+      }
+    }
+  },
+  "turning_movement_demand": {
+    "_notes": [
+      "Additional vehicle counts for fixed-edge turning movements.",
+      "Values are vehicles per hour on top of corridor flows.",
+      "campus_balance_driven=true means TraCI computes volume at runtime.",
+      "vehicles key contains vtype counts. notes key is documentation only."
+    ],
+    "campus_inbound_left": {
+      "demand_by_band": {
+        "normal_1": {
+          "vehicles": {
+            "veh_passenger": 60,
+            "veh_motorcycle": 100,
+            "veh_coaster": 5
+          },
+          "notes": "School opens \u2014 early arrivals"
+        },
+        "peak_1": {
+          "vehicles": {
+            "veh_passenger": 240,
+            "veh_motorcycle": 400,
+            "veh_coaster": 15
+          },
+          "notes": "Morning arrival surge"
+        },
+        "normal_2": {
+          "vehicles": {
+            "veh_passenger": 40,
+            "veh_motorcycle": 80,
+            "veh_coaster": 5
+          },
+          "notes": "Residual arrivals"
+        },
+        "normal_3": {
+          "vehicles": {
+            "veh_passenger": 40,
+            "veh_motorcycle": 80,
+            "veh_coaster": 5
+          },
+          "notes": "Minimal mid-afternoon"
+        },
+        "peak_2": {
+          "vehicles": {
+            "veh_passenger": 40,
+            "veh_motorcycle": 80,
+            "veh_coaster": 10
+          },
+          "notes": "Afternoon arrivals"
+        }
+      }
+    },
+    "dropoff_bs8": {
+      "demand_by_band": {
+        "normal_1": {
+          "vehicles": {
+            "veh_passenger": 5,
+            "veh_coaster": 0
+          },
+          "notes": "Early drop-off"
+        },
+        "peak_1": {
+          "vehicles": {
+            "veh_passenger": 40,
+            "veh_coaster": 0
+          },
+          "notes": "Highest drop-off"
+        },
+        "normal_2": {
+          "vehicles": {
+            "veh_passenger": 15,
+            "veh_coaster": 0
+          },
+          "notes": "Residual drop-off"
+        },
+        "normal_3": {
+          "vehicles": {
+            "veh_passenger": 15,
+            "veh_coaster": 0
+          },
+          "notes": "Residual drop-off"
+        },
+        "peak_2": {
+          "vehicles": {
+            "veh_passenger": 35,
+            "veh_coaster": 0
+          },
+          "notes": "Pick-up surge"
+        }
+      }
+    },
+    "campus_outbound_to_center": {
+      "campus_balance_driven": true,
+      "direction_share": 0.6,
+      "notes": "60% of dismissal vehicles head toward center (right turn). Volume from campus_balance counter.",
+      "fallback_demand_by_band": {
+        "peak_2": {
+          "vehicles": {
+            "veh_passenger": 300,
+            "veh_motorcycle": 240,
+            "veh_coaster": 18
+          },
+          "notes": "Used when campus_balance disabled"
+        }
+      }
+    },
+    "campus_outbound_to_talamban": {
+      "campus_balance_driven": true,
+      "direction_share": 0.4,
+      "notes": "40% of dismissal vehicles head toward Talamban (left turn, restricted 16:30-19:00). Volume from campus_balance counter.",
+      "fallback_demand_by_band": {
+        "peak_2": {
+          "vehicles": {
+            "veh_passenger": 200,
+            "veh_motorcycle": 160,
+            "veh_coaster": 12
+          },
+          "notes": "Used when campus_balance disabled"
+        }
+      }
+    }
+  },
+  "person_demand": {
+    "_notes": [
+      "Persons use SUMO personTrip with modes=public.",
+      "Boarding/alighting is SUMO-native \u2014 TraCI observes events, does not trigger them.",
+      "Departure times aligned with PUV arrival windows at each stop.",
+      "stop_availability read from bus_stops[*].active_start/active_end.",
+      "School TAZs generate person demand only during school active window.",
+      "TraCI counts boarding/alighting per stop per band for KPI collection.",
+      "Pedestrian crossing at bottleneck_junction managed by signal phase in all controllers."
+    ],
+    "modes": "public",
+    "depart_distribution": "stratified",
+    "depart_jitter_fraction": 0.15,
+    "persons_per_puv_trip": {
+      "puv_traditional": {
+        "mean": 8,
+        "std": 3
+      },
+      "puv_modern": {
+        "mean": 10,
+        "std": 3
+      },
+      "puv_bus": {
+        "mean": 30,
+        "std": 5
+      }
+    },
+    "alignment": {
+      "method": "frequency_proportional",
+      "jitter_seconds": 120,
+      "nearest_stop_method": "taz_to_stop_mapping",
+      "notes": "Person departures proportional to PUV frequency_per_hour per band. Each person departs within jitter_seconds of a scheduled PUV arrival at their nearest stop."
+    },
+    "taz_to_stop_mapping": {
+      "_notes": "Maps each TAZ to the nearest bus stop for person boarding.",
+      "taz_0": "bs_0",
+      "taz_1": "bs_1",
+      "taz_2": "bs_2",
+      "taz_3": "bs_13",
+      "taz_4": "bs_8",
+      "taz_5": "bs_8",
+      "taz_6": "bs_6",
+      "taz_7": "bs_10",
+      "taz_8": "bs_5",
+      "taz_9": "bs_6",
+      "taz_10": "bs_4",
+      "taz_11": "bs_2",
+      "taz_12": "bs_1",
+      "taz_13": "bs_1",
+      "taz_14": "bs_1",
+      "taz_15": "bs_10",
+      "taz_16": "bs_0"
+    },
+    "school_person_demand": {
+      "_notes": "Persons going to/from USC campus. Board at bs_8 or bs_14 depending on school hours.",
+      "active_window": {
+        "start": 21600,
+        "end": 72000
+      },
+      "arrival_peak": {
+        "start": 23401,
+        "end": 30600,
+        "band": "peak_1"
+      },
+      "dismissal_peak": {
+        "start": 57601,
+        "end": 68400,
+        "band": "peak_2"
+      },
+      "boarding_stop_school_hours": "bs_8",
+      "boarding_stop_offhours": "bs_14",
+      "alighting_destination_arrival": "taz_4",
+      "alighting_destination_dismissal": [
+        "taz_5",
+        "taz_0",
+        "taz_1",
+        "taz_6"
+      ]
+    },
+    "bottleneck_junction": {
+      "id": "cluster_1111307407_323632095",
+      "pedestrian_phase_managed_by": "all_controllers",
+      "notes": "All three algorithms include pedestrian phase in signal cycle. Walking areas w0-w2 may jam at high demand. Monitor via traci.junction.getWaitingTime."
+    },
+    "person_sources": {
+      "macro_zones": [
+        "talamban",
+        "center",
+        "mandaue"
+      ],
+      "taz_zones": [
+        "taz_0",
+        "taz_1",
+        "taz_2",
+        "taz_3",
+        "taz_4",
+        "taz_5",
+        "taz_6",
+        "taz_7",
+        "taz_8",
+        "taz_9",
+        "taz_10",
+        "taz_11",
+        "taz_12",
+        "taz_13",
+        "taz_14",
+        "taz_15",
+        "taz_16"
+      ],
+      "school_taz_active_window_only": [
+        "taz_3",
+        "taz_4",
+        "taz_5"
+      ]
+    }
+  }
 }

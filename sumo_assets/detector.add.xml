@@ -1,3 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Scaffold placeholder — replace with real detectors -->
-<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd"/>
+
+<!-- generated on 2026-04-17T12:23:29.000795+08:00 by Eclipse SUMO netedit 1.26.0
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <!-- Detectors -->
+    <inductionLoop id="e1_0" lane="1380229377_1" pos="4.63" period="300.00" file="e1_0.xml"/>
+    <inductionLoop id="e1_1" lane="39819194#34_1" pos="11.39" friendlyPos="1" period="300.00" file="e1_1.xml"/>
+    <!-- net: 539763476#3 has only lane _0 (length ~23 m); was #3_1 in older net -->
+    <inductionLoop id="e1_2" lane="539763476#3_0" pos="11.51" friendlyPos="1" period="300.00" file="e1_2.xml"/>
+    <inductionLoop id="e1_3" lane="1519100542_2" pos="55.26" period="300.00" file="e1_3.xml"/>
+    <inductionLoop id="e1_cab_a_left" lane="-32744073_2" pos="48.56" period="300.00" file="../output/e1_cab_a_left.xml"/>
+    <inductionLoop id="e1_cab_a_right" lane="-32744073_1" pos="48.28" period="300.00" file="../output/e1_cab_a_right.xml"/>
+    <inductionLoop id="e1_cab_b_left" lane="-39819194#2_2" pos="58.88" period="300.00" file="../output/e1_cab_b_left.xml"/>
+    <inductionLoop id="e1_cab_b_right" lane="-39819194#2_1" pos="58.89" period="300.00" file="../output/e1_cab_b_right.xml"/>
+    <inductionLoop id="e1_cab_c_left" lane="1472049211#12_2" pos="39.22" period="300.00" file="../output/e1_cab_c_left.xml"/>
+    <inductionLoop id="e1_cab_c_right" lane="1472049211#12_1" pos="39.32" period="300.00" file="../output/e1_cab_c_right.xml"/>
+    <inductionLoop id="e1_usc_1_a_left" lane="-39819194#29_2" pos="-10.00" period="1.00" file="../output/e1_usc_1_a_left.xml"/>
+    <inductionLoop id="e1_usc_1_a_right" lane="-39819194#29_1" pos="-10.00" period="1.00" file="../output/e1_usc_1_a_right.xml"/>
+    <inductionLoop id="e1_usc_1_d_left" lane="39819194#28_2" pos="-10.00" period="1.00" file="../output/e1_usc_1_d_left.xml"/>
+    <inductionLoop id="e1_usc_1_d_right" lane="39819194#28_1" pos="-10.00" period="1.00" file="../output/e1_usc_1_d_right.xml"/>
+    <inductionLoop id="e1_usc_1_e" lane="-626932716#0_1" pos="1.00" period="1.00" file="../output/e1_usc_1_e.xml"/>
+    <laneAreaDetector id="e2_1" lanes="39819194#32_1 39819194#33_1 39819194#34_1" pos="17.16" friendlyPos="1" period="300.00" file="e2_1.xml"/>
+    <laneAreaDetector id="e2_cab_a_left" lane="-32744073_2" pos="4.60" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_cab_a_left.xml"/>
+    <laneAreaDetector id="e2_cab_a_right" lane="-32744073_1" pos="5.43" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_cab_a_right.xml"/>
+    <laneAreaDetector id="e2_cab_b_left" lane="-39819194#2_2" pos="18.31" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_cab_b_left.xml"/>
+    <laneAreaDetector id="e2_cab_b_right" lane="-39819194#2_1" pos="18.20" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_cab_b_right.xml"/>
+    <laneAreaDetector id="e2_cab_c_left" lane="1472049211#12_2" pos="0.33" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_cab_c_left.xml"/>
+    <laneAreaDetector id="e2_cab_c_right" lane="1472049211#12_1" pos="0.53" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_cab_c_right.xml"/>
+    <laneAreaDetector id="e2_usc_1_a_left" lane="-39819194#29_2" pos="16.57" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_a_left.xml"/>
+    <laneAreaDetector id="e2_usc_1_a_left_bike" lane="-39819194#29_2" pos="16.57" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_a_left_bike.xml" vTypes="veh_bicycle"/>
+    <laneAreaDetector id="e2_usc_1_a_left_car" lane="-39819194#29_2" pos="16.57" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_a_left_car.xml" vTypes="veh_passenger"/>
+    <laneAreaDetector id="e2_usc_1_a_left_moto" lane="-39819194#29_2" pos="16.57" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_a_left_moto.xml" vTypes="veh_motorcycle"/>
+    <laneAreaDetector id="e2_usc_1_a_left_puv" lane="-39819194#29_2" pos="16.57" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_a_left_puv.xml" vTypes="puv_traditional puv_modern puv_bus puv_traditional_tal puv_modern_tal puv_bus_tal"/>
+    <laneAreaDetector id="e2_usc_1_a_right" lane="-39819194#29_1" pos="17.33" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_a_right.xml"/>
+    <laneAreaDetector id="e2_usc_1_a_right_bike" lane="-39819194#29_1" pos="17.33" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_a_right_bike.xml" vTypes="veh_bicycle"/>
+    <laneAreaDetector id="e2_usc_1_a_right_car" lane="-39819194#29_1" pos="17.33" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_a_right_car.xml" vTypes="veh_passenger"/>
+    <laneAreaDetector id="e2_usc_1_a_right_moto" lane="-39819194#29_1" pos="17.33" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_a_right_moto.xml" vTypes="veh_motorcycle"/>
+    <laneAreaDetector id="e2_usc_1_a_right_puv" lane="-39819194#29_1" pos="17.33" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_a_right_puv.xml" vTypes="puv_traditional puv_modern puv_bus puv_traditional_tal puv_modern_tal puv_bus_tal"/>
+    <laneAreaDetector id="e2_usc_1_d_left" lane="39819194#28_2" pos="3.66" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_d_left.xml"/>
+    <laneAreaDetector id="e2_usc_1_d_left_bike" lane="39819194#28_2" pos="3.66" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_d_left_bike.xml" vTypes="veh_bicycle"/>
+    <laneAreaDetector id="e2_usc_1_d_left_car" lane="39819194#28_2" pos="3.66" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_d_left_car.xml" vTypes="veh_passenger"/>
+    <laneAreaDetector id="e2_usc_1_d_left_moto" lane="39819194#28_2" pos="3.66" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_d_left_moto.xml" vTypes="veh_motorcycle"/>
+    <laneAreaDetector id="e2_usc_1_d_left_puv" lane="39819194#28_2" pos="3.66" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_d_left_puv.xml" vTypes="puv_traditional puv_modern puv_bus puv_traditional_tal puv_modern_tal puv_bus_tal"/>
+    <laneAreaDetector id="e2_usc_1_d_right" lane="39819194#28_1" pos="3.65" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_d_right.xml"/>
+    <laneAreaDetector id="e2_usc_1_d_right_bike" lane="39819194#28_1" pos="3.65" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_d_right_bike.xml" vTypes="veh_bicycle"/>
+    <laneAreaDetector id="e2_usc_1_d_right_car" lane="39819194#28_1" pos="3.65" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_d_right_car.xml" vTypes="veh_passenger"/>
+    <laneAreaDetector id="e2_usc_1_d_right_moto" lane="39819194#28_1" pos="3.65" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_d_right_moto.xml" vTypes="veh_motorcycle"/>
+    <laneAreaDetector id="e2_usc_1_d_right_puv" lane="39819194#28_1" pos="3.65" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_d_right_puv.xml" vTypes="puv_traditional puv_modern puv_bus puv_traditional_tal puv_modern_tal puv_bus_tal"/>
+    <laneAreaDetector id="e2_usc_2_a_left" lane="1519100542_2" pos="5.00" length="91.20" friendlyPos="1" period="300.00" file="e2_usc_2_a_left.xml"/>
+</additional>

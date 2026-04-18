@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -21,17 +22,53 @@ def _load_env() -> None:
     load_dotenv(env_path)
 
 
-def _sumo_home_bin_sumo() -> tuple[bool, Path | None, str]:
-    """Return whether SUMO_HOME is set and $SUMO_HOME/bin/sumo (or .exe) exists."""
+def _infer_sumo_home_from_binary(sumo_path: Path) -> Path | None:
+    """If sumo lives in …/bin/sumo(.exe), return the install root (parent of bin)."""
+    resolved = sumo_path.resolve()
+    if resolved.name.lower() not in ("sumo", "sumo.exe"):
+        return None
+    if resolved.parent.name.lower() != "bin":
+        return None
+    return resolved.parent.parent
+
+
+def _resolve_sumo_binary() -> tuple[bool, Path | None, str]:
+    """
+    Locate sumo: prefer SUMO_HOME/bin/sumo; else SUMO_BINARY on system PATH.
+
+    When found on PATH and SUMO_HOME is unset, set SUMO_HOME to the inferred install root
+    so other tools see a consistent layout.
+    """
     home = os.environ.get("SUMO_HOME", "").strip()
-    if not home:
-        return False, None, "SUMO_HOME is not set"
-    bin_dir = Path(home).expanduser() / "bin"
-    for name in ("sumo", "sumo.exe"):
-        candidate = bin_dir / name
-        if candidate.is_file():
-            return True, candidate, ""
-    return False, None, f"No sumo executable in {bin_dir}"
+    if home:
+        bin_dir = Path(home).expanduser() / "bin"
+        for name in ("sumo", "sumo.exe"):
+            candidate = bin_dir / name
+            if candidate.is_file():
+                return True, candidate, f"SUMO_HOME: {home}"
+        return False, None, f"SUMO_HOME set but no sumo in {bin_dir}"
+
+    binary_name = (os.environ.get("SUMO_BINARY") or "sumo").strip() or "sumo"
+    found = shutil.which(binary_name)
+    if not found:
+        return (
+            False,
+            None,
+            f"SUMO_HOME unset and {binary_name!r} not found on PATH",
+        )
+
+    p = Path(found)
+    if not p.is_file():
+        return False, None, f"Invalid path from which(): {found}"
+
+    inferred = _infer_sumo_home_from_binary(p)
+    if inferred is not None:
+        os.environ.setdefault("SUMO_HOME", str(inferred))
+        detail = f"PATH: {p} (SUMO_HOME={inferred})"
+    else:
+        detail = f"PATH: {p}"
+
+    return True, p, detail
 
 
 def _file_exists(rel: str) -> tuple[bool, str]:
@@ -96,15 +133,18 @@ def validate_environment() -> bool:
     """
     Verify SUMO layout, required assets, JSON configs, data dirs, and TraCI.
 
-    Loads config/.env via python-dotenv before reading SUMO_HOME.
+    Loads config/.env via python-dotenv (does not override existing env vars).
+    SUMO: SUMO_HOME/bin/sumo if SUMO_HOME is set; otherwise SUMO_BINARY on system PATH.
     Prints a PASS/FAIL table for each check.
     """
     _load_env()
 
     rows: list[tuple[str, bool, str]] = []
 
-    ok_home, sumo_bin, home_detail = _sumo_home_bin_sumo()
-    rows.append(("SUMO_HOME set and $SUMO_HOME/bin/sumo exists", ok_home, home_detail))
+    ok_sumo, sumo_bin, sumo_detail = _resolve_sumo_binary()
+    rows.append(
+        ("SUMO binary (SUMO_HOME/bin or PATH via SUMO_BINARY)", ok_sumo, sumo_detail),
+    )
 
     for label, rel in [
         ("sumo_assets/map.net.xml", "sumo_assets/map.net.xml"),
