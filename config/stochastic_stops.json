@@ -1,0 +1,23 @@
+{
+  "_notes": "PuvStopManager — mid-block unofficial PUV stops via TraCI",
+  "mechanism": "traci_insert_stop",
+  "check_interval_steps": 10,
+  "eligible_vtypes": ["puv_traditional","puv_modern","puv_traditional_inner","puv_modern_inner"],
+  "excluded_vtypes": ["puv_bus","puv_bus_inner","veh_passenger","veh_motorcycle","veh_bicycle","veh_coaster","veh_cargo_van"],
+  "stop_duration_range_seconds": [5, 15],
+  "min_speed_to_be_eligible_ms": 2.0,
+  "min_distance_from_junction_m": 20.0,
+  "min_distance_between_stops_m": 80.0,
+  "cooldown_after_busstop_seconds": 30,
+  "edge_blacklist": ["1472066136#22","-1472066136#22","363679482#13","-1472049211#0"],
+  "per_vtype_overrides": {
+    "puv_traditional":       {"probability": 0.70},
+    "puv_traditional_inner": {"probability": 0.70},
+    "puv_modern":            {"probability": 0.85},
+    "puv_modern_inner":      {"probability": 0.85}
+  },
+  "band_multipliers": {
+    "offpeak_1": 0.5, "normal_1": 1.0, "peak_1": 1.2,
+    "normal_2": 1.0, "normal_3": 0.9, "peak_2": 1.2, "offpeak_2": 0.6
+  }
+}
