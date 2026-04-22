@@ -1,0 +1,23 @@
+{
+  "id": "scenario_combined",
+  "label": "Full corridor — continuous (all bands)",
+  "run_mode": "continuous",
+  "time_band_id": null,
+  "sumo_begin": 0,
+  "sumo_end": 82800,
+  "kpi_collection_begin": 0,
+  "kpi_collection_end": 82800,
+  "warmup_duration": 0,
+  "warmup_source_band": null,
+  "step_length": 0.5,
+  "demand_multiplier": 1.0,
+  "seed_range_start": 42,
+  "seed_count": 30,
+  "active_routes": [
+    "talamban_to_center",
+    "center_to_talamban",
+    "center_to_mandaue",
+    "mandaue_to_center"
+  ],
+  "notes": "Full 23-hour run. All 7 bands sequential. School transitions occur. bs_8 activates at t=18001 deactivates at t=64801. NOT part of 630-run statistical dataset — face validity only."
+}

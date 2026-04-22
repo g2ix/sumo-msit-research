@@ -1,0 +1,23 @@
+{
+  "id": "base_normal_3",
+  "label": "Base — normal 3 (12:00–16:00)",
+  "run_mode": "isolated",
+  "time_band_id": "normal_3",
+  "sumo_begin": 42901,
+  "sumo_end": 57600,
+  "kpi_collection_begin": 43201,
+  "kpi_collection_end": 57600,
+  "warmup_duration": 300,
+  "warmup_source_band": "normal_2",
+  "step_length": 0.5,
+  "demand_multiplier": 1.0,
+  "seed_range_start": 42,
+  "seed_count": 30,
+  "active_routes": [
+    "talamban_to_center",
+    "center_to_talamban",
+    "center_to_mandaue",
+    "mandaue_to_center"
+  ],
+  "notes": "12:00-16:00. Pre-dismissal period. taz_3 both source and sink."
+}

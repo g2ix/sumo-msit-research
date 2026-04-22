@@ -560,6 +560,55 @@
       "description": "City center exit"
     }
   },
+  "bottleneck_corridor_vss": {
+    "_notes": [
+      "Baseline corridor choke: one variableSpeedSign per edge; speeds in km/h (SUMO uses m/s).",
+      "normal_1/2/3: 5 km/h; peak_1: 2 km/h; peak_2: 3 km/h; offpeak_1/offpeak_2 use default_speed_kmh.",
+      "Legacy vss_bottlenecks edges are merged so anchors stay in the same schedule.",
+      "Per-scenario toggle: config/scenarios/{id}.json enable_bottleneck_corridor_vss (default true). TraCI can later override speeds at runtime."
+    ],
+    "edges_by_direction": {
+      "to_center": [
+        "1472066136#22",
+        "1472066136#20",
+        "1472066136#19",
+        "1472066136#17",
+        "1472066136#16",
+        "1472066136#15",
+        "1472066136#13",
+        "1472066136#12",
+        "1472066136#11",
+        "1472066136#10",
+        "1472066136#9"
+      ],
+      "to_mandaue": [
+        "363679482#3",
+        "363679482#4",
+        "363679482#5",
+        "363679482#6",
+        "363679482#9",
+        "363679482#10",
+        "363679482#11",
+        "363679482#12",
+        "363679482#13"
+      ],
+      "to_talamban": [
+        "-1472049211#8",
+        "-1472049211#7",
+        "-1472049211#3",
+        "-1472049211#1",
+        "-1472049211#0"
+      ]
+    },
+    "speed_kmh_by_band": {
+      "normal_1": 5,
+      "normal_2": 5,
+      "normal_3": 5,
+      "peak_1": 2,
+      "peak_2": 2
+    },
+    "default_speed_kmh": 50
+  },
   "traffic_controls": {
     "_notes": [
       "TraCI-enforced access restrictions and turn controls.",
@@ -874,12 +923,66 @@
         "39819194#32",
         "39819194#33",
         "39819194#34",
+        "39819194#35",
+        "39819194#36",
+        "1472066136#0",
+        "1472066136#1",
+        "1472066136#2",
+        "1472066136#3",
+        "1472066136#4",
+        "1472066136#6",
+        "1472066136#7",
+        "1472066136#9",
+        "1472066136#10",
+        "1472066136#11",
+        "1472066136#12",
+        "1472066136#13",
+        "1472066136#15",
+        "1472066136#16",
+        "1472066136#17",
+        "1472066136#19",
+        "1472066136#20",
+        "1472066136#22"
+      ],
+      "edges_usc_gate": [
+        "1472049211#0",
+        "1472049211#1",
+        "1472049211#3",
+        "1472049211#7",
+        "1472049211#8",
+        "1472049211#9",
+        "1472049211#10",
+        "1472049211#11",
+        "1472049211#12",
+        "39819194#2",
+        "39819194#3",
+        "39819194#4",
+        "39819194#6",
+        "39819194#7",
+        "39819194#8",
+        "39819194#9",
+        "39819194#10",
+        "39819194#11",
+        "39819194#12",
+        "39819194#13",
+        "39819194#14",
+        "39819194#15",
+        "39819194#17",
+        "39819194#18",
+        "39819194#21",
+        "39819194#22",
+        "39819194#25",
+        "39819194#26",
+        "39819194#27",
+        "39819194#28",
+        "39819194#29",
+        "39819194#30",
+        "39819194#32",
+        "39819194#33",
+        "39819194#34",
         "539763476#1",
         "539763476#2",
         "539763476#3",
-        "39819194#35",
-        "39819194#36",
-        "39819194#38",
         "1472066136#0",
         "1472066136#1",
         "1472066136#2",
@@ -977,8 +1080,8 @@
       },
       "frequency_per_hour": {
         "offpeak_1": {
-          "puv_modern": 2,
-          "puv_traditional": 5,
+          "puv_modern": 3,
+          "puv_traditional": 6,
           "puv_bus": 0
         },
         "normal_1": {
@@ -1058,7 +1161,6 @@
         "-1472066136#2",
         "-1472066136#1",
         "-1472066136#0",
-        "-39819194#38",
         "-39819194#36",
         "1519100542",
         "-39819194#34",
@@ -1107,8 +1209,8 @@
       ],
       "frequency_per_hour": {
         "offpeak_1": {
-          "puv_modern": 2,
-          "puv_traditional": 5,
+          "puv_modern": 3,
+          "puv_traditional": 6,
           "puv_bus": 0
         },
         "normal_1": {
@@ -1176,7 +1278,6 @@
         "-1472066136#2",
         "-1472066136#1",
         "-1472066136#0",
-        "-39819194#38",
         "-39819194#36",
         "1519100542",
         "-39819194#34",
@@ -1302,7 +1403,67 @@
         "39819194#34",
         "39819194#35",
         "39819194#36",
-        "39819194#38",
+        "1472066136#0",
+        "1472066136#1",
+        "1472066136#2",
+        "1472066136#3",
+        "1472066136#4",
+        "1472066136#6",
+        "1472066136#7",
+        "1472066136#9",
+        "1472066136#10",
+        "1472066136#11",
+        "1472066136#12",
+        "1472066136#13",
+        "1472066136#15",
+        "1472066136#16",
+        "1472066136#17",
+        "1472066136#19",
+        "1472066136#20",
+        "1472066136#22"
+      ],
+      "edges_usc_gate": [
+        "-363679482#12",
+        "-363679482#11",
+        "-363679482#10",
+        "-363679482#9",
+        "-363679482#6",
+        "-363679482#5",
+        "-363679482#4",
+        "-363679482#3",
+        "-363679482#2",
+        "-363679482#1",
+        "-363679482#0",
+        "-32744073",
+        "39819194#2",
+        "39819194#3",
+        "39819194#4",
+        "39819194#6",
+        "39819194#7",
+        "39819194#8",
+        "39819194#9",
+        "39819194#10",
+        "39819194#11",
+        "39819194#12",
+        "39819194#13",
+        "39819194#14",
+        "39819194#15",
+        "39819194#17",
+        "39819194#18",
+        "39819194#21",
+        "39819194#22",
+        "39819194#25",
+        "39819194#26",
+        "39819194#27",
+        "39819194#28",
+        "39819194#29",
+        "39819194#30",
+        "39819194#32",
+        "39819194#33",
+        "39819194#34",
+        "539763476#1",
+        "539763476#2",
+        "539763476#3",
         "1472066136#0",
         "1472066136#1",
         "1472066136#2",
@@ -1604,9 +1765,8 @@
         "id": "priv_center_to_mandaue",
         "from_zone": "center",
         "to_zone": "mandaue",
-        "routing": "edge",
-        "from_edge": "-1472066136#22",
-        "to_edge": "363679482#13",
+        "routing": "fixed_edges",
+        "edges": ["-1472066136#22", "-1472066136#20", "-1472066136#19", "-1472066136#17", "-1472066136#16", "-1472066136#15", "-1472066136#13", "-1472066136#12", "-1472066136#11", "-1472066136#10", "-1472066136#9", "-1472066136#7", "-1472066136#6", "-1472066136#4", "-1472066136#3", "-1472066136#2", "-1472066136#1", "-1472066136#0", "-39819194#36", "1519100542", "-39819194#34", "-39819194#33", "-39819194#32", "-39819194#30", "-39819194#29", "-39819194#28", "-39819194#27", "-39819194#26", "-39819194#25", "-39819194#22", "-39819194#21", "-39819194#18", "-39819194#17", "-39819194#15", "-39819194#14", "-39819194#13", "-39819194#12", "-39819194#11", "-39819194#10", "-39819194#9", "-39819194#8", "-39819194#7", "-39819194#6", "-39819194#4", "-39819194#3", "-39819194#2", "32744073", "363679482#0", "363679482#1", "363679482#2", "363679482#3", "363679482#4", "363679482#5", "363679482#6", "363679482#9", "363679482#10", "363679482#11", "363679482#12", "363679482#13"],
         "eligible_vtypes": [
           "veh_passenger",
           "veh_motorcycle",
@@ -1621,9 +1781,8 @@
         "id": "priv_mandaue_to_center",
         "from_zone": "mandaue",
         "to_zone": "center",
-        "routing": "edge",
-        "from_edge": "-363679482#12",
-        "to_edge": "1472066136#22",
+        "routing": "fixed_edges",
+        "edges": ["-363679482#12", "-363679482#11", "-363679482#10", "-363679482#9", "-363679482#6", "-363679482#5", "-363679482#4", "-363679482#3", "-363679482#2", "-363679482#1", "-363679482#0", "-32744073", "39819194#2", "39819194#3", "39819194#4", "39819194#6", "39819194#7", "39819194#8", "39819194#9", "39819194#10", "39819194#11", "39819194#12", "39819194#13", "39819194#14", "39819194#15", "39819194#17", "39819194#18", "39819194#21", "39819194#22", "39819194#25", "39819194#26", "39819194#27", "39819194#28", "39819194#29", "39819194#30", "39819194#32", "39819194#33", "39819194#34", "39819194#35", "39819194#36", "1472066136#0", "1472066136#1", "1472066136#2", "1472066136#3", "1472066136#4", "1472066136#6", "1472066136#7", "1472066136#9", "1472066136#10", "1472066136#11", "1472066136#12", "1472066136#13", "1472066136#15", "1472066136#16", "1472066136#17", "1472066136#19", "1472066136#20", "1472066136#22"],
         "eligible_vtypes": [
           "veh_passenger",
           "veh_motorcycle",
@@ -1632,6 +1791,328 @@
         "demand_source": {
           "type": "flows_main_corridors",
           "corridor_id": "mandaue_to_center"
+        }
+      },
+      {
+        "id": "priv_talamban_to_taz_4",
+        "from_zone": "talamban",
+        "to_zone": "usc_campus",
+        "routing": "edge",
+        "from_edge": "1472049211#0",
+        "to_edge": "626932716#1",
+        "eligible_vtypes": [
+          "veh_passenger",
+          "veh_motorcycle",
+          "veh_coaster"
+        ],
+        "demand_source": {
+          "type": "volumes_by_band",
+          "notes": "Veh/h per band; horizon calibration 3600s. Dest taz_4 sink edge 626932716#1.",
+          "volumes_by_band": {
+            "offpeak_1": {
+              "veh_passenger": 5,
+              "veh_motorcycle": 5,
+              "veh_coaster": 1
+            },
+            "normal_1": {
+              "veh_passenger": 30,
+              "veh_motorcycle": 40,
+              "veh_coaster": 2
+            },
+            "peak_1": {
+              "veh_passenger": 100,
+              "veh_motorcycle": 60,
+              "veh_coaster": 10
+            },
+            "normal_2": {
+              "veh_passenger": 20,
+              "veh_motorcycle": 20,
+              "veh_coaster": 5
+            },
+            "normal_3": {
+              "veh_passenger": 20,
+              "veh_motorcycle": 20,
+              "veh_coaster": 5
+            },
+            "peak_2": {
+              "veh_passenger": 10,
+              "veh_motorcycle": 30,
+              "veh_coaster": 2
+            },
+            "offpeak_2": {
+              "veh_passenger": 5,
+              "veh_motorcycle": 5,
+              "veh_coaster": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "priv_mandaue_to_taz_4",
+        "from_zone": "mandaue",
+        "to_zone": "usc_campus",
+        "routing": "fixed_edges",
+        "edges": ["-363679482#12", "-363679482#11", "-363679482#10", "-363679482#9", "-363679482#6", "-363679482#5", "-363679482#4", "-363679482#3", "-363679482#2", "-363679482#1", "-363679482#0", "-32744073", "39819194#2", "39819194#3", "39819194#4", "39819194#6", "39819194#7", "39819194#8", "39819194#9", "39819194#10", "39819194#11", "39819194#12", "39819194#13", "39819194#14", "39819194#15", "39819194#17", "39819194#18", "39819194#21", "39819194#22", "39819194#25", "39819194#26", "39819194#27", "39819194#28", "1380229377", "626932716#1"],
+        "eligible_vtypes": [
+          "veh_passenger",
+          "veh_motorcycle",
+          "veh_coaster"
+        ],
+        "demand_source": {
+          "type": "volumes_by_band",
+          "notes": "Veh/h per band. Dest taz_4 sink edge 626932716#1.",
+          "volumes_by_band": {
+            "offpeak_1": {
+              "veh_passenger": 3,
+              "veh_motorcycle": 5,
+              "veh_coaster": 1
+            },
+            "normal_1": {
+              "veh_passenger": 40,
+              "veh_motorcycle": 30,
+              "veh_coaster": 2
+            },
+            "peak_1": {
+              "veh_passenger": 100,
+              "veh_motorcycle": 60,
+              "veh_coaster": 10
+            },
+            "normal_2": {
+              "veh_passenger": 20,
+              "veh_motorcycle": 20,
+              "veh_coaster": 5
+            },
+            "normal_3": {
+              "veh_passenger": 20,
+              "veh_motorcycle": 20,
+              "veh_coaster": 5
+            },
+            "peak_2": {
+              "veh_passenger": 10,
+              "veh_motorcycle": 30,
+              "veh_coaster": 2
+            },
+            "offpeak_2": {
+              "veh_passenger": 3,
+              "veh_motorcycle": 5,
+              "veh_coaster": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "priv_center_to_taz_4",
+        "from_zone": "center",
+        "to_zone": "usc_campus",
+        "routing": "edge",
+        "from_edge": "-1472066136#22",
+        "to_edge": "626932716#1",
+        "eligible_vtypes": [
+          "veh_passenger",
+          "veh_motorcycle",
+          "veh_coaster"
+        ],
+        "demand_source": {
+          "type": "volumes_by_band",
+          "notes": "Veh/h per band. Dest taz_4 sink edge 626932716#1.",
+          "volumes_by_band": {
+            "offpeak_1": {
+              "veh_passenger": 3,
+              "veh_motorcycle": 5,
+              "veh_coaster": 1
+            },
+            "normal_1": {
+              "veh_passenger": 90,
+              "veh_motorcycle": 100,
+              "veh_coaster": 2
+            },
+            "peak_1": {
+              "veh_passenger": 150,
+              "veh_motorcycle": 200,
+              "veh_coaster": 10
+            },
+            "normal_2": {
+              "veh_passenger": 70,
+              "veh_motorcycle": 20,
+              "veh_coaster": 20
+            },
+            "normal_3": {
+              "veh_passenger": 70,
+              "veh_motorcycle": 20,
+              "veh_coaster": 20
+            },
+            "peak_2": {
+              "veh_passenger": 10,
+              "veh_motorcycle": 30,
+              "veh_coaster": 2
+            },
+            "offpeak_2": {
+              "veh_passenger": 3,
+              "veh_motorcycle": 5,
+              "veh_coaster": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "priv_taz5_to_talamban",
+        "from_zone": "usc_campus",
+        "to_zone": "talamban",
+        "routing": "edge",
+        "from_edge": "539763083#2",
+        "to_edge": "-1472049211#0",
+        "eligible_vtypes": [
+          "veh_passenger",
+          "veh_motorcycle",
+          "veh_coaster"
+        ],
+        "demand_source": {
+          "type": "volumes_by_band",
+          "notes": "Campus egress to Talamban. Physical source edge matches TAZ taz_5 (539763083#2). When school is closed, TraCI/taz_handoff may attribute to taz_4 per time_windows.taz_transitions \u2014 routing unchanged here.",
+          "volumes_by_band": {
+            "offpeak_1": {
+              "veh_passenger": 5,
+              "veh_motorcycle": 5,
+              "veh_coaster": 1
+            },
+            "normal_1": {
+              "veh_passenger": 30,
+              "veh_motorcycle": 40,
+              "veh_coaster": 2
+            },
+            "peak_1": {
+              "veh_passenger": 60,
+              "veh_motorcycle": 30,
+              "veh_coaster": 2
+            },
+            "normal_2": {
+              "veh_passenger": 20,
+              "veh_motorcycle": 20,
+              "veh_coaster": 5
+            },
+            "normal_3": {
+              "veh_passenger": 20,
+              "veh_motorcycle": 20,
+              "veh_coaster": 5
+            },
+            "peak_2": {
+              "veh_passenger": 60,
+              "veh_motorcycle": 60,
+              "veh_coaster": 10
+            },
+            "offpeak_2": {
+              "veh_passenger": 40,
+              "veh_motorcycle": 60,
+              "veh_coaster": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "priv_taz5_to_mandaue",
+        "from_zone": "usc_campus",
+        "to_zone": "mandaue",
+        "routing": "fixed_edges",
+        "edges": ["539763083#2", "-39819194#36", "1519100542", "-39819194#34", "-39819194#33", "-39819194#32", "-39819194#30", "-39819194#29", "-39819194#28", "-39819194#27", "-39819194#26", "-39819194#25", "-39819194#22", "-39819194#21", "-39819194#18", "-39819194#17", "-39819194#15", "-39819194#14", "-39819194#13", "-39819194#12", "-39819194#11", "-39819194#10", "-39819194#9", "-39819194#8", "-39819194#7", "-39819194#6", "-39819194#4", "-39819194#3", "-39819194#2", "32744073", "363679482#0", "363679482#1", "363679482#2", "363679482#3", "363679482#4", "363679482#5", "363679482#6", "363679482#9", "363679482#10", "363679482#11", "363679482#12", "363679482#13"],
+        "eligible_vtypes": [
+          "veh_passenger",
+          "veh_motorcycle",
+          "veh_coaster"
+        ],
+        "demand_source": {
+          "type": "volumes_by_band",
+          "notes": "Campus egress toward Mandaue. See priv_taz5_to_talamban for taz_4 vs taz_5 note.",
+          "volumes_by_band": {
+            "offpeak_1": {
+              "veh_passenger": 5,
+              "veh_motorcycle": 5,
+              "veh_coaster": 1
+            },
+            "normal_1": {
+              "veh_passenger": 30,
+              "veh_motorcycle": 40,
+              "veh_coaster": 2
+            },
+            "peak_1": {
+              "veh_passenger": 10,
+              "veh_motorcycle": 30,
+              "veh_coaster": 2
+            },
+            "normal_2": {
+              "veh_passenger": 20,
+              "veh_motorcycle": 20,
+              "veh_coaster": 5
+            },
+            "normal_3": {
+              "veh_passenger": 20,
+              "veh_motorcycle": 20,
+              "veh_coaster": 5
+            },
+            "peak_2": {
+              "veh_passenger": 100,
+              "veh_motorcycle": 60,
+              "veh_coaster": 10
+            },
+            "offpeak_2": {
+              "veh_passenger": 40,
+              "veh_motorcycle": 60,
+              "veh_coaster": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "priv_taz5_to_center",
+        "from_zone": "usc_campus",
+        "to_zone": "center",
+        "routing": "edge",
+        "from_edge": "539763083#2",
+        "to_edge": "1472066136#22",
+        "eligible_vtypes": [
+          "veh_passenger",
+          "veh_motorcycle",
+          "veh_coaster"
+        ],
+        "demand_source": {
+          "type": "volumes_by_band",
+          "notes": "Campus egress toward city center. See priv_taz5_to_talamban for taz_4 vs taz_5 note.",
+          "volumes_by_band": {
+            "offpeak_1": {
+              "veh_passenger": 3,
+              "veh_motorcycle": 5,
+              "veh_coaster": 1
+            },
+            "normal_1": {
+              "veh_passenger": 90,
+              "veh_motorcycle": 100,
+              "veh_coaster": 2
+            },
+            "peak_1": {
+              "veh_passenger": 100,
+              "veh_motorcycle": 100,
+              "veh_coaster": 10
+            },
+            "normal_2": {
+              "veh_passenger": 50,
+              "veh_motorcycle": 20,
+              "veh_coaster": 20
+            },
+            "normal_3": {
+              "veh_passenger": 50,
+              "veh_motorcycle": 20,
+              "veh_coaster": 20
+            },
+            "peak_2": {
+              "veh_passenger": 300,
+              "veh_motorcycle": 300,
+              "veh_coaster": 20
+            },
+            "offpeak_2": {
+              "veh_passenger": 3,
+              "veh_motorcycle": 5,
+              "veh_coaster": 1
+            }
+          }
         }
       }
     ],
@@ -1897,7 +2378,8 @@
   },
   "person_demand": {
     "_notes": [
-      "Persons use SUMO personTrip with modes=public.",
+      "Demand layer 4 emits <walk from= to=> between TAZ-mapped bus stop edges (personTrip modes cannot include walk).",
+      "Intermodal personTrip (car/taxi/bicycle/public) can be added separately if PT lines or taxi dispatch are defined.",
       "Boarding/alighting is SUMO-native \u2014 TraCI observes events, does not trigger them.",
       "Departure times aligned with PUV arrival windows at each stop.",
       "stop_availability read from bus_stops[*].active_start/active_end.",
@@ -1905,7 +2387,7 @@
       "TraCI counts boarding/alighting per stop per band for KPI collection.",
       "Pedestrian crossing at bottleneck_junction managed by signal phase in all controllers."
     ],
-    "modes": "public",
+    "modes": "public,taxi",
     "depart_distribution": "stratified",
     "depart_jitter_fraction": 0.15,
     "persons_per_puv_trip": {

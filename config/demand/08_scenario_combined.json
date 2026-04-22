@@ -1,0 +1,186 @@
+{
+  "scenario_id": "08_scenario_combined",
+  "horizon_seconds": 82800,
+  "notes": "Full-day combined scenario (all seven time bands). flows_main_corridors vehicle counts are duration-weighted averages of per-band scaled demand (private multiplier on corridor flows; PUV multiplier on macro base_private_total). persons_total aggregates pedestrian demand. Volumes are totals over horizon_seconds.",
+  "macro_zones": [
+    "talamban",
+    "center",
+    "mandaue"
+  ],
+  "taz_zones": [
+    {
+      "id": "taz_0"
+    },
+    {
+      "id": "taz_1"
+    },
+    {
+      "id": "taz_2"
+    },
+    {
+      "id": "taz_3"
+    },
+    {
+      "id": "taz_4"
+    },
+    {
+      "id": "taz_5"
+    },
+    {
+      "id": "taz_6"
+    },
+    {
+      "id": "taz_7"
+    },
+    {
+      "id": "taz_8"
+    },
+    {
+      "id": "taz_9"
+    },
+    {
+      "id": "taz_10"
+    },
+    {
+      "id": "taz_11"
+    },
+    {
+      "id": "taz_12"
+    },
+    {
+      "id": "taz_13"
+    },
+    {
+      "id": "taz_14"
+    },
+    {
+      "id": "taz_15"
+    },
+    {
+      "id": "taz_16"
+    }
+  ],
+  "flows_main_corridors": {
+    "talamban_to_center": {
+      "veh_passenger": 176,
+      "veh_motorcycle": 132,
+      "veh_coaster": 9,
+      "veh_cargo_van": 18
+    },
+    "talamban_to_mandaue": {
+      "veh_passenger": 88,
+      "veh_motorcycle": 66,
+      "veh_coaster": 4,
+      "veh_cargo_van": 18
+    },
+    "center_to_talamban": {
+      "veh_passenger": 176,
+      "veh_motorcycle": 132,
+      "veh_coaster": 9,
+      "veh_cargo_van": 18
+    },
+    "center_to_mandaue": {
+      "veh_passenger": 88,
+      "veh_motorcycle": 132,
+      "veh_coaster": 4,
+      "veh_cargo_van": 26
+    },
+    "mandaue_to_talamban": {
+      "veh_passenger": 66,
+      "veh_motorcycle": 66,
+      "veh_coaster": 0,
+      "veh_cargo_van": 18
+    },
+    "mandaue_to_center": {
+      "veh_passenger": 66,
+      "veh_motorcycle": 66,
+      "veh_coaster": 0,
+      "veh_cargo_van": 18
+    }
+  },
+  "macro_composition": {
+    "base_private_total": {
+      "veh_passenger_total": 1187,
+      "veh_motorcycle_total": 1068,
+      "private_total": 2255
+    },
+    "rules": [
+      {
+        "id": "talamban_to_other_taz",
+        "percent_of_private_total": 10,
+        "to": {
+          "residential": 40,
+          "work": 60,
+          "school": 0
+        }
+      },
+      {
+        "id": "mandaue_to_other_taz",
+        "percent_of_private_total": 5,
+        "to": {
+          "residential": 50,
+          "work": 50,
+          "school": 0
+        }
+      },
+      {
+        "id": "center_to_other_taz",
+        "percent_of_private_total": 10,
+        "to": {
+          "residential": 60,
+          "work": 40,
+          "school": 0
+        }
+      },
+      {
+        "id": "taz_to_talamban",
+        "percent_of_private_total": 5,
+        "from": {
+          "residential": 30,
+          "work": 50,
+          "school": 20
+        }
+      },
+      {
+        "id": "taz_to_center",
+        "percent_of_private_total": 5,
+        "from": {
+          "residential": 30,
+          "work": 50,
+          "school": 20
+        }
+      },
+      {
+        "id": "taz_to_mandaue",
+        "percent_of_private_total": 5,
+        "from": {
+          "residential": 30,
+          "work": 50,
+          "school": 20
+        }
+      },
+      {
+        "id": "taz_to_taz",
+        "percent_of_private_total": 5
+      }
+    ],
+    "rounding": {
+      "method": "stochastic",
+      "seed": 42
+    }
+  },
+  "derived_vehicle_rules": {
+    "bicycles": {
+      "percent_of_total_vehicles": 1,
+      "rounding": {
+        "method": "stochastic",
+        "seed": 42
+      }
+    }
+  },
+  "pedestrians": {
+    "persons_total": 18200,
+    "depart_distribution": "stratified",
+    "depart_jitter_fraction": 0.15
+  }
+}

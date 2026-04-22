@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-04-22T14:31:04.457784+08:00 by Eclipse SUMO GUI 1.26.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="c:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\../../sumo_assets/map.net.xml"/>
+        <route-files value="c:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\base_peak_1_42.rou.xml,c:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\base_peak_1_42_demand_supplement.rou.xml"/>
+        <additional-files value="c:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\bus_stop.add.xml,c:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\vss.add.xml,c:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\../../sumo_assets/detector.add.xml,c:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\../../sumo_assets/taz_gate.add.xml,c:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\../../sumo_assets/vtypes.add.xml,c:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\../../sumo_assets/map.poly.xml"/>
+    </input>
+
+    <output>
+        <summary-output value="c:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\base_peak_1_42/summary.xml"/>
+        <tripinfo-output value="c:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\base_peak_1_42/tripinfo.xml"/>
+        <edgedata-output value="c:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\base_peak_1_42/e1_output.xml"/>
+        <lanedata-output value="c:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\base_peak_1_42/e2_output.xml"/>
+    </output>
+
+    <time>
+        <begin value="23101.0"/>
+        <end value="30600.0"/>
+        <step-length value="0.1"/>
+    </time>
+
+    <processing>
+        <extrapolate-departpos value="true"/>
+        <lateral-resolution value="0.8"/>
+        <lanechange.overtake-right value="true"/>
+        <pedestrian.model value="striping"/>
+        <pedestrian.timegap-crossing value="5"/>
+    </processing>
+
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+
+</sumoConfiguration>

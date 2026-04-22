@@ -1,0 +1,23 @@
+{
+  "id": "base_peak_2",
+  "label": "Base — peak 2 (16:00–18:00)",
+  "run_mode": "isolated",
+  "time_band_id": "peak_2",
+  "sumo_begin": 57301,
+  "sumo_end": 64800,
+  "kpi_collection_begin": 57601,
+  "kpi_collection_end": 64800,
+  "warmup_duration": 300,
+  "warmup_source_band": "normal_3",
+  "step_length": 0.1,
+  "demand_multiplier": 1.0,
+  "seed_range_start": 42,
+  "seed_count": 30,
+  "active_routes": [
+    "talamban_to_center",
+    "center_to_talamban",
+    "center_to_mandaue",
+    "mandaue_to_center"
+  ],
+  "notes": "Evening rush 16:00-18:00. USC dismissal. taz_5 source_only. Right-turn restriction 16:30-19:00."
+}

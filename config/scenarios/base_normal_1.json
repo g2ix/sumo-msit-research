@@ -1,0 +1,23 @@
+{
+  "id": "base_normal_1",
+  "label": "Base — normal 1 (05:00–06:30)",
+  "run_mode": "isolated",
+  "time_band_id": "normal_1",
+  "sumo_begin": 17701,
+  "sumo_end": 23400,
+  "kpi_collection_begin": 18001,
+  "kpi_collection_end": 23400,
+  "warmup_duration": 300,
+  "warmup_source_band": "offpeak_1",
+  "step_length": 0.5,
+  "demand_multiplier": 1.0,
+  "seed_range_start": 42,
+  "seed_count": 30,
+  "active_routes": [
+    "talamban_to_center",
+    "center_to_talamban",
+    "center_to_mandaue",
+    "mandaue_to_center"
+  ],
+  "notes": "School opens 06:00. bs_8 activates. bs_14 becomes overflow."
+}

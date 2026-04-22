@@ -1,0 +1,24 @@
+{
+  "id": "base_peak_1",
+  "label": "Base — peak 1 (06:30–08:30)",
+  "run_mode": "isolated",
+  "time_band_id": "peak_1",
+  "sumo_begin": 23101,
+  "sumo_end": 30600,
+  "kpi_collection_begin": 23401,
+  "kpi_collection_end": 30600,
+  "warmup_duration": 300,
+  "warmup_source_band": "normal_1",
+  "step_length": 0.1,
+  "demand_multiplier": 1.0,
+  "enable_bottleneck_corridor_vss": true,
+  "seed_range_start": 42,
+  "seed_count": 30,
+  "active_routes": [
+    "talamban_to_center",
+    "center_to_talamban",
+    "center_to_mandaue",
+    "mandaue_to_center"
+  ],
+  "notes": "Morning rush 06:30-08:30. USC campus arrivals peak. taz_4 sink_only."
+}

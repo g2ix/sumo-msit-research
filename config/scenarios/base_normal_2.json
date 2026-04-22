@@ -1,0 +1,23 @@
+{
+  "id": "base_normal_2",
+  "label": "Base — normal 2 (08:30–12:00)",
+  "run_mode": "isolated",
+  "time_band_id": "normal_2",
+  "sumo_begin": 30301,
+  "sumo_end": 43200,
+  "kpi_collection_begin": 30601,
+  "kpi_collection_end": 43200,
+  "warmup_duration": 300,
+  "warmup_source_band": "peak_1",
+  "step_length": 0.5,
+  "demand_multiplier": 1.0,
+  "seed_range_start": 42,
+  "seed_count": 30,
+  "active_routes": [
+    "talamban_to_center",
+    "center_to_talamban",
+    "center_to_mandaue",
+    "mandaue_to_center"
+  ],
+  "notes": "08:30-12:00. Residual campus arrivals. UV Gullas taz_3 active."
+}

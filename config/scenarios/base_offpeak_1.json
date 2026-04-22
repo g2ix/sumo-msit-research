@@ -1,0 +1,23 @@
+{
+  "id": "base_offpeak_1",
+  "label": "Base — off-peak 1 (00:00–05:00)",
+  "run_mode": "isolated",
+  "time_band_id": "offpeak_1",
+  "sumo_begin": 0,
+  "sumo_end": 18000,
+  "kpi_collection_begin": 0,
+  "kpi_collection_end": 18000,
+  "warmup_duration": 0,
+  "warmup_source_band": null,
+  "step_length": 1.0,
+  "demand_multiplier": 1.0,
+  "seed_range_start": 42,
+  "seed_count": 30,
+  "active_routes": [
+    "talamban_to_center",
+    "center_to_talamban",
+    "center_to_mandaue",
+    "mandaue_to_center"
+  ],
+  "notes": "School closed. bs_8 inactive. bs_14 sole USC Gate stop."
+}
