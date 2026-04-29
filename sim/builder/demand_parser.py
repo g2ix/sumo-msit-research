@@ -36,6 +36,16 @@ SCENARIO_ID_MAP: dict[str, str] = {
     "scenario_combined": "08_scenario_combined",
 }
 
+_BAND_SCENARIO_MAP: dict[str, str] = {
+    "offpeak_1": "base_offpeak_1",
+    "normal_1": "base_normal_1",
+    "peak_1": "base_peak_1",
+    "normal_2": "base_normal_2",
+    "normal_3": "base_normal_3",
+    "peak_2": "base_peak_2",
+    "offpeak_2": "base_offpeak_2",
+}
+
 LandUseTag = Literal["residential", "work", "school"]
 
 
@@ -120,42 +130,55 @@ def build_corridor_private_demand_volumes(project_root: Path, scenario_id: str) 
     Stored values are **raw veh/h** (counts / horizon hours, or JSON ``volumes_by_band``).
     :class:`sim.builder.route_builder.RouteBuilder` applies ``demand_multiplier`` once.
     """
-    stem = _resolve_demand_stem(scenario_id)
-    raw = _load_demand_json(project_root, stem)
-    scen = project_root / "config" / "scenarios" / f"{scenario_id}.json"
-    time_band_id = "peak_1"
-    if scen.is_file():
-        try:
-            sd = json.loads(scen.read_text(encoding="utf-8"))
-            if isinstance(sd, dict) and sd.get("time_band_id"):
-                time_band_id = str(sd["time_band_id"])
-        except (OSError, json.JSONDecodeError):
-            pass
-    horizon = int(raw.get("horizon_seconds", 0))
-    if horizon <= 0:
-        raise ValueError("demand JSON horizon_seconds must be positive")
-    hours = horizon / 3600.0
-    flows = raw.get("flows_main_corridors")
-    if not isinstance(flows, dict):
-        raise ValueError("demand JSON missing flows_main_corridors object")
     cp = ConfigParser(project_root=project_root)
     corridor_private: dict[str, dict[str, dict[str, float]]] = {}
-    for corridor_id, vdict in flows.items():
-        if not isinstance(vdict, dict):
-            continue
-        pr = _get_corridor_route_by_corridor_id(cp, str(corridor_id))
-        priv_id = pr.id
-        for vtype, raw_count in vdict.items():
-            vt = str(vtype)
+
+    def _ingest_flows_for_band(raw: dict[str, Any], band_id: str) -> None:
+        horizon = int(raw.get("horizon_seconds", 0))
+        if horizon <= 0:
+            raise ValueError("demand JSON horizon_seconds must be positive")
+        hours = horizon / 3600.0
+        flows = raw.get("flows_main_corridors")
+        if not isinstance(flows, dict):
+            raise ValueError("demand JSON missing flows_main_corridors object")
+        for corridor_id, vdict in flows.items():
+            if not isinstance(vdict, dict):
+                continue
+            pr = _get_corridor_route_by_corridor_id(cp, str(corridor_id))
+            priv_id = pr.id
+            for vtype, raw_count in vdict.items():
+                vt = str(vtype)
+                try:
+                    n = float(raw_count)
+                except (TypeError, ValueError):
+                    continue
+                if n <= 0:
+                    continue
+                # Store raw veh/h; RouteBuilder applies scenario demand_multiplier once.
+                vph = n / hours
+                corridor_private.setdefault(priv_id, {}).setdefault(band_id, {})[vt] = vph
+
+    if scenario_id == "scenario_combined":
+        # Stitch combined from per-band base scenarios instead of using all-day aggregate only.
+        for band_id in ORDERED_BAND_IDS:
+            sid = _BAND_SCENARIO_MAP.get(band_id)
+            if sid is None:
+                continue
+            raw_band = _load_demand_json(project_root, _resolve_demand_stem(sid))
+            _ingest_flows_for_band(raw_band, band_id)
+    else:
+        stem = _resolve_demand_stem(scenario_id)
+        raw = _load_demand_json(project_root, stem)
+        scen = project_root / "config" / "scenarios" / f"{scenario_id}.json"
+        time_band_id = "peak_1"
+        if scen.is_file():
             try:
-                n = float(raw_count)
-            except (TypeError, ValueError):
-                continue
-            if n <= 0:
-                continue
-            # Store raw veh/h; RouteBuilder applies scenario demand_multiplier once.
-            vph = n / hours
-            corridor_private.setdefault(priv_id, {}).setdefault(time_band_id, {})[vt] = vph
+                sd = json.loads(scen.read_text(encoding="utf-8"))
+                if isinstance(sd, dict) and sd.get("time_band_id"):
+                    time_band_id = str(sd["time_band_id"])
+            except (OSError, json.JSONDecodeError):
+                pass
+        _ingest_flows_for_band(raw, time_band_id)
 
     for pr in cp.get_corridor_routes():
         ds = pr.demand_source or {}
@@ -243,6 +266,27 @@ def _merge_route_xml_fragments(fragments: list[str]) -> str:
         for child in list(el):
             root.append(child)
     _sort_routes_children_by_depart(root)
+    ET.indent(root, space="  ")
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode")
+
+
+def _prefix_route_xml_ids(xml_str: str, prefix: str) -> str:
+    """
+    Prefix XML ``id`` attributes and keep intra-file ``route=...`` references consistent.
+    Used when stitching per-band fragments to avoid duplicate ids.
+    """
+    root = ET.fromstring(_strip_xml_declaration(xml_str))
+    id_map: dict[str, str] = {}
+    for el in root.iter():
+        old = el.get("id")
+        if old:
+            new = _sanitize_xml_id(f"{prefix}{old}")
+            id_map[old] = new
+            el.set("id", new)
+    for el in root.iter():
+        route_ref = el.get("route")
+        if route_ref and route_ref in id_map:
+            el.set("route", id_map[route_ref])
     ET.indent(root, space="  ")
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode")
 
@@ -549,11 +593,103 @@ class DemandParser:
         """
         if scenario_id not in SCENARIO_ID_MAP:
             return None
-        stem = _resolve_demand_stem(scenario_id)
-        raw = _load_demand_json(self._project_root, stem)
         file_m = _load_scenario_demand_multiplier(self._project_root, scenario_id)
         effective_mult = float(file_m) * float(demand_multiplier)
+        rng = np.random.default_rng(run_seed)
+        fragments: list[str] = []
 
+        if scenario_id == "scenario_combined":
+            # True full-day stitch: compose from the 7 base demand files band-by-band.
+            for band_id in ORDERED_BAND_IDS:
+                sid = _BAND_SCENARIO_MAP.get(band_id)
+                if sid is None:
+                    continue
+                raw = _load_demand_json(self._project_root, _resolve_demand_stem(sid))
+                horizon = int(raw.get("horizon_seconds", 0))
+                if horizon <= 0:
+                    raise ValueError("demand JSON horizon_seconds must be positive")
+
+                tb = self._cp.get_time_band(band_id)
+                sumo_begin = float(tb.begin)
+                sumo_end = float(tb.end)
+                effective = float(sumo_end) - float(sumo_begin)
+                scale = effective / float(horizon) if horizon > 0 else 1.0
+
+                flows_block = raw.get("flows_main_corridors")
+                if not isinstance(flows_block, dict):
+                    raise ValueError("demand JSON missing flows_main_corridors object")
+
+                _, l1_counts = self._layer1_corridor_flows(
+                    flows_block,
+                    horizon,
+                    run_seed,
+                    effective_mult,
+                    rng,
+                )
+                l1_scaled = {k: int(round(v * scale)) for k, v in l1_counts.items()}
+
+                macro = raw.get("macro_composition")
+                if isinstance(macro, dict):
+                    macro = copy.deepcopy(macro)
+                    bt = macro.get("base_private_total")
+                    if isinstance(bt, dict) and "private_total" in bt:
+                        try:
+                            bt["private_total"] = float(bt["private_total"]) * scale
+                        except (TypeError, ValueError):
+                            pass
+                else:
+                    macro = {}
+
+                taz_entries = _taz_entries_from_demand(raw)
+                l2_xml, l2_counts = self._layer2_taz_micro(
+                    macro,
+                    sumo_begin,
+                    sumo_end,
+                    run_seed,
+                    taz_entries,
+                    rng,
+                )
+                fragments.append(_prefix_route_xml_ids(l2_xml, f"{band_id}_"))
+
+                drv = raw.get("derived_vehicle_rules")
+                l3_xml, _l3 = self._layer3_bicycles(
+                    drv if isinstance(drv, dict) else {},
+                    l1_scaled,
+                    l2_counts,
+                    sumo_begin,
+                    sumo_end,
+                    run_seed,
+                    flows_block,
+                    rng,
+                )
+                fragments.append(_prefix_route_xml_ids(l3_xml, f"{band_id}_"))
+
+                if include_persons:
+                    ped = raw.get("pedestrians")
+                    if isinstance(ped, dict):
+                        ped = copy.deepcopy(ped)
+                        try:
+                            pt = int(ped.get("persons_total", 0))
+                            ped["persons_total"] = int(round(pt * scale))
+                        except (TypeError, ValueError):
+                            pass
+                    else:
+                        ped = {}
+
+                    l4_xml, _l4 = self._layer4_persons(
+                        ped,
+                        sumo_begin,
+                        sumo_end,
+                        run_seed,
+                        taz_entries,
+                        rng,
+                    )
+                    fragments.append(_prefix_route_xml_ids(l4_xml, f"{band_id}_"))
+
+            return _merge_route_xml_fragments(fragments)
+
+        stem = _resolve_demand_stem(scenario_id)
+        raw = _load_demand_json(self._project_root, stem)
         horizon = int(raw.get("horizon_seconds", 0))
         if horizon <= 0:
             raise ValueError("demand JSON horizon_seconds must be positive")
@@ -561,8 +697,6 @@ class DemandParser:
         sumo_begin, sumo_end = _load_scenario_time_window(self._project_root, scenario_id)
         effective = float(sumo_end) - float(sumo_begin)
         scale = effective / float(horizon) if horizon > 0 else 1.0
-
-        rng = np.random.default_rng(run_seed)
 
         flows_block = raw.get("flows_main_corridors")
         if not isinstance(flows_block, dict):
@@ -598,6 +732,7 @@ class DemandParser:
             taz_entries,
             rng,
         )
+        fragments.append(l2_xml)
 
         drv = raw.get("derived_vehicle_rules")
         l3_xml, _l3 = self._layer3_bicycles(
@@ -610,8 +745,8 @@ class DemandParser:
             flows_block,
             rng,
         )
+        fragments.append(l3_xml)
 
-        fragments: list[str] = [l2_xml, l3_xml]
         if include_persons:
             ped = raw.get("pedestrians")
             if isinstance(ped, dict):

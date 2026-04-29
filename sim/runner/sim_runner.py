@@ -280,6 +280,7 @@ class SimRunner:
         seed: int,
         *,
         gui: bool = False,
+        use_traci: bool = True,
         port: int = 8813,
         demand_multiplier: float = 1.0,
         project_root: Path | None = None,
@@ -289,6 +290,7 @@ class SimRunner:
         self._algorithm = str(algorithm)
         self._seed = int(seed)
         self._gui = bool(gui)
+        self._use_traci = bool(use_traci)
         self._port = int(port)
         self._demand_multiplier = float(demand_multiplier)
         self._project_root = project_root or _PROJECT_ROOT
@@ -384,7 +386,7 @@ class SimRunner:
                 output_dir=str(self._output_dir),
                 run_id=self._run_id,
                 gui=self._gui,
-                gui_autostart=not self._gui,
+                gui_autostart=(not self._gui) or (not self._use_traci),
                 project_root=self._project_root,
                 route_supplement_file=route_supp_arg,
             )
@@ -410,10 +412,9 @@ class SimRunner:
                 raise ValueError(
                     f"Unknown algorithm {self._algorithm!r}; use 'fixed' or 'actuated'.",
                 )
+            if not self._use_traci and self._algorithm != "fixed":
+                raise ValueError("--no-traci currently supports only --algorithm fixed.")
 
-            import traci
-
-            # traci.start() appends --remote-port; do not pass it in cmd (duplicate breaks SUMO on Windows).
             cmd = [
                 str(sumo_binary),
                 "-c",
@@ -421,10 +422,11 @@ class SimRunner:
                 "--no-step-log",
                 "true",
             ]
-            # sumo-gui + --quit-on-end can tear down TraCI early (FatalTraCIError mid-run). Headless keeps it.
+            # Keep non-GUI runs self-terminating. In GUI + no-TraCI mode, use sumocfg autostart
+            # and let the user inspect/pan/zoom without TraCI coupling.
             if not self._gui:
                 cmd.append("--quit-on-end")
-            else:
+            elif self._use_traci:
                 # Required for TraCI on sumo-gui (see SUMO TraCI docs). sumocfg gui_only/start is false.
                 cmd.append("--start")
                 delay_ms = (os.environ.get("SUMO_GUI_DELAY_MS") or "").strip()
@@ -450,9 +452,25 @@ class SimRunner:
                     sumo_log_path,
                 )
 
-            if self._gui and "--start" not in cmd:
+            if self._gui and self._use_traci and "--start" not in cmd:
                 cmd.append("--start")
 
+            if not self._use_traci:
+                logger.info(
+                    "Running without TraCI (%s). TLS remains whatever is defined in network/program files.",
+                    "GUI" if self._gui else "headless",
+                )
+                try:
+                    proc = subprocess.run(cmd, check=False)
+                except Exception as e:
+                    raise RuntimeError(f"SUMO process failed to start: {e}") from e
+                if proc.returncode != 0:
+                    raise RuntimeError(f"SUMO exited with code {proc.returncode}")
+                summary["completed"] = True
+                return summary
+
+            import traci
+            # traci.start() appends --remote-port; do not pass it in cmd (duplicate breaks SUMO on Windows).
             try:
                 traci.start(cmd, port=self._port)
             except Exception as e:
@@ -632,6 +650,11 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=42, help="Simulation seed")
     parser.add_argument("--gui", action="store_true", help="Run sumo-gui (SUMO_GUI_BINARY / SUMO_HOME)")
     parser.add_argument(
+        "--no-traci",
+        action="store_true",
+        help="Run SUMO directly without TraCI (currently supports fixed algorithm only)",
+    )
+    parser.add_argument(
         "--port",
         type=int,
         default=8813,
@@ -670,6 +693,7 @@ def main(argv: list[str] | None = None) -> int:
         args.algorithm,
         args.seed,
         gui=args.gui,
+        use_traci=not args.no_traci,
         port=args.port,
         demand_multiplier=args.demand_multiplier,
         output_dir=args.output_dir,

@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-24T10:34:16.710977+08:00 by Eclipse SUMO sumo 1.26.0
+<!-- generated on 2026-04-29T15:35:15.721919+08:00 by Eclipse SUMO GUI 1.26.0
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
         <net-file value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\../../sumo_assets/map.net.xml"/>
-        <route-files value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1776998010985.rou.xml,C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1776998010985_demand_supplement.rou.xml"/>
+        <route-files value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1777447946071.rou.xml,C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1777447946071_demand_supplement.rou.xml"/>
         <additional-files value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\bus_stop.add.xml,C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\vss.add.xml,C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\../../sumo_assets/detector.add.xml,C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\../../sumo_assets/taz_gate.add.xml,C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\../../sumo_assets/vtypes.add.xml,C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\../../sumo_assets/map.poly.xml"/>
     </input>
 
     <output>
-        <summary-output value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1776998010985/summary.xml"/>
-        <tripinfo-output value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1776998010985/tripinfo.xml"/>
-        <edgedata-output value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1776998010985/e1_output.xml"/>
-        <lanedata-output value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1776998010985/e2_output.xml"/>
+        <summary-output value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1777447946071/summary.xml"/>
+        <tripinfo-output value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1777447946071/tripinfo.xml"/>
+        <edgedata-output value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1777447946071/e1_output.xml"/>
+        <lanedata-output value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1777447946071/e2_output.xml"/>
     </output>
 
     <time>
@@ -34,16 +34,13 @@
         <no-step-log value="true"/>
     </report>
 
-    <traci_server>
-        <remote-port value="8813"/>
-    </traci_server>
-
     <random_number>
         <seed value="42"/>
     </random_number>
 
     <gui_only>
-        <quit-on-end value="true"/>
+        <gui-settings-file value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\../../sumo_assets/map.view.xml"/>
+        <start value="true"/>
     </gui_only>
 
 </sumoConfiguration>
@@ -82850,4 +82847,3 @@
     <interval begin="82797.00" end="82798.00" id="e1_usc_1_e" nVehContrib="0" flow="0.00" occupancy="0.00" speed="-1.00" harmonicMeanSpeed="-1.00" length="-1.00" nVehEntered="0"/>
     <interval begin="82798.00" end="82799.00" id="e1_usc_1_e" nVehContrib="0" flow="0.00" occupancy="0.00" speed="-1.00" harmonicMeanSpeed="-1.00" length="-1.00" nVehEntered="0"/>
     <interval begin="82799.00" end="82800.00" id="e1_usc_1_e" nVehContrib="0" flow="0.00" occupancy="0.00" speed="-1.00" harmonicMeanSpeed="-1.00" length="-1.00" nVehEntered="0"/>
-</detector>
