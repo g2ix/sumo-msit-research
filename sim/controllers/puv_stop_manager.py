@@ -54,6 +54,7 @@ class PuvStopManager:
         self._traci = traci_conn
         self._config_parser = config_parser
         self._cfg = dict(stochastic_config)
+        self._enabled: bool = bool(self._cfg.get("enabled", True))
 
         self._check_interval: int = int(self._cfg.get("check_interval_steps", 10))
         self._eligible: frozenset[str] = frozenset(
@@ -83,6 +84,8 @@ class PuvStopManager:
         if isinstance(pv, dict):
             self._per_vtype = {str(k): v for k, v in pv.items()}
 
+        self._min_ahead_m: float = float(self._cfg.get("min_stop_ahead_m", 8.0))
+
         bm = self._cfg.get("band_multipliers")
         self._band_mult: dict[str, float] = {}
         if isinstance(bm, dict):
@@ -93,6 +96,27 @@ class PuvStopManager:
         self._last_busstop_departure: dict[str, float] = {}
         self._stop_event_log: list[dict[str, Any]] = []
         self._vehicle_midblock_stop_count: dict[str, int] = {}
+
+    @staticmethod
+    def _vclass_may_use_lane(
+        traci_mod: Any,
+        lane_id: str,
+        vclass: str,
+    ) -> bool:
+        """
+        Return False if the lane's allow/disallow rules exclude vClass.
+        An empty getAllowed() tuple means all vClasses are allowed.
+        """
+        try:
+            allowed: tuple = tuple(traci_mod.lane.getAllowed(lane_id))
+            disallowed: tuple = tuple(traci_mod.lane.getDisallowed(lane_id))
+        except Exception:
+            return True
+        if vclass in disallowed:
+            return False
+        if len(allowed) > 0 and vclass not in allowed:
+            return False
+        return True
 
     @property
     def config_parser(self) -> ConfigParser:
@@ -106,6 +130,8 @@ class PuvStopManager:
         Returns new stop-event dicts created during this call (also appended to the run log).
         """
         self._step_counter += 1
+        if not self._enabled:
+            return []
         if self._check_interval <= 0:
             return []
         if self._step_counter % self._check_interval != 0:
@@ -173,6 +199,10 @@ class PuvStopManager:
             logger.warning("TraCI vehicle.getRoadID(%r): %s", vid, e)
             return None
 
+        # Short internal / junction edges: setStop is rejected (too little length to brake).
+        if not road_id or road_id.startswith(":"):
+            return None
+
         if road_id in self._edge_blacklist:
             return None
 
@@ -184,7 +214,25 @@ class PuvStopManager:
             logger.warning("TraCI lane/position for %r: %s", vid, e)
             return None
 
-        dist_to_end = lane_len - lane_pos
+        try:
+            vclass = str(self._traci.vehicletype.getVehicleClass(vtype))
+        except Exception:
+            vclass = "passenger"
+
+        if not self._vclass_may_use_lane(self._traci, lane_id, vclass):
+            return None
+
+        try:
+            decel = float(self._traci.vehicle.getDecel(vid))
+        except Exception:
+            decel = 4.5
+        decel = max(decel, 0.3)
+        # Stop must be *ahead* of the vehicle so SUMO can decelerate (set at current pos → "too close to brake").
+        brake_ahead = (speed * speed) / (2.0 * decel) + 3.0
+        ahead = max(self._min_ahead_m, brake_ahead)
+        stop_pos = float(lane_pos) + float(ahead)
+
+        dist_to_end = lane_len - stop_pos
         if dist_to_end < self._min_dist_junction:
             return None
 
@@ -192,7 +240,7 @@ class PuvStopManager:
         if last is not None:
             last_edge, last_pos = last
             if last_edge == road_id:
-                if abs(lane_pos - last_pos) < self._min_dist_between:
+                if abs(stop_pos - last_pos) < self._min_dist_between:
                     return None
 
         last_dep = self._last_busstop_departure.get(vid)
@@ -218,21 +266,21 @@ class PuvStopManager:
             self._traci.vehicle.setStop(
                 vid,
                 road_id,
-                lane_pos,
+                stop_pos,
                 0,
                 duration,
             )
         except Exception as e:
-            logger.warning("TraCI vehicle.setStop(%r, edge=%r, pos=%s): %s", vid, road_id, lane_pos, e)
+            logger.debug("TraCI vehicle.setStop(%r, edge=%r, pos=%s): %s", vid, road_id, stop_pos, e)
             return None
 
-        self._last_stop_position[vid] = (road_id, lane_pos)
+        self._last_stop_position[vid] = (road_id, stop_pos)
         self._vehicle_midblock_stop_count[vid] = self._vehicle_midblock_stop_count.get(vid, 0) + 1
 
         event: dict[str, Any] = {
             "vehicle_id": vid,
             "edge": road_id,
-            "pos": lane_pos,
+            "pos": stop_pos,
             "duration": duration,
             "sim_time": sim_time,
             "band_id": current_band_id,

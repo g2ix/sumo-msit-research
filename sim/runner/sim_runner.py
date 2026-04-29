@@ -1,19 +1,51 @@
-"""SUMO simulation runner — environment validation and future run orchestration."""
+"""SUMO simulation runner — environment validation and full SimRunner orchestration."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import logging
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
+from typing import Any
 
+import traci.constants as tc_const
 from dotenv import load_dotenv
+from traci.exceptions import FatalTraCIError
+
+from sim.algorithms.actuated_gapout import ActuatedGapOutController
+from sim.algorithms.base_controller import BaseController
+from sim.algorithms.fixed_time import FixedTimeController
+from sim.builder.config_parser import ConfigParser
+from sim.builder.demand_parser import DemandParser, DemandResult, build_corridor_private_demand_volumes
+from sim.builder.route_builder import RouteBuilder, _merge_supplement_into_main_route_file
+from sim.builder.sumocfg_builder import SumoCfgBuilder
+from sim.controllers.puv_stop_manager import PuvStopManager
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+
+logger = logging.getLogger(__name__)
+
+RunSummary = dict[str, Any]
+
+
+def _env_float(name: str) -> float | None:
+    """Parse a non-negative float from the environment, or None if unset/invalid."""
+    raw = (os.environ.get(name) or "").strip()
+    if not raw:
+        return None
+    try:
+        v = float(raw)
+    except ValueError:
+        logger.warning("Ignoring invalid %s=%r (expected a number).", name, raw)
+        return None
+    return v if v >= 0.0 else None
 
 
 def _load_env() -> None:
@@ -69,6 +101,29 @@ def _resolve_sumo_binary() -> tuple[bool, Path | None, str]:
         detail = f"PATH: {p}"
 
     return True, p, detail
+
+
+def _resolve_sumo_gui_binary() -> tuple[bool, Path | None, str]:
+    """GUI binary: SUMO_GUI_BINARY, else SUMO_HOME/bin/sumo-gui(.exe)."""
+    env_gui = os.environ.get("SUMO_GUI_BINARY", "").strip()
+    if env_gui:
+        p = Path(env_gui).expanduser()
+        if p.is_file():
+            return True, p, f"SUMO_GUI_BINARY: {p}"
+        found = shutil.which(env_gui)
+        if found:
+            return True, Path(found), f"SUMO_GUI_BINARY (PATH): {found}"
+        return False, None, f"SUMO_GUI_BINARY set but not found: {env_gui!r}"
+
+    home = os.environ.get("SUMO_HOME", "").strip()
+    if not home:
+        return False, None, "SUMO_GUI_BINARY unset and SUMO_HOME unset"
+    bin_dir = Path(home).expanduser() / "bin"
+    for name in ("sumo-gui", "sumo-gui.exe"):
+        candidate = bin_dir / name
+        if candidate.is_file():
+            return True, candidate, f"SUMO_HOME/bin/{name}"
+    return False, None, f"No sumo-gui in {bin_dir}"
 
 
 def _file_exists(rel: str) -> tuple[bool, str]:
@@ -196,12 +251,403 @@ def validate_environment() -> bool:
     return all_pass
 
 
+def _sanitize_run_id_part(value: str) -> str:
+    return re.sub(r"[^a-zA-Z0-9_.-]", "_", value)
+
+
+def _load_scenario_dict(project_root: Path, scenario_id: str) -> dict[str, Any]:
+    path = project_root / "config" / "scenarios" / f"{scenario_id}.json"
+    if not path.is_file():
+        raise FileNotFoundError(f"Scenario file not found: {path}")
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        raise ValueError(f"Invalid scenario JSON {path}: {e}") from e
+    if not isinstance(raw, dict):
+        raise ValueError(f"Scenario file must be a JSON object: {path}")
+    return raw
+
+
+class SimRunner:
+    """
+    Orchestrate demand parsing, route merge, sumocfg, SUMO subprocess, TraCI, controllers.
+    """
+
+    def __init__(
+        self,
+        scenario_id: str,
+        algorithm: str,
+        seed: int,
+        *,
+        gui: bool = False,
+        port: int = 8813,
+        demand_multiplier: float = 1.0,
+        project_root: Path | None = None,
+        output_dir: Path | None = None,
+    ) -> None:
+        self._scenario_id = str(scenario_id)
+        self._algorithm = str(algorithm)
+        self._seed = int(seed)
+        self._gui = bool(gui)
+        self._port = int(port)
+        self._demand_multiplier = float(demand_multiplier)
+        self._project_root = project_root or _PROJECT_ROOT
+        self._output_dir = output_dir or (self._project_root / "data" / "generated")
+
+    @property
+    def run_id(self) -> str:
+        return getattr(self, "_run_id", "")
+
+    def run(self) -> RunSummary:
+        """Execute build → SUMO → TraCI loop → teardown; return summary dict."""
+        _load_env()
+        ts_ms = int(time.time() * 1000)
+        self._run_id = _sanitize_run_id_part(
+            f"{self._scenario_id}_{self._algorithm}_{self._seed}_{ts_ms}",
+        )
+
+        summary: RunSummary = {
+            "run_id": self._run_id,
+            "scenario_id": self._scenario_id,
+            "algorithm": self._algorithm,
+            "seed": self._seed,
+            "completed": False,
+            "error": None,
+        }
+
+        try:
+            scenario = _load_scenario_dict(self._project_root, self._scenario_id)
+            summary["scenario"] = {
+                "sumo_begin": scenario.get("sumo_begin"),
+                "sumo_end": scenario.get("sumo_end"),
+                "step_length": scenario.get("step_length"),
+                "kpi_collection_begin": scenario.get("kpi_collection_begin"),
+            }
+
+            sumo_begin = float(scenario["sumo_begin"])
+            sumo_end = float(scenario["sumo_end"])
+            step_length = float(scenario["step_length"])
+            kpi_collection_begin = float(scenario.get("kpi_collection_begin", sumo_begin))
+
+            config_parser = ConfigParser(project_root=self._project_root)
+            demand_parser = DemandParser(project_root=self._project_root)
+            demand_result: DemandResult = demand_parser.parse(
+                self._scenario_id,
+                self._seed,
+                self._demand_multiplier,
+            )
+            summary["demand_summary"] = demand_result.summary
+
+            demand_volumes: dict[str, Any] = build_corridor_private_demand_volumes(
+                self._project_root,
+                self._scenario_id,
+            )
+            rb = RouteBuilder(
+                scenario_id=self._scenario_id,
+                run_seed=self._seed,
+                demand_volumes=demand_volumes,
+                output_dir=self._output_dir,
+                project_root=self._project_root,
+            )
+            file_m = float(scenario.get("demand_multiplier", 1.0))
+            rb._demand_multiplier = file_m * self._demand_multiplier
+            rb.run_id = self._run_id
+            paths = rb.build()
+            rou_path = paths["rou_xml_path"]
+
+            supp_xml = demand_parser.build_supplement_routes_xml(
+                self._scenario_id,
+                self._seed,
+                include_persons=True,
+                demand_multiplier=self._demand_multiplier,
+            )
+            if supp_xml:
+                supp_path = self._output_dir / f"{self._run_id}_demand_supplement.rou.xml"
+                supp_path.write_text(supp_xml, encoding="utf-8")
+                _merge_supplement_into_main_route_file(rou_path, supp_path)
+
+            net_path = self._project_root / "sumo_assets" / "map.net.xml"
+            supp_stub = self._output_dir / f"{self._run_id}_demand_supplement.rou.xml"
+            route_supp_arg = str(supp_stub) if supp_stub.is_file() else None
+
+            # SUMO docs: sumo-gui as TraCI server only processes TraCI after Play or --start.
+            # Without that, the GUI stays at "Loading done" and simulationStep never advances.
+            # Use CLI --start only; keep sumocfg gui_only/start false so we do not stack two autostarts.
+            cfg_builder = SumoCfgBuilder(
+                net_file=str(net_path),
+                route_file=str(rou_path),
+                additional_files=[],
+                begin_time=sumo_begin,
+                end_time=sumo_end,
+                step_length=step_length,
+                seed=self._seed,
+                output_dir=str(self._output_dir),
+                run_id=self._run_id,
+                gui=self._gui,
+                gui_autostart=not self._gui,
+                project_root=self._project_root,
+                route_supplement_file=route_supp_arg,
+            )
+            sumocfg_path = cfg_builder.build()
+            summary["sumocfg_path"] = str(sumocfg_path)
+            summary["route_path"] = str(rou_path)
+
+            if self._gui:
+                ok_gui, gui_bin, gui_detail = _resolve_sumo_gui_binary()
+                if not ok_gui or gui_bin is None:
+                    raise RuntimeError(
+                        f"GUI requested but no SUMO GUI binary found ({gui_detail}). "
+                        "Set SUMO_GUI_BINARY or SUMO_HOME.",
+                    )
+                sumo_binary = gui_bin
+            else:
+                ok_cli, sumo_bin, cli_detail = _resolve_sumo_binary()
+                if not ok_cli or sumo_bin is None:
+                    raise RuntimeError(f"No SUMO binary ({cli_detail})")
+                sumo_binary = sumo_bin
+
+            if self._algorithm not in ("fixed", "actuated"):
+                raise ValueError(
+                    f"Unknown algorithm {self._algorithm!r}; use 'fixed' or 'actuated'.",
+                )
+
+            import traci
+
+            # traci.start() appends --remote-port; do not pass it in cmd (duplicate breaks SUMO on Windows).
+            cmd = [
+                str(sumo_binary),
+                "-c",
+                str(sumocfg_path),
+                "--no-step-log",
+                "true",
+            ]
+            # sumo-gui + --quit-on-end can tear down TraCI early (FatalTraCIError mid-run). Headless keeps it.
+            if not self._gui:
+                cmd.append("--quit-on-end")
+            else:
+                # Required for TraCI on sumo-gui (see SUMO TraCI docs). sumocfg gui_only/start is false.
+                cmd.append("--start")
+                delay_ms = (os.environ.get("SUMO_GUI_DELAY_MS") or "").strip()
+                if delay_ms:
+                    cmd.extend(["--delay", delay_ms])
+                # When sumo-gui exits or crashes, TraCI raises FatalTraCIError; --log captures why.
+                sumo_log_path = self._output_dir / f"{self._run_id}.sumo.log"
+                cmd.extend(["--log", str(sumo_log_path)])
+                summary["sumo_log_path"] = str(sumo_log_path)
+                if os.environ.get("SUMO_GUI_DISABLE_TEXTURES", "").strip() in (
+                    "1",
+                    "true",
+                    "yes",
+                ):
+                    cmd.append("--disable-textures")
+                logger.info(
+                    "GUI mode: --start (TraCI requires simulation started in sumo-gui); "
+                    "SUMO messages -> %s. "
+                    "After traci.start, sleeping 2s for GUI/GPU sync; then 0.02s per step (override "
+                    "SUMO_GUI_TRACI_YIELD_SEC). Optional: SUMO_GUI_DELAY_MS (--delay), "
+                    "SUMO_GUI_DISABLE_TEXTURES=1. "
+                    "Do not press Stop, zoom aggressively, or close the window while the runner is active.",
+                    sumo_log_path,
+                )
+
+            if self._gui and "--start" not in cmd:
+                cmd.append("--start")
+
+            try:
+                traci.start(cmd, port=self._port)
+            except Exception as e:
+                raise RuntimeError(f"traci.start failed: {e}") from e
+
+            if self._gui:
+                time.sleep(2.0)
+
+            controller: BaseController | None = None
+            try:
+                if self._algorithm == "fixed":
+                    controller = FixedTimeController(traci, config_parser)
+                else:
+                    controller = ActuatedGapOutController(
+                        traci,
+                        config_parser,
+                        junction_ids=config_parser.get_adaptive_tls_junction_ids(),
+                    )
+
+                stochastic = config_parser.get_stochastic_stop_config()
+                if stochastic.get("enabled", True):
+                    puv_stop_manager = PuvStopManager(traci, config_parser, stochastic)
+                else:
+                    puv_stop_manager = None
+
+                try:
+                    controller.on_start()
+                except Exception as e:
+                    raise RuntimeError(f"controller.on_start failed: {e}") from e
+
+                person_prev_stage_type: dict[str, int] = {}
+                last_progress_sec = -1
+                last_sim_time = float(traci.simulation.getTime())
+                gui_step_sleep = _env_float("SUMO_GUI_TRACI_YIELD_SEC") if self._gui else None
+
+                # Do not use only getMinExpectedNumber(): routes may list departures past sumo_end.
+                # At sumocfg <end>, SUMO stops and (--quit-on-end) closes TraCI while min expected > 0.
+                while True:
+                    if traci.simulation.getMinExpectedNumber() <= 0:
+                        break
+                    if last_sim_time >= sumo_end:
+                        break
+                    try:
+                        traci.simulationStep()
+                    except FatalTraCIError as e:
+                        if last_sim_time >= sumo_end - max(1.0, step_length * 3):
+                            logger.info(
+                                "REASON=SUMO_END TraCI closed near sumo_end=%.1f (t=%.1f); "
+                                "remaining actors may be scheduled after scenario end.",
+                                sumo_end,
+                                last_sim_time,
+                            )
+                            break
+                        log_hint = summary.get("sumo_log_path", "")
+                        logger.warning(
+                            "FatalTraCIError at t=%.1f (SUMO closed TraCI): %s",
+                            last_sim_time,
+                            e,
+                        )
+                        if self._gui:
+                            logger.warning(
+                                "GUI mode: sumo-gui may have exited (window closed, Stop, crash, or "
+                                "GPU/driver stress during pan/zoom). Inspect SUMO log: %s. "
+                                "Mitigations: delay after start (applied), 20 ms yield per step "
+                                "(default; override SUMO_GUI_TRACI_YIELD_SEC), SUMO_GUI_DISABLE_TEXTURES=1.",
+                                log_hint or "(no log path)",
+                            )
+                        summary["error"] = (
+                            f"TraCI connection lost at t={last_sim_time}: {e}"
+                        )
+                        summary["traci_fatal"] = True
+                        break
+                    except Exception as e:
+                        raise RuntimeError(f"simulationStep failed: {e}") from e
+
+                    sim_time = float(traci.simulation.getTime())
+                    last_sim_time = sim_time
+                    try:
+                        current_band = config_parser.get_current_band(sim_time)
+                    except ValueError as e:
+                        logger.warning("get_current_band: %s", e)
+                        current_band = "unknown"
+
+                    try:
+                        controller.step(sim_time)
+                    except Exception as e:
+                        raise RuntimeError(f"controller.step failed at t={sim_time}: {e}") from e
+
+                    if puv_stop_manager is not None:
+                        try:
+                            puv_stop_manager.step(sim_time, current_band)
+                        except Exception as e:
+                            logger.warning("PuvStopManager.step at t=%s: %s", sim_time, e)
+
+                    try:
+                        if traci.simulation.getMinExpectedNumber() > 0:
+                            for person_id in traci.person.getIDList():
+                                pid = str(person_id)
+                                try:
+                                    stage = traci.person.getStage(person_id)
+                                    cur_type = int(stage.type)
+                                except Exception:
+                                    continue
+                                prev_t = person_prev_stage_type.get(pid)
+                                if prev_t is not None and prev_t != cur_type:
+                                    if cur_type == tc_const.STAGE_DRIVING:
+                                        logger.info(
+                                            "REASON=PERSON_BOARDING person=%s t=%.1f stage=%s",
+                                            pid,
+                                            sim_time,
+                                            cur_type,
+                                        )
+                                    elif prev_t == tc_const.STAGE_DRIVING:
+                                        logger.info(
+                                            "REASON=PERSON_ALIGHTING person=%s t=%.1f stage=%s",
+                                            pid,
+                                            sim_time,
+                                            cur_type,
+                                        )
+                                person_prev_stage_type[pid] = cur_type
+                    except Exception as e:
+                        logger.warning("person observation: %s", e)
+
+                    if sim_time >= kpi_collection_begin:
+                        pass  # Phase 4: KpiCollector.collect()
+
+                    sec = int(sim_time)
+                    if sec > 0 and sec % 60 == 0 and sec != last_progress_sec:
+                        last_progress_sec = sec
+                        try:
+                            n = traci.simulation.getMinExpectedNumber()
+                        except Exception:
+                            n = -1
+                        print(
+                            f"t={sim_time:.0f}s | band={current_band} | vehicles={n} | "
+                            f"algo={self._algorithm}",
+                            flush=True,
+                        )
+
+                    if self._gui:
+                        time.sleep(gui_step_sleep if gui_step_sleep is not None else 0.02)
+
+                summary["completed"] = summary.get("traci_fatal") is not True
+            finally:
+                if controller is not None:
+                    try:
+                        controller.on_end()
+                    except Exception as e:
+                        logger.warning("controller.on_end: %s", e)
+                try:
+                    traci.close()
+                except Exception as e:
+                    logger.warning("traci.close: %s", e)
+
+        except Exception as e:
+            summary["error"] = str(e)
+            logger.exception("SimRunner failed: %s", e)
+
+        return summary
+
+
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="talamban_sim SUMO runner")
+    parser = argparse.ArgumentParser(description="talamban_sim SUMO runner (SimRunner CLI)")
     parser.add_argument(
         "--validate",
         action="store_true",
         help="Run environment checks and exit 0 if all pass, 1 otherwise",
+    )
+    parser.add_argument("--scenario", type=str, default=None, help="Scenario id (e.g. base_peak_1)")
+    parser.add_argument(
+        "--algorithm",
+        type=str,
+        default=None,
+        choices=("fixed", "actuated"),
+        help="Signal algorithm",
+    )
+    parser.add_argument("--seed", type=int, default=42, help="Simulation seed")
+    parser.add_argument("--gui", action="store_true", help="Run sumo-gui (SUMO_GUI_BINARY / SUMO_HOME)")
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=8813,
+        help="TraCI remote port",
+    )
+    parser.add_argument(
+        "--demand-multiplier",
+        type=float,
+        default=1.0,
+        help="Extra demand multiplier (applied on top of scenario JSON demand_multiplier)",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=None,
+        help="Generated artifacts directory (default: data/generated)",
     )
     return parser.parse_args(argv)
 
@@ -211,8 +657,26 @@ def main(argv: list[str] | None = None) -> int:
     if args.validate:
         ok = validate_environment()
         return 0 if ok else 1
-    print("No action specified. Use --validate to check the environment.", file=sys.stderr)
-    return 2
+
+    if not args.scenario or not args.algorithm:
+        print(
+            "Provide --scenario and --algorithm (or use --validate).",
+            file=sys.stderr,
+        )
+        return 2
+
+    runner = SimRunner(
+        args.scenario,
+        args.algorithm,
+        args.seed,
+        gui=args.gui,
+        port=args.port,
+        demand_multiplier=args.demand_multiplier,
+        output_dir=args.output_dir,
+    )
+    summary = runner.run()
+    print(json.dumps({"run_id": summary.get("run_id"), "completed": summary.get("completed")}, indent=2))
+    return 0 if summary.get("completed") else 1
 
 
 if __name__ == "__main__":

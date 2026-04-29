@@ -35,7 +35,7 @@ BUS STOP RULES:
 DETECTOR RULES:
 - Aggregate E2 detectors (e2_usc_1_a_left, etc.) used by ActuatedGapOut for gap-out control
 - Per-vtype E2 detectors (e2_usc_1_a_left_car, _moto, _puv) are passive — read by KpiCollector only
-- All 15 E1 and 28 E2 detector IDs must match detector.add.xml exactly
+- All 20 E1 and 30 E2 detector IDs must match detector.add.xml exactly
 
 TAZ RULES:
 - taz_4 (USC entry): sink_only during peak_1, campus_balance tracks entries for exit generation

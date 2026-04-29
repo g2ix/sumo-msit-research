@@ -54,6 +54,8 @@ class SumoCfgBuilder:
         output_dir: str,
         run_id: str,
         gui: bool = False,
+        *,
+        gui_autostart: bool = True,
         project_root: Path | None = None,
         route_supplement_file: str | None = None,
         # Non-zero offset interacts badly with SUMO's route-file monotonic-depart check when
@@ -74,6 +76,7 @@ class SumoCfgBuilder:
         self.output_dir = Path(output_dir)
         self.run_id = run_id
         self.gui = gui
+        self.gui_autostart = gui_autostart
         self.project_root = project_root or Path(__file__).resolve().parent.parent.parent
 
     def _resolve(self, p: str | Path) -> Path:
@@ -230,7 +233,11 @@ class SumoCfgBuilder:
                     "gui-settings-file",
                     {"value": _posix_rel(gui_path.resolve(), base)},
                 )
-            ET.SubElement(gui_el, "start", {"value": "true"})
+            ET.SubElement(
+                gui_el,
+                "start",
+                {"value": "true" if self.gui_autostart else "false"},
+            )
 
         ET.indent(root_el, space="  ")
         sumocfg_path.write_text(

@@ -225,6 +225,20 @@ class PrivateCorridorRoute(BaseModel):
         return self
 
 
+class SignalControlConfig(BaseModel):
+    """TLS / junction ids for adaptive control (algorithms 2 and 3)."""
+
+    model_config = ConfigDict(extra="allow")
+
+    adaptive_tls_junction_ids: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Traffic-light ids to union into ActuatedGapOut / future PPO. "
+            "Algorithm 1 excludes these except bottleneck_junction.id."
+        ),
+    )
+
+
 class PersonDemand(BaseModel):
     """Person / public transport demand settings."""
 
@@ -259,6 +273,7 @@ class CorridorConfigRoot(BaseModel):
     puv_routes: dict[str, PuvRoute]
     private_routes: dict[str, Any] = Field(default_factory=dict)
     turning_movement_demand: dict[str, Any] = Field(default_factory=dict)
+    signal_control: Optional[SignalControlConfig] = None
     person_demand: PersonDemand
     bottleneck_corridor_vss: Optional[dict[str, Any]] = None
 
@@ -459,6 +474,33 @@ class ConfigParser:
 
     def get_person_demand(self) -> PersonDemand:
         return self._ensure_loaded().person_demand
+
+    def get_adaptive_tls_junction_ids(self) -> list[str]:
+        """TLS ids for algorithm 2 (actuated gap-out) and 3 (PPO); same list until PPO diverges."""
+        sc = self._ensure_loaded().signal_control
+        if sc is None:
+            return []
+        return list(sc.adaptive_tls_junction_ids)
+
+    def get_ppo_tls_junction_ids(self) -> list[str]:
+        """Reserved for PPO (algorithm 3); currently identical to get_adaptive_tls_junction_ids()."""
+        return list(self.get_adaptive_tls_junction_ids())
+
+    def get_fixed_time_tls_exclusions(self) -> list[str]:
+        """
+        Algorithm 1 must not run fixed programs on these TLS ids.
+
+        Excludes every adaptive id except the pedestrian bottleneck (always baseline-managed).
+        """
+        root = self._ensure_loaded()
+        adaptive = set(self.get_adaptive_tls_junction_ids())
+        if not adaptive:
+            return []
+        try:
+            bj_id = str(root.person_demand.bottleneck_junction["id"])
+        except Exception:
+            bj_id = ""
+        return sorted(adaptive - {bj_id})
 
     def get_stochastic_stop_config(self) -> dict[str, Any]:
         return dict(self._ensure_stochastic())

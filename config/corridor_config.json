@@ -1968,7 +1968,7 @@
         ],
         "demand_source": {
           "type": "volumes_by_band",
-          "notes": "Campus egress to Talamban. Physical source edge matches TAZ taz_5 (539763083#2). When school is closed, TraCI/taz_handoff may attribute to taz_4 per time_windows.taz_transitions \u2014 routing unchanged here.",
+          "notes": "Campus egress to Talamban. TAZ taz_5 source edge is 539763083#2 (taz_gate.add.xml). When school is closed, TraCI/taz_handoff may attribute to taz_4 per time_windows.taz_transitions \u2014 routing unchanged here.",
           "volumes_by_band": {
             "offpeak_1": {
               "veh_passenger": 5,
@@ -2228,7 +2228,43 @@
         "source_taz": "taz_5",
         "edges": [
           "539763083#2",
-          "-39819194#36"
+          "-39819194#36",
+          "1519100542",
+          "-39819194#34",
+          "-39819194#33",
+          "-39819194#32",
+          "-39819194#30",
+          "-39819194#29",
+          "-39819194#28",
+          "-39819194#27",
+          "-39819194#26",
+          "-39819194#25",
+          "-39819194#22",
+          "-39819194#21",
+          "-39819194#18",
+          "-39819194#17",
+          "-39819194#15",
+          "-39819194#14",
+          "-39819194#13",
+          "-39819194#12",
+          "-39819194#11",
+          "-39819194#10",
+          "-39819194#9",
+          "-39819194#8",
+          "-39819194#7",
+          "-39819194#6",
+          "-39819194#4",
+          "-39819194#3",
+          "-39819194#2",
+          "-39819194#0",
+          "-1472049211#11",
+          "-1472049211#10",
+          "-1472049211#9",
+          "-1472049211#8",
+          "-1472049211#7",
+          "-1472049211#3",
+          "-1472049211#1",
+          "-1472049211#0"
         ],
         "eligible_vtypes": [
           "veh_passenger",
@@ -2243,7 +2279,7 @@
           "peak_2"
         ],
         "turn_restriction_ref": "traffic_controls.usc_right_turn_only_peak2",
-        "notes": "Left turn blocked 16:30-19:00 by TraCI. Available 16:00-16:30 and after 19:00."
+        "notes": "Starts on taz_5 source 539763083#2; left turn blocked 16:30-19:00 by TraCI. Available 16:00-16:30 and after 19:00."
       }
     },
     "bicycle_derived": {
@@ -2375,6 +2411,21 @@
         }
       }
     }
+  },
+  "signal_control": {
+    "_notes": [
+      "SUMO traffic-light ids (tlLogic id) match junction ids when signals exist. Current map.net.xml is mostly priority junctions; only bottleneck_junction may have tlsLogic until the network is upgraded.",
+      "Algorithm 1 (FixedTime): excludes adaptive_tls_junction_ids except person_demand.bottleneck_junction.id (pedestrian phase baseline).",
+      "Algorithm 2 (ActuatedGapOut): unions adaptive_tls_junction_ids; gap-out uses detectors only where MONITORED_E2_BY_AREA resolves \u2014 other ids get actuated 4-phase program without gap-out until detectors/TLS exist.",
+      "Algorithm 3 (PPO, future): use ConfigParser.get_ppo_tls_junction_ids() \u2014 same list until PPO training defines a subset."
+    ],
+    "adaptive_tls_junction_ids": [
+      "cluster1519100521_cluster_324580480_5222533058",
+      "cluster_1087778544_5222533060",
+      "1087778564",
+      "cluster1519100669_cluster_449766650_6337096462",
+      "cluster_1111307407_323632095"
+    ]
   },
   "person_demand": {
     "_notes": [

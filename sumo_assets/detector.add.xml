@@ -1,18 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-20T14:21:02.325092+08:00 by Eclipse SUMO netedit 1.26.0
+<!-- generated on 2026-04-23T13:49:08.824828+08:00 by Eclipse SUMO netedit 1.26.0
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
     <!-- Detectors -->
-    <inductionLoop id="e1_usc_1_b" lane="1380229377_1" pos="1.0" period="1.00" file="../output/e1_usc_1_b.xml"/>
-    <inductionLoop id="e1_usc_2_b_right" lane="39819194#34_1" pos="-5.00" friendlyPos="1" period="1.00" file="../output/e1_usc_2_b_right.xml"/>
-    <inductionLoop id="e1_usc_2_e" lane="539763476#3_0" pos="1.0" friendlyPos="1" period="1.00" file="../output/e1_usc_2_e.xml"/>
-    <inductionLoop id="e1_usc_2_a_left" lane="1519100542_2" pos="-5.00" period="1.00" file="../output/e1_usc_2_a_left.xml"/>
-    <inductionLoop id="e1_usc_2_d_left" lane="-39819194#34_2" pos="1.0" period="1.00" file="../output/e1_usc_2_d_left.xml"/>
-    <inductionLoop id="e1_usc_2_c_right" lane="39819194#35_1" pos="1.0" period="1.00" file="../output/e1_usc_2_c_right.xml"/>
-    <inductionLoop id="e1_usc_1_f_left" lane="-39819194#28_2" pos="1.0" period="1.00" file="../output/e1_usc_1_f_left.xml"/>
-    <inductionLoop id="e1_usc_1_g_right" lane="39819194#29_1" pos="1.0" period="1.00" file="../output/e1_usc_1_g_right.xml"/>
     <inductionLoop id="e1_cab_a_left" lane="-32744073_2" pos="-10.00" period="1.00" file="../output/e1_cab_a_left.xml"/>
     <inductionLoop id="e1_cab_a_right" lane="-32744073_1" pos="-10.00" period="1.00" file="../output/e1_cab_a_right.xml"/>
     <inductionLoop id="e1_cab_b_left" lane="-39819194#2_2" pos="-10.00" period="1.00" file="../output/e1_cab_b_left.xml"/>
@@ -21,9 +13,19 @@
     <inductionLoop id="e1_cab_c_right" lane="1472049211#12_1" pos="-10.00" period="1.00" file="../output/e1_cab_c_right.xml"/>
     <inductionLoop id="e1_usc_1_a_left" lane="-39819194#29_2" pos="-10.00" period="1.00" file="../output/e1_usc_1_a_left.xml"/>
     <inductionLoop id="e1_usc_1_a_right" lane="-39819194#29_1" pos="-10.00" period="1.00" file="../output/e1_usc_1_a_right.xml"/>
+    <inductionLoop id="e1_usc_1_b" lane="1380229377_1" pos="1.00" period="1.00" file="../output/e1_usc_1_b.xml"/>
     <inductionLoop id="e1_usc_1_d_left" lane="39819194#28_2" pos="-10.00" period="1.00" file="../output/e1_usc_1_d_left.xml"/>
     <inductionLoop id="e1_usc_1_d_right" lane="39819194#28_1" pos="-10.00" period="1.00" file="../output/e1_usc_1_d_right.xml"/>
     <inductionLoop id="e1_usc_1_e" lane="-626932716#0_1" pos="1.00" period="1.00" file="../output/e1_usc_1_e.xml"/>
+    <inductionLoop id="e1_usc_1_f_left" lane="-39819194#28_2" pos="1.00" period="1.00" file="../output/e1_usc_1_f_left.xml"/>
+    <inductionLoop id="e1_usc_1_g_right" lane="39819194#29_1" pos="1.00" period="1.00" file="../output/e1_usc_1_g_right.xml"/>
+    <inductionLoop id="e1_usc_2_a_left" lane="1519100542_2" pos="-5.00" period="1.00" file="../output/e1_usc_2_a_left.xml"/>
+    <inductionLoop id="e1_usc_2_b_right" lane="39819194#34_1" pos="-5.00" friendlyPos="1" period="1.00" file="../output/e1_usc_2_b_right.xml"/>
+    <inductionLoop id="e1_usc_2_c_right" lane="39819194#35_1" pos="1.00" period="1.00" file="../output/e1_usc_2_c_right.xml"/>
+    <inductionLoop id="e1_usc_2_d_left" lane="-39819194#34_2" pos="1.00" period="1.00" file="../output/e1_usc_2_d_left.xml"/>
+    <inductionLoop id="e1_usc_2_e" lane="539763476#3_0" pos="1.00" friendlyPos="1" period="1.00" file="../output/e1_usc_2_e.xml"/>
+    <inductionLoop id="e1_usc_3_a" lane="539763083#2_1" pos="-1.00" period="300.00" file="../output/e1_usc_3_a.xml"/>
+    <laneAreaDetector id="e2_usc_2_c" lane="539763476#1_0" pos="-40.00" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_2_c.xml"/>
     <laneAreaDetector id="e2_cab_a_left" lanes="-363679482#0_2 -32744073_2" endPos="100.00" friendlyPos="1" period="300.00" file="../output/e2_cab_a_left.xml"/>
     <laneAreaDetector id="e2_cab_a_right" lanes="-363679482#0_1 -32744073_1" endPos="100.00" friendlyPos="1" period="300.00" file="../output/e2_cab_a_right.xml"/>
     <laneAreaDetector id="e2_cab_b_left" lanes="-39819194#4_2 -39819194#3_2 -39819194#2_2" endPos="100.00" friendlyPos="1" period="300.00" file="../output/e2_cab_b_left.xml"/>
@@ -52,4 +54,5 @@
     <laneAreaDetector id="e2_usc_1_d_right_puv" lane="39819194#28_1" pos="-40.00" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_1_d_right_puv.xml" vTypes="puv_traditional puv_modern puv_bus puv_traditional_tal puv_modern_tal puv_bus_tal"/>
     <laneAreaDetector id="e2_usc_2_a_left" lane="1519100542_2" pos="-40.00" length="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_2_a_left.xml"/>
     <laneAreaDetector id="e2_usc_2_b_right" lanes="39819194#32_1 39819194#33_1 39819194#34_1" endPos="40.00" friendlyPos="1" period="300.00" file="../output/e2_usc_2_b_right.xml"/>
+    <laneAreaDetector id="e2_usc_3_a" lanes="539763083#0_1 539763083#1_1 539763083#2_1" endPos="100.00" friendlyPos="1" period="300.00" file="../output/e2_usc_3_a.xml"/>
 </additional>

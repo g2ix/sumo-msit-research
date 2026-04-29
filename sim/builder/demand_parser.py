@@ -536,6 +536,7 @@ class DemandParser:
         run_seed: int,
         *,
         include_persons: bool = False,
+        demand_multiplier: float = 1.0,
     ) -> str | None:
         """
         Emit TAZ micro and bicycle layers (and optionally pedestrians) without main-corridor duplicate.
@@ -551,7 +552,7 @@ class DemandParser:
         stem = _resolve_demand_stem(scenario_id)
         raw = _load_demand_json(self._project_root, stem)
         file_m = _load_scenario_demand_multiplier(self._project_root, scenario_id)
-        effective_mult = float(file_m)
+        effective_mult = float(file_m) * float(demand_multiplier)
 
         horizon = int(raw.get("horizon_seconds", 0))
         if horizon <= 0:
