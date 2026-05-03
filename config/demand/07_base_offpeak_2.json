@@ -1,7 +1,7 @@
 {
   "scenario_id": "07_base_offpeak_2",
   "horizon_seconds": 18000,
-  "notes": "Evening off-peak demand. Volumes are totals over horizon_seconds. Divide by (horizon_seconds/3600) to get veh/hr. School TAZ note: taz_3/taz_4/taz_5 inactive \u2014 school closed. active_bands restriction on taz_3/taz_4/taz_5 entries: [].",
+  "notes": "Evening off-peak demand. Volumes are totals over horizon_seconds. Divide by (horizon_seconds/3600) to get veh/hr. School TAZ note: taz_3/taz_4/taz_5 inactive — school closed. active_bands restriction on taz_3/taz_4/taz_5 entries: [].",
   "macro_zones": [
     "talamban",
     "center",
@@ -103,9 +103,11 @@
   },
   "macro_composition": {
     "base_private_total": {
-      "veh_passenger_total": 750,
-      "veh_motorcycle_total": 675,
-      "private_total": 1425
+      "veh_passenger_total": 450,
+      "veh_motorcycle_total": 405,
+      "veh_coaster_total": 18,
+      "veh_cargo_van_total": 78,
+      "private_total": 855
     },
     "rules": [
       {

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-05-03T02:20:30.510023+08:00 by Eclipse SUMO sumo 1.26.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\../../sumo_assets/map.net.xml"/>
+        <route-files value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1777745857707.rou.xml,C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1777745857707_demand_supplement.rou.xml"/>
+        <additional-files value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\bus_stop.add.xml,C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\vss.add.xml,C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\../../sumo_assets/detector.add.xml,C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\../../sumo_assets/taz_gate.add.xml,C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\../../sumo_assets/vtypes.add.xml"/>
+    </input>
+
+    <output>
+        <summary-output value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1777745857707/summary.xml"/>
+        <tripinfo-output value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1777745857707/tripinfo.xml"/>
+        <edgedata-output value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1777745857707/e1_output.xml"/>
+        <lanedata-output value="C:\Users\gsaba\OneDrive\Desktop\sumo-msit-research\data\generated\scenario_combined_fixed_42_1777745857707/e2_output.xml"/>
+    </output>
+
+    <time>
+        <begin value="0.0"/>
+        <end value="82800.0"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <processing>
+        <extrapolate-departpos value="true"/>
+        <lateral-resolution value="0.8"/>
+        <lanechange.overtake-right value="true"/>
+        <pedestrian.model value="striping"/>
+        <pedestrian.timegap-crossing value="5"/>
+    </processing>
+
+    <report>
+        <no-step-log value="true"/>
+    </report>
+
+    <traci_server>
+        <remote-port value="8813"/>
+    </traci_server>
+
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+
+    <gui_only>
+        <quit-on-end value="true"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="offpeak_1_dp_l2_66_veh_passenger_taz_12_taz_11.0" depart="3.00" departLane="-95910733#0_0" departPos="4.60" departPosLat="0.00" departSpeed="0.00" departDelay="3.00" arrival="83.00" arrivalLane="93289829_0" arrivalPos="126.56" arrivalPosLat="-0.70" arrivalSpeed="12.36" duration="80.00" routeLength="832.40" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="7.17" rerouteNo="1" devices="tripinfo_offpeak_1_dp_l2_66_veh_passenger_taz_12_taz_11.0 routing_offpeak_1_dp_l2_66_veh_passenger_taz_12_taz_11.0" vType="veh_passenger" speedFactor="0.92" vaporized=""/>
+    <tripinfo id="offpeak_1_dp_l2_400_veh_motorcycle_taz_2_taz_1.0" depart="29.50" departLane="34131203#3_0" departPos="2.10" departPosLat="0.00" departSpeed="0.00" departDelay="29.50" arrival="86.50" arrivalLane="-137631289_0" arrivalPos="36.54" arrivalPosLat="1.05" arrivalSpeed="9.17" duration="57.00" routeLength="209.52" waitingTime="10.00" waitingCount="1" stopTime="0.00" timeLoss="34.88" rerouteNo="1" devices="tripinfo_offpeak_1_dp_l2_400_veh_motorcycle_taz_2_taz_1.0 routing_offpeak_1_dp_l2_400_veh_motorcycle_taz_2_taz_1.0" vType="veh_motorcycle" speedFactor="0.76" vaporized=""/>
+    <tripinfo id="offpeak_1_dp_l2_320_veh_passenger_taz_10_taz_9.0" depart="55.00" departLane="-959692369#0_0" departPos="4.60" departPosLat="0.00" departSpeed="0.00" departDelay="55.00" arrival="88.50" arrivalLane="93289823#1_0" arrivalPos="108.47" arrivalPosLat="-0.70" arrivalSpeed="13.83" duration="33.50" routeLength="367.08" waitingTime="0.50" waitingCount="1" stopTime="0.00" timeLoss="5.58" rerouteNo="1" devices="tripinfo_offpeak_1_dp_l2_320_veh_passenger_taz_10_taz_9.0 routing_offpeak_1_dp_l2_320_veh_passenger_taz_10_taz_9.0" vType="veh_passenger" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="offpeak_1_dp_l2_318_veh_motorcycle_taz_10_taz_7.0" depart="51.00" departLane="-959692369#0_0" departPos="2.10" departPosLat="0.00" departSpeed="0.00" departDelay="51.00" arrival="100.50" arrivalLane="38192163_0" arrivalPos="58.29" arrivalPosLat="-1.20" arrivalSpeed="5.92" duration="49.50" routeLength="461.21" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="9.32" rerouteNo="1" devices="tripinfo_offpeak_1_dp_l2_318_veh_motorcycle_taz_10_taz_7.0 routing_offpeak_1_dp_l2_318_veh_motorcycle_taz_10_taz_7.0" vType="veh_motorcycle" speedFactor="1.11" vaporized=""/>
+    <tripinfo id="offpeak_1_dp_l2_28_veh_passenger_taz_14_taz_11.0" depart="4.50" departLane="-93415259#0_0" departPos="4.60" departPosLat="0.00" departSpeed="0.00" departDelay="4.50" arrival="103.50" arrivalLane="93289829_0" arrivalPos="126.56" arrivalPosLat="-0.70" arrivalSpeed="13.38" duration="99.00" routeLength="1150.78" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="14.44" rerouteNo="1" devices="tripinfo_offpeak_1_dp_l2_28_veh_passenger_taz_14_taz_11.0 routing_offpeak_1_dp_l2_28_veh_passenger_taz_14_taz_11.0" vType="veh_passenger" speedFactor="1.06" vaporized=""/>
+    <tripinfo id="offpeak_1_dp_l2_451_veh_passenger_taz_9_taz_0.0" depart="30.00" departLane="-93289824_0" departPos="4.60" departPosLat="0.00" departSpeed="0.00" departDelay="30.00" arrival="104.50" arrivalLane="1472074768_0" arrivalPos="34.38" arrivalPosLat="-0.70" arrivalSpeed="6.51" duration="74.50" routeLength="808.34" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="13.00" rerouteNo="1" devices="tripinfo_offpeak_1_dp_l2_451_veh_passenger_taz_9_taz_0.0 routing_offpeak_1_dp_l2_451_veh_passenger_taz_9_taz_0.0" vType="veh_passenger" speedFactor="1.38" vaporized=""/>
+    <tripinfo id="scenario_combined_fixed_42_1777745857707_priv_center_to_taz_4_offpeak_1_veh_passenger.0" depart="18.50" departLane="-1472066136#22_1" departPos="4.60" departPosLat="0.00" departSpeed="0.00" departDelay="18.50" arrival="107.50" arrivalLane="626932716#1_1" arrivalPos="97.55" arrivalPosLat="-0.70" arrivalSpeed="6.21" duration="89.00" routeLength="973.57" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="7.74" rerouteNo="0" devices="tripinfo_scenario_combined_fixed_42_1777745857707_priv_center_to_taz_4_offpeak_1_veh_passenger.0 routing_scenario_combined_fixed_42_1777745857707_priv_center_to_taz_4_offpeak_1_veh_passenger.0" vType="veh_passenger" speedFactor="1.14" vaporized=""/>
+    <tripinfo id="offpeak_1_dp_l2_29_veh_motorcycle_taz_14_taz_11.0" depart="6.50" departLane="-93415259#0_0" departPos="2.10" departPosLat="0.00" departSpeed="0.00" departDelay="6.50" arrival="110.50" arrivalLane="93289829_0" arrivalPos="126.56" arrivalPosLat="-1.20" arrivalSpeed="13.67" duration="104.00" routeLength="1153.28" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="19.72" rerouteNo="1" devices="tripinfo_offpeak_1_dp_l2_29_veh_motorcycle_taz_14_taz_11.0 routing_offpeak_1_dp_l2_29_veh_motorcycle_taz_14_taz_11.0" vType="veh_motorcycle" speedFactor="1.17" vaporized=""/>
+    <tripinfo id="scenario_combined_fixed_42_1777745857707_priv_mandaue_to_talamban_offpeak_1_veh_passenger.0" depart="0.00" departLane="-363679482#12_1" departPos="4.60" departPosLat="0.00" departSpeed="0.00" departDelay="0.00" arrival="111.00" arrivalLane="-1472049211#0_1" arrivalPos="304.27" arrivalPosLat="-0.70" arrivalSpeed="12.07" duration="111.00" routeLength="1271.09" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="6.72" rerouteNo="0" devices="tripinfo_scenario_combined_fixed_42_1777745857707_priv_mandaue_to_talamban_offpeak_1_veh_passenger.0 routing_scenario_combined_fixed_42_1777745857707_priv_mandaue_to_talamban_offpeak_1_veh_passenger.0" vType="veh_passenger" speedFactor="0.88" vaporized=""/>

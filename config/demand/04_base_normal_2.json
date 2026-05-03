@@ -62,47 +62,49 @@
   ],
   "flows_main_corridors": {
     "talamban_to_center": {
-      "veh_passenger": 224,
-      "veh_motorcycle": 168,
-      "veh_coaster": 11,
-      "veh_cargo_van": 22
+      "veh_passenger": 1000,
+      "veh_motorcycle": 300,
+      "veh_coaster": 20,
+      "veh_cargo_van": 20
     },
     "talamban_to_mandaue": {
-      "veh_passenger": 112,
-      "veh_motorcycle": 84,
-      "veh_coaster": 6,
-      "veh_cargo_van": 22
+      "veh_passenger": 500,
+      "veh_motorcycle": 200,
+      "veh_coaster": 20,
+      "veh_cargo_van": 20
     },
     "center_to_talamban": {
-      "veh_passenger": 224,
-      "veh_motorcycle": 168,
-      "veh_coaster": 11,
-      "veh_cargo_van": 22
+      "veh_passenger": 600,
+      "veh_motorcycle": 300,
+      "veh_coaster": 20,
+      "veh_cargo_van": 20
     },
     "center_to_mandaue": {
-      "veh_passenger": 112,
-      "veh_motorcycle": 168,
-      "veh_coaster": 6,
-      "veh_cargo_van": 34
+      "veh_passenger": 400,
+      "veh_motorcycle": 200,
+      "veh_coaster": 20,
+      "veh_cargo_van": 20
     },
     "mandaue_to_talamban": {
-      "veh_passenger": 84,
-      "veh_motorcycle": 84,
-      "veh_coaster": 0,
-      "veh_cargo_van": 22
+      "veh_passenger": 200,
+      "veh_motorcycle": 200,
+      "veh_coaster": 20,
+      "veh_cargo_van": 20
     },
     "mandaue_to_center": {
-      "veh_passenger": 84,
-      "veh_motorcycle": 84,
-      "veh_coaster": 0,
-      "veh_cargo_van": 22
+      "veh_passenger": 400,
+      "veh_motorcycle": 200,
+      "veh_coaster": 20,
+      "veh_cargo_van": 20
     }
   },
   "macro_composition": {
     "base_private_total": {
-      "veh_passenger_total": 1500,
-      "veh_motorcycle_total": 1350,
-      "private_total": 2850
+      "veh_passenger_total": 3100,
+      "veh_motorcycle_total": 1400,
+      "veh_coaster_total": 120,
+      "veh_cargo_van_total": 120,
+      "private_total": 4500
     },
     "rules": [
       {

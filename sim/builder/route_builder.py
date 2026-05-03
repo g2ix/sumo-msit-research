@@ -849,10 +849,11 @@ class RouteBuilder:
             },
         )
         edges_all = self._bottleneck_corridor_vss_edges(root)
+        lane_ids_by_edge = self._lane_ids_by_edge(edges_all) if edges_all else {}
         if self._enable_bottleneck_corridor_vss and edges_all:
-            self._write_vss_bottleneck_schedule(additional, root, edges_all)
+            self._write_vss_bottleneck_schedule(additional, root, edges_all, lane_ids_by_edge)
         else:
-            self._write_vss_legacy_fixed(additional, root)
+            self._write_vss_legacy_fixed(additional, root, lane_ids_by_edge)
         tree = ET.ElementTree(additional)
         ET.indent(tree, space="  ")
         path.write_text(
@@ -890,14 +891,50 @@ class RouteBuilder:
     def _kmh_to_ms(kmh: float) -> float:
         return float(kmh) / 3.6
 
-    def _write_vss_legacy_fixed(self, additional: ET.Element, root: CorridorConfigRoot) -> None:
+    def _lane_ids_by_edge(self, edges: list[str]) -> dict[str, list[str]]:
+        """
+        Map edge id -> lane ids from map.net.xml.
+
+        Why: SUMO VSS applies only to the listed lanes. If we use only ``edge_0``,
+        vehicles traveling on other lanes will ignore the bottleneck schedule.
+        """
+        if not edges:
+            return {}
+        wanted = set(edges)
+        out: dict[str, list[str]] = {}
+        try:
+            for _ev, el in ET.iterparse(self._net_path(), events=("end",)):
+                # Important: do NOT clear lane elements here. If we clear them on their
+                # end-event, they will be removed before the parent <edge> end-event,
+                # and edge.findall("lane") would return empty.
+                if el.tag != "edge":
+                    continue
+                eid = el.get("id")
+                if not eid or eid not in wanted:
+                    el.clear()
+                    continue
+                lane_ids = [ln.get("id") for ln in el.findall("lane") if ln.get("id")]
+                if lane_ids:
+                    out[eid] = lane_ids
+                el.clear()
+        except OSError:
+            return {}
+        return out
+
+    def _write_vss_legacy_fixed(
+        self,
+        additional: ET.Element,
+        root: CorridorConfigRoot,
+        lane_ids_by_edge: dict[str, list[str]] | None = None,
+    ) -> None:
+        lane_map = lane_ids_by_edge or {}
         for vss_id, vb in root.vss_bottlenecks.items():
-            lane_id = f"{vb.edge}_0"
+            lanes = lane_map.get(vb.edge) or [f"{vb.edge}_0"]
             vss_el = ET.SubElement(
                 additional,
                 "variableSpeedSign",
                 id=vss_id,
-                lanes=lane_id,
+                lanes=" ".join(lanes),
             )
             ET.SubElement(
                 vss_el,
@@ -910,9 +947,11 @@ class RouteBuilder:
         additional: ET.Element,
         root: CorridorConfigRoot,
         edges: list[str],
+        lane_ids_by_edge: dict[str, list[str]] | None = None,
     ) -> None:
         if not edges:
             return
+        lane_map = lane_ids_by_edge or {}
 
         bc = root.bottleneck_corridor_vss
         if not isinstance(bc, dict):
@@ -924,12 +963,12 @@ class RouteBuilder:
 
         for i, edge in enumerate(edges):
             vss_id = _sanitize_xml_id(f"vss_bn_{i}_{edge.replace('#', '_').replace('-', 'm')}")
-            lane_id = f"{edge}_0"
+            lanes = lane_map.get(edge) or [f"{edge}_0"]
             vss_el = ET.SubElement(
                 additional,
                 "variableSpeedSign",
                 id=vss_id,
-                lanes=lane_id,
+                lanes=" ".join(lanes),
             )
             for band_id in ORDERED_BAND_IDS:
                 tb = root.time_bands.get(band_id)
