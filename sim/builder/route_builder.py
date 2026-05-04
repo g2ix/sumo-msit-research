@@ -279,6 +279,9 @@ class RouteBuilder:
         If a cell is missing, treated as 0. Campus overrides use ``demand_volumes["campus"][...]`` when present.
     output_dir
         Directory for generated artifacts (typically ``data/generated``).
+    net_path
+        Optional SUMO ``.net.xml`` used for shortest-path routing and net-derived checks.
+        Defaults to ``<project>/sumo_assets/map.net.xml``.
     """
 
     def __init__(
@@ -288,12 +291,17 @@ class RouteBuilder:
         demand_volumes: dict[str, Any],
         output_dir: str | Path,
         project_root: Path | None = None,
+        *,
+        net_path: Path | str | None = None,
     ) -> None:
         self.scenario_id = scenario_id
         self.run_seed = run_seed
         self.demand_volumes = demand_volumes
         self.output_dir = Path(output_dir)
         self.project_root = project_root or Path(__file__).resolve().parent.parent.parent
+        self._net_path_override: Path | None = (
+            Path(net_path).expanduser().resolve() if net_path is not None else None
+        )
         self._cp = ConfigParser(project_root=self.project_root)
         self.run_id = _sanitize_xml_id(f"{scenario_id}_{run_seed}")
         self._demand_multiplier = 1.0
@@ -328,6 +336,8 @@ class RouteBuilder:
         return self._cp.load()
 
     def _net_path(self) -> Path:
+        if self._net_path_override is not None:
+            return self._net_path_override
         return self.project_root / "sumo_assets" / "map.net.xml"
 
     def _private_edges_shortest_path(self, from_edge: str, to_edge: str) -> list[str]:

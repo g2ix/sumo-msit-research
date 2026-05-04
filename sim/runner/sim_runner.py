@@ -30,7 +30,31 @@ from sim.controllers.puv_stop_manager import PuvStopManager
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
+# Actuated TraCI runs use an alternate network (more TLS / upgraded corridor).
+_ACTUATED_NET_NAME = "map2.net.xml"
+_DEFAULT_NET_NAME = "map.net.xml"
+
 logger = logging.getLogger(__name__)
+
+
+def sumo_net_path_for_algorithm(project_root: Path, algorithm: str) -> Path:
+    """
+    Return the SUMO ``.net.xml`` used for routing and simulation.
+
+    ``actuated`` uses ``sumo_assets/map2.net.xml`` when that file exists; otherwise
+    falls back to ``map.net.xml`` with a warning. ``fixed`` always uses ``map.net.xml``.
+    """
+    assets = project_root / "sumo_assets"
+    if algorithm == "actuated":
+        p2 = assets / _ACTUATED_NET_NAME
+        if p2.is_file():
+            return p2.resolve()
+        logger.warning(
+            "%s missing under sumo_assets; using %s for actuated run.",
+            _ACTUATED_NET_NAME,
+            _DEFAULT_NET_NAME,
+        )
+    return (assets / _DEFAULT_NET_NAME).resolve()
 
 RunSummary = dict[str, Any]
 
@@ -203,6 +227,7 @@ def validate_environment() -> bool:
 
     for label, rel in [
         ("sumo_assets/map.net.xml", "sumo_assets/map.net.xml"),
+        ("sumo_assets/map2.net.xml (actuated runs)", "sumo_assets/map2.net.xml"),
         ("sumo_assets/bus_stop.add.xml", "sumo_assets/bus_stop.add.xml"),
         ("sumo_assets/detector.add.xml", "sumo_assets/detector.add.xml"),
         ("sumo_assets/taz_gate.add.xml", "sumo_assets/taz_gate.add.xml"),
@@ -331,12 +356,16 @@ class SimRunner:
             step_length = float(scenario["step_length"])
             kpi_collection_begin = float(scenario.get("kpi_collection_begin", sumo_begin))
 
+            net_path = sumo_net_path_for_algorithm(self._project_root, self._algorithm)
+            summary["sumo_net_path"] = str(net_path)
+
             config_parser = ConfigParser(project_root=self._project_root)
             demand_parser = DemandParser(project_root=self._project_root)
             demand_result: DemandResult = demand_parser.parse(
                 self._scenario_id,
                 self._seed,
                 self._demand_multiplier,
+                sumo_net_path=net_path,
             )
             summary["demand_summary"] = demand_result.summary
 
@@ -350,6 +379,7 @@ class SimRunner:
                 demand_volumes=demand_volumes,
                 output_dir=self._output_dir,
                 project_root=self._project_root,
+                net_path=net_path,
             )
             file_m = float(scenario.get("demand_multiplier", 1.0))
             rb._demand_multiplier = file_m * self._demand_multiplier
@@ -362,13 +392,13 @@ class SimRunner:
                 self._seed,
                 include_persons=True,
                 demand_multiplier=self._demand_multiplier,
+                sumo_net_path=net_path,
             )
             if supp_xml:
                 supp_path = self._output_dir / f"{self._run_id}_demand_supplement.rou.xml"
                 supp_path.write_text(supp_xml, encoding="utf-8")
                 _merge_supplement_into_main_route_file(rou_path, supp_path)
 
-            net_path = self._project_root / "sumo_assets" / "map.net.xml"
             supp_stub = self._output_dir / f"{self._run_id}_demand_supplement.rou.xml"
             route_supp_arg = str(supp_stub) if supp_stub.is_file() else None
 
@@ -432,10 +462,6 @@ class SimRunner:
                 delay_ms = (os.environ.get("SUMO_GUI_DELAY_MS") or "").strip()
                 if delay_ms:
                     cmd.extend(["--delay", delay_ms])
-                # When sumo-gui exits or crashes, TraCI raises FatalTraCIError; --log captures why.
-                sumo_log_path = self._output_dir / f"{self._run_id}.sumo.log"
-                cmd.extend(["--log", str(sumo_log_path)])
-                summary["sumo_log_path"] = str(sumo_log_path)
                 if os.environ.get("SUMO_GUI_DISABLE_TEXTURES", "").strip() in (
                     "1",
                     "true",
@@ -444,13 +470,21 @@ class SimRunner:
                     cmd.append("--disable-textures")
                 logger.info(
                     "GUI mode: --start (TraCI requires simulation started in sumo-gui); "
-                    "SUMO messages -> %s. "
                     "After traci.start, sleeping 2s for GUI/GPU sync; then 0.02s per step (override "
                     "SUMO_GUI_TRACI_YIELD_SEC). Optional: SUMO_GUI_DELAY_MS (--delay), "
                     "SUMO_GUI_DISABLE_TEXTURES=1. "
                     "Do not press Stop, zoom aggressively, or close the window while the runner is active.",
-                    sumo_log_path,
                 )
+
+            # Headless TraCI previously had no SUMO message log; FatalTraCIError then had no artifact
+            # to inspect. Always write SUMO stderr/messages for TraCI runs (GUI + headless).
+            if self._use_traci:
+                sumo_log_path = self._output_dir / f"{self._run_id}.sumo.log"
+                if not any(a == "--log" for a in cmd):
+                    cmd.extend(["--log", str(sumo_log_path)])
+                summary["sumo_log_path"] = str(sumo_log_path)
+                if self._gui:
+                    logger.info("SUMO messages -> %s", sumo_log_path)
 
             if self._gui and self._use_traci and "--start" not in cmd:
                 cmd.append("--start")
@@ -537,6 +571,12 @@ class SimRunner:
                                 "Mitigations: delay after start (applied), 20 ms yield per step "
                                 "(default; override SUMO_GUI_TRACI_YIELD_SEC), SUMO_GUI_DISABLE_TEXTURES=1.",
                                 log_hint or "(no log path)",
+                            )
+                        else:
+                            logger.warning(
+                                "Headless: SUMO closed TraCI before scenario end — usually a SUMO "
+                                "fatal error, assertion, or crash. Inspect SUMO log: %s",
+                                log_hint or "(no log path; unexpected if use_traci)",
                             )
                         summary["error"] = (
                             f"TraCI connection lost at t={last_sim_time}: {e}"

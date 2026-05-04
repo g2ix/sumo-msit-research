@@ -21,6 +21,55 @@ def _posix_rel(path: Path, start: Path) -> str:
     return Path(rel).as_posix()
 
 
+def _local_xml_tag(elem: ET.Element) -> str:
+    tag = elem.tag
+    if isinstance(tag, str) and "}" in tag:
+        return tag.split("}", 1)[1]
+    return str(tag)
+
+
+def materialize_run_scoped_detector_additional(
+    *,
+    project_root: Path,
+    output_dir: Path,
+    run_id: str,
+) -> Path | None:
+    """
+    Copy ``sumo_assets/detector.add.xml`` into ``output_dir / run_id / detector_run.add.xml``,
+    rewriting each detector ``file=`` to ``detectors/<basename>``.
+
+    Paths must be **relative to that additional file's directory** (``.../<run_id>/``); SUMO
+    does not resolve them from ``data/generated/``. Using ``<run_id>/detectors/...`` would
+    incorrectly nest ``<run_id>/<run_id>/detectors/``.
+    """
+    template = (project_root / "sumo_assets" / "detector.add.xml").resolve()
+    if not template.is_file():
+        return None
+    run_out = (output_dir / run_id).resolve()
+    det_sub = "detectors"
+    run_out.mkdir(parents=True, exist_ok=True)
+    (run_out / det_sub).mkdir(parents=True, exist_ok=True)
+
+    tree = ET.parse(template)
+    root = tree.getroot()
+    rel_prefix = f"{det_sub}/"
+    for el in root.iter():
+        if _local_xml_tag(el) not in ("inductionLoop", "laneAreaDetector"):
+            continue
+        fp = el.get("file")
+        if not fp:
+            continue
+        base = Path(fp.replace("\\", "/")).name
+        el.set("file", f"{rel_prefix}{base}")
+
+    out_add = run_out / "detector_run.add.xml"
+    out_add.write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode"),
+        encoding="utf-8",
+    )
+    return out_add
+
+
 def _dedupe_paths_keep_order(paths: list[Path]) -> list[Path]:
     seen: set[str] = set()
     out: list[Path] = []
@@ -38,8 +87,10 @@ class SumoCfgBuilder:
     Write ``{output_dir}/{run_id}.sumocfg`` with standard processing and outputs.
 
     Additional files are ordered: generated bus_stop / vss (if present), then
-    ``sumo_assets`` detector, taz_gate, vtypes, map.poly (if present), then any
-    extra paths from ``additional_files``.
+    a **run-scoped** copy of ``sumo_assets/detector.add.xml`` (detector ``file=`` paths
+    under ``detectors/`` next to ``detector_run.add.xml``, i.e. ``.../<run_id>/detectors/``),
+    then taz_gate, vtypes, map.poly (if present),
+    then any extra paths from ``additional_files``.
     """
 
     def __init__(
@@ -75,6 +126,7 @@ class SumoCfgBuilder:
         self.extrapolate_departpos = extrapolate_departpos
         self.output_dir = Path(output_dir)
         self.run_id = run_id
+        self._run_scoped_detector_add: Path | None = None
         self.gui = gui
         self.gui_autostart = gui_autostart
         self.project_root = project_root or Path(__file__).resolve().parent.parent.parent
@@ -100,9 +152,12 @@ class SumoCfgBuilder:
         if vss_gen.is_file():
             ordered.append(vss_gen)
 
+        det_path = assets / "detector.add.xml"
+        if self._run_scoped_detector_add is not None and self._run_scoped_detector_add.is_file():
+            det_path = self._run_scoped_detector_add
         ordered.extend(
             [
-                assets / "detector.add.xml",
+                det_path,
                 assets / "taz_gate.add.xml",
                 assets / "vtypes.add.xml",
             ],
@@ -140,7 +195,12 @@ class SumoCfgBuilder:
         out_dir.mkdir(parents=True, exist_ok=True)
         run_out = self._run_output_dir()
         run_out.mkdir(parents=True, exist_ok=True)
-        # sumo_assets/detector.add.xml uses file="../output/*.xml" → project_root/output/
+        self._run_scoped_detector_add = materialize_run_scoped_detector_additional(
+            project_root=self.project_root,
+            output_dir=out_dir,
+            run_id=self.run_id,
+        )
+        # Legacy path (older tools); per-run study detectors use run_out/detectors/.
         (self.project_root / "output").mkdir(parents=True, exist_ok=True)
 
         sumocfg_path = self._sumocfg_path()

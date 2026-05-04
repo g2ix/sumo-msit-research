@@ -344,20 +344,23 @@ def _school_taz_active(taz_id: str, taz_entries: Mapping[str, dict[str, Any]]) -
     return True
 
 
-def _shortest_path_edges(project_root: Path, from_edge: str, to_edge: str) -> list[str]:
+def _shortest_path_edges(from_edge: str, to_edge: str, *, net_path: Path) -> list[str]:
     sumolib = _import_sumolib()
-    net_path = project_root / "sumo_assets" / "map.net.xml"
     net = sumolib.net.readNet(str(net_path))
     ef = net.getEdge(from_edge)
     et = net.getEdge(to_edge)
     path, _cost = net.getShortestPath(ef, et)
     if not path:
-        raise ValueError(f"No shortest path from edge {from_edge!r} to {to_edge!r}")
+        raise ValueError(
+            f"No shortest path from edge {from_edge!r} to {to_edge!r} in {net_path}",
+        )
     return dedupe_consecutive_edges([e.getID() for e in path], None)
 
 
 def _edges_for_private_corridor_route(
-    project_root: Path, pr: PrivateCorridorRoute
+    pr: PrivateCorridorRoute,
+    *,
+    net_path: Path,
 ) -> list[str]:
     """Edges for supplement / bike layers: fixed list or shortest path (same as route_builder)."""
     if pr.routing == "fixed_edges":
@@ -365,14 +368,17 @@ def _edges_for_private_corridor_route(
             raise ValueError(f"Private route {pr.id!r} requires edges for fixed_edges routing.")
         return dedupe_consecutive_edges(list(pr.edges), None)
     if pr.routing == "edge" and pr.from_edge and pr.to_edge:
-        return _shortest_path_edges(project_root, pr.from_edge, pr.to_edge)
+        return _shortest_path_edges(pr.from_edge, pr.to_edge, net_path=net_path)
     raise ValueError(
         f"Private route {pr.id!r}: cannot resolve edges for routing {pr.routing!r}.",
     )
 
 
 def _shortest_pedestrian_path_edges(
-    project_root: Path, from_edge: str, to_edge: str
+    from_edge: str,
+    to_edge: str,
+    *,
+    net_path: Path,
 ) -> list[str] | None:
     """Shortest path for ``vClass=pedestrian`` (sidewalks, crossings, walking areas).
 
@@ -382,7 +388,6 @@ def _shortest_pedestrian_path_edges(
     loading the net so junction links are available to the router.
     """
     sumolib = _import_sumolib()
-    net_path = project_root / "sumo_assets" / "map.net.xml"
     net = sumolib.net.readNet(str(net_path), withPedestrianConnections=True)
     ef = net.getEdge(from_edge)
     et = net.getEdge(to_edge)
@@ -502,7 +507,14 @@ class DemandParser:
         scenario_id: str,
         run_seed: int,
         demand_multiplier: float = 1.0,
+        *,
+        sumo_net_path: Path | None = None,
     ) -> DemandResult:
+        routing_net = (
+            sumo_net_path.expanduser().resolve()
+            if sumo_net_path is not None
+            else (self._project_root / "sumo_assets" / "map.net.xml").resolve()
+        )
         stem = _resolve_demand_stem(scenario_id)
         raw = _load_demand_json(self._project_root, stem)
         file_m = _load_scenario_demand_multiplier(self._project_root, scenario_id)
@@ -524,6 +536,7 @@ class DemandParser:
             run_seed,
             effective_mult,
             rng,
+            routing_net,
         )
 
         macro = raw.get("macro_composition")
@@ -547,6 +560,7 @@ class DemandParser:
             run_seed,
             flows_block,
             rng,
+            routing_net,
         )
 
         ped = raw.get("pedestrians")
@@ -557,6 +571,7 @@ class DemandParser:
             run_seed,
             taz_entries,
             rng,
+            routing_net,
         )
 
         summary = {
@@ -581,6 +596,7 @@ class DemandParser:
         *,
         include_persons: bool = False,
         demand_multiplier: float = 1.0,
+        sumo_net_path: Path | None = None,
     ) -> str | None:
         """
         Emit TAZ micro and bicycle layers (and optionally pedestrians) without main-corridor duplicate.
@@ -593,6 +609,11 @@ class DemandParser:
         """
         if scenario_id not in SCENARIO_ID_MAP:
             return None
+        routing_net = (
+            sumo_net_path.expanduser().resolve()
+            if sumo_net_path is not None
+            else (self._project_root / "sumo_assets" / "map.net.xml").resolve()
+        )
         file_m = _load_scenario_demand_multiplier(self._project_root, scenario_id)
         effective_mult = float(file_m) * float(demand_multiplier)
         rng = np.random.default_rng(run_seed)
@@ -625,6 +646,7 @@ class DemandParser:
                     run_seed,
                     effective_mult,
                     rng,
+                    routing_net,
                 )
                 l1_scaled = {k: int(round(v * scale)) for k, v in l1_counts.items()}
 
@@ -661,6 +683,7 @@ class DemandParser:
                     run_seed,
                     flows_block,
                     rng,
+                    routing_net,
                 )
                 fragments.append(_prefix_route_xml_ids(l3_xml, f"{band_id}_"))
 
@@ -683,6 +706,7 @@ class DemandParser:
                         run_seed,
                         taz_entries,
                         rng,
+                        routing_net,
                     )
                     fragments.append(_prefix_route_xml_ids(l4_xml, f"{band_id}_"))
 
@@ -708,6 +732,7 @@ class DemandParser:
             run_seed,
             effective_mult,
             rng,
+            routing_net,
         )
         l1_scaled = {k: int(round(v * scale)) for k, v in l1_counts.items()}
 
@@ -744,6 +769,7 @@ class DemandParser:
             run_seed,
             flows_block,
             rng,
+            routing_net,
         )
         fragments.append(l3_xml)
 
@@ -766,6 +792,7 @@ class DemandParser:
                 run_seed,
                 taz_entries,
                 rng,
+                routing_net,
             )
             fragments.append(l4_xml)
 
@@ -838,6 +865,7 @@ class DemandParser:
         run_seed: int,
         demand_mult: float,
         rng: np.random.Generator,
+        routing_net: Path,
     ) -> tuple[str, dict[str, int]]:
         root_el = ET.Element(
             "routes",
@@ -854,7 +882,7 @@ class DemandParser:
                 continue
             pr = _get_corridor_route_by_corridor_id(self._cp, str(corridor_id))
             try:
-                edges = _edges_for_private_corridor_route(self._project_root, pr)
+                edges = _edges_for_private_corridor_route(pr, net_path=routing_net)
             except ValueError as e:
                 raise ValueError(f"Corridor {corridor_id!r}: {e}") from e
             rid = _sanitize_xml_id(f"dp_route_{corridor_id}")
@@ -1185,6 +1213,7 @@ class DemandParser:
         run_seed: int,
         flows_block: dict[str, Any],
         rng: np.random.Generator,
+        routing_net: Path,
     ) -> tuple[str, dict[str, int]]:
         bike_rule = derived.get("bicycles")
         if not isinstance(bike_rule, dict):
@@ -1237,7 +1266,7 @@ class DemandParser:
                 continue
             pr = _get_corridor_route_by_corridor_id(self._cp, str(corridor_id))
             try:
-                edges = _edges_for_private_corridor_route(self._project_root, pr)
+                edges = _edges_for_private_corridor_route(pr, net_path=routing_net)
             except ValueError:
                 continue
             rid = _sanitize_xml_id(f"dp_bike_route_{corridor_id}")
@@ -1272,6 +1301,7 @@ class DemandParser:
         run_seed: int,
         taz_entries: Mapping[str, dict[str, Any]],
         rng: np.random.Generator,
+        routing_net: Path,
     ) -> tuple[str, dict[str, int]]:
         try:
             n_persons = int(ped.get("persons_total", 0))
@@ -1348,7 +1378,11 @@ class DemandParser:
         def walk_edge_chain(fe: str, te: str) -> list[str] | None:
             key = (fe, te)
             if key not in walk_path_cache:
-                walk_path_cache[key] = _shortest_pedestrian_path_edges(self._project_root, fe, te)
+                walk_path_cache[key] = _shortest_pedestrian_path_edges(
+                    fe,
+                    te,
+                    net_path=routing_net,
+                )
             return walk_path_cache[key]
 
         def resolve_walk(
