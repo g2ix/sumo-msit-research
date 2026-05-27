@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-05-20T17:00:44.334569+08:00 by Eclipse SUMO GUI 1.26.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="D:\sumo-msit-research\data\generated\../../sumo_assets/map.net.xml"/>
+        <route-files value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779267593248.rou.xml,D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779267593248_demand_supplement.rou.xml"/>
+        <additional-files value="D:\sumo-msit-research\data\generated\bus_stop.add.xml,D:\sumo-msit-research\data\generated\vss.add.xml,D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779267593248/detector_run.add.xml,D:\sumo-msit-research\data\generated\../../sumo_assets/taz_gate.add.xml,D:\sumo-msit-research\data\generated\../../sumo_assets/vtypes.add.xml"/>
+    </input>
+
+    <output>
+        <summary-output value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779267593248/summary.xml"/>
+        <tripinfo-output value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779267593248/tripinfo.xml"/>
+        <edgedata-output value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779267593248/e1_output.xml"/>
+        <lanedata-output value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779267593248/e2_output.xml"/>
+    </output>
+
+    <time>
+        <begin value="17701.0"/>
+        <end value="23400.0"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <processing>
+        <extrapolate-departpos value="true"/>
+        <lateral-resolution value="0.8"/>
+        <lanechange.overtake-right value="true"/>
+        <pedestrian.model value="striping"/>
+        <pedestrian.timegap-crossing value="5"/>
+    </processing>
+
+    <report>
+        <no-step-log value="true"/>
+    </report>
+
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+
+    <gui_only>
+        <gui-settings-file value="D:\sumo-msit-research\data\generated\../../sumo_assets/map.view.xml"/>
+        <start value="true"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<detector xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/det_e1_file.xsd">
+    <interval begin="17701.00" end="18001.00" id="e1_usc_3_a" nVehContrib="0" flow="0.00" occupancy="0.00" speed="-1.00" harmonicMeanSpeed="-1.00" length="-1.00" nVehEntered="0"/>
+    <interval begin="18001.00" end="18301.00" id="e1_usc_3_a" nVehContrib="18" flow="216.00" occupancy="5.52" speed="4.69" harmonicMeanSpeed="4.57" length="4.28" nVehEntered="18"/>
+    <interval begin="18301.00" end="18601.00" id="e1_usc_3_a" nVehContrib="15" flow="180.00" occupancy="3.43" speed="4.37" harmonicMeanSpeed="4.21" length="3.00" nVehEntered="15"/>
+    <interval begin="18601.00" end="18901.00" id="e1_usc_3_a" nVehContrib="14" flow="168.00" occupancy="3.31" speed="4.60" harmonicMeanSpeed="4.53" length="3.25" nVehEntered="14"/>
+    <interval begin="18901.00" end="19120.50" id="e1_usc_3_a" nVehContrib="9" flow="147.61" occupancy="2.84" speed="4.70" harmonicMeanSpeed="4.53" length="3.11" nVehEntered="9"/>
+</detector>

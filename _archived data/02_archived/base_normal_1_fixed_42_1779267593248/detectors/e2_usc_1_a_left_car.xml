@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-05-20T17:00:44.340389+08:00 by Eclipse SUMO GUI 1.26.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="D:\sumo-msit-research\data\generated\../../sumo_assets/map.net.xml"/>
+        <route-files value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779267593248.rou.xml,D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779267593248_demand_supplement.rou.xml"/>
+        <additional-files value="D:\sumo-msit-research\data\generated\bus_stop.add.xml,D:\sumo-msit-research\data\generated\vss.add.xml,D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779267593248/detector_run.add.xml,D:\sumo-msit-research\data\generated\../../sumo_assets/taz_gate.add.xml,D:\sumo-msit-research\data\generated\../../sumo_assets/vtypes.add.xml"/>
+    </input>
+
+    <output>
+        <summary-output value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779267593248/summary.xml"/>
+        <tripinfo-output value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779267593248/tripinfo.xml"/>
+        <edgedata-output value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779267593248/e1_output.xml"/>
+        <lanedata-output value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779267593248/e2_output.xml"/>
+    </output>
+
+    <time>
+        <begin value="17701.0"/>
+        <end value="23400.0"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <processing>
+        <extrapolate-departpos value="true"/>
+        <lateral-resolution value="0.8"/>
+        <lanechange.overtake-right value="true"/>
+        <pedestrian.model value="striping"/>
+        <pedestrian.timegap-crossing value="5"/>
+    </processing>
+
+    <report>
+        <no-step-log value="true"/>
+    </report>
+
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+
+    <gui_only>
+        <gui-settings-file value="D:\sumo-msit-research\data\generated\../../sumo_assets/map.view.xml"/>
+        <start value="true"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<detector xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/det_e2_file.xsd">
+   <interval begin="17701.00" end="18001.00" id="e2_usc_1_a_left_car" sampledSeconds="182.79" nVehEntered="29" nVehLeft="29" nVehSeen="29" meanSpeed="5.68" meanTimeLoss="3.65" meanOccupancy="6.56" maxOccupancy="33.75" meanMaxJamLengthInVehicles="0.19" meanMaxJamLengthInMeters="0.99" maxJamLengthInVehicles="3" maxJamLengthInMeters="18.65" jamLengthInVehiclesSum="112" jamLengthInMetersSum="593.64" meanHaltingDuration="6.60" maxHaltingDuration="14.00" haltingDurationSum="33.00" meanIntervalHaltingDuration="6.60" maxIntervalHaltingDuration="14.00" intervalHaltingDurationSum="33.00" startedHalts="10.00" meanVehicleNumber="0.65" maxVehicleNumber="3" />
+   <interval begin="18001.00" end="18301.00" id="e2_usc_1_a_left_car" sampledSeconds="132.99" nVehEntered="5" nVehLeft="4" nVehSeen="5" meanSpeed="1.50" meanTimeLoss="23.24" meanOccupancy="4.93" maxOccupancy="11.25" meanMaxJamLengthInVehicles="0.35" meanMaxJamLengthInMeters="1.57" maxJamLengthInVehicles="1" maxJamLengthInMeters="4.50" jamLengthInVehiclesSum="210" jamLengthInMetersSum="945.00" meanHaltingDuration="35.17" maxHaltingDuration="93.50" haltingDurationSum="105.50" meanIntervalHaltingDuration="35.17" maxIntervalHaltingDuration="93.50" intervalHaltingDurationSum="105.50" startedHalts="4.00" meanVehicleNumber="0.45" maxVehicleNumber="1" />
+   <interval begin="18301.00" end="18601.00" id="e2_usc_1_a_left_car" sampledSeconds="251.88" nVehEntered="6" nVehLeft="6" nVehSeen="7" meanSpeed="0.92" meanTimeLoss="33.29" meanOccupancy="9.34" maxOccupancy="33.75" meanMaxJamLengthInVehicles="0.72" meanMaxJamLengthInMeters="3.93" maxJamLengthInVehicles="2" maxJamLengthInMeters="16.59" jamLengthInVehiclesSum="430" jamLengthInMetersSum="2356.13" meanHaltingDuration="43.50" maxHaltingDuration="82.00" haltingDurationSum="217.50" meanIntervalHaltingDuration="43.20" maxIntervalHaltingDuration="80.50" intervalHaltingDurationSum="216.00" startedHalts="5.00" meanVehicleNumber="0.85" maxVehicleNumber="3" />
+   <interval begin="18601.00" end="18901.00" id="e2_usc_1_a_left_car" sampledSeconds="296.15" nVehEntered="7" nVehLeft="6" nVehSeen="8" meanSpeed="0.83" meanTimeLoss="34.60" meanOccupancy="11.01" maxOccupancy="33.75" meanMaxJamLengthInVehicles="0.85" meanMaxJamLengthInMeters="4.28" maxJamLengthInVehicles="3" maxJamLengthInMeters="19.01" jamLengthInVehiclesSum="508" jamLengthInMetersSum="2567.22" meanHaltingDuration="64.30" maxHaltingDuration="104.50" haltingDurationSum="321.50" meanIntervalHaltingDuration="51.30" maxIntervalHaltingDuration="101.50" intervalHaltingDurationSum="256.50" startedHalts="5.00" meanVehicleNumber="1.00" maxVehicleNumber="3" />
+   <interval begin="18901.00" end="19120.50" id="e2_usc_1_a_left_car" sampledSeconds="151.43" nVehEntered="6" nVehLeft="7" nVehSeen="8" meanSpeed="1.68" meanTimeLoss="16.44" meanOccupancy="7.55" maxOccupancy="22.50" meanMaxJamLengthInVehicles="0.50" meanMaxJamLengthInMeters="2.33" maxJamLengthInVehicles="2" maxJamLengthInMeters="12.02" jamLengthInVehiclesSum="219" jamLengthInMetersSum="1022.01" meanHaltingDuration="22.20" maxHaltingDuration="60.00" haltingDurationSum="111.00" meanIntervalHaltingDuration="22.20" maxIntervalHaltingDuration="60.00" intervalHaltingDurationSum="111.00" startedHalts="6.00" meanVehicleNumber="0.70" maxVehicleNumber="2" />
+</detector>

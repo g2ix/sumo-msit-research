@@ -239,13 +239,16 @@ def _expand_puv_family_splits(
     pr: PuvRoute,
     band_id: str,
     cfg: CorridorConfigRoot,
+    *,
+    frequency_scale: float = 1.0,
 ) -> list[tuple[str, float]]:
     """(resolved_vtype_id, vph) for pooled PUV, including inner-lane variant shares."""
+    scale = float(frequency_scale)
     out: list[tuple[str, float]] = []
     for vtype in PUV_MERGED_FAMILY:
         if vtype not in pr.eligible_vtypes:
             continue
-        vph = _get_vph(pr, band_id, vtype)
+        vph = _get_vph(pr, band_id, vtype) * scale
         if vph <= 0:
             continue
         mix = _variant_mix_share(pr, vtype)
@@ -305,7 +308,10 @@ class RouteBuilder:
         self._cp = ConfigParser(project_root=self.project_root)
         self.run_id = _sanitize_xml_id(f"{scenario_id}_{run_seed}")
         self._demand_multiplier = 1.0
+        self._puv_frequency_multiplier = 1.0
+        self._puv_frequency_multiplier_by_band: dict[str, float] = {}
         self._load_scenario_multiplier()
+        self._load_puv_frequency_multipliers()
         self._enable_bottleneck_corridor_vss = self._load_enable_bottleneck_corridor_vss()
 
     def _load_enable_bottleneck_corridor_vss(self) -> bool:
@@ -331,6 +337,25 @@ class RouteBuilder:
             raise ValueError(f"Cannot read scenario multiplier from {path}: {e}") from e
         m = data.get("demand_multiplier", 1.0)
         self._demand_multiplier = float(m)
+
+    def _load_puv_frequency_multipliers(self) -> None:
+        from sim.builder.demand_parser import load_puv_frequency_multipliers
+
+        global_m, by_band = load_puv_frequency_multipliers(
+            self.project_root,
+            self.scenario_id,
+        )
+        self._puv_frequency_multiplier = global_m
+        self._puv_frequency_multiplier_by_band = by_band
+
+    def _puv_scale_for_band(self, band_id: str) -> float:
+        from sim.builder.demand_parser import puv_frequency_scale
+
+        return puv_frequency_scale(
+            self._puv_frequency_multiplier,
+            self._puv_frequency_multiplier_by_band,
+            band_id,
+        )
 
     def _root(self) -> CorridorConfigRoot:
         return self._cp.load()
@@ -566,7 +591,12 @@ class RouteBuilder:
     ) -> None:
         """One departure stream for all PUV classes: stratified times, types from hourly shares."""
         cfg = self._root()
-        splits = _expand_puv_family_splits(pr, band_id, cfg)
+        splits = _expand_puv_family_splits(
+            pr,
+            band_id,
+            cfg,
+            frequency_scale=self._puv_scale_for_band(band_id),
+        )
         if not splits:
             return
         total_vph = sum(v for _, v in splits)
@@ -655,7 +685,7 @@ class RouteBuilder:
                     continue
                 if vtype in PUV_MERGED_FAMILY:
                     continue
-                vph = _get_vph(pr, band_id, vtype)
+                vph = _get_vph(pr, band_id, vtype) * self._puv_scale_for_band(band_id)
                 if vph <= 0:
                     continue
 
@@ -1033,9 +1063,12 @@ def _cli() -> int:
     out = args.output_dir or (root / "data" / "generated")
     demand_volumes = _demo_demand_volumes()
     if not args.demo_demand:
-        from sim.builder.demand_parser import SCENARIO_ID_MAP, build_corridor_private_demand_volumes
+        from sim.builder.demand_parser import (
+            build_corridor_private_demand_volumes,
+            scenario_has_demand_json,
+        )
 
-        if args.scenario in SCENARIO_ID_MAP:
+        if scenario_has_demand_json(root, args.scenario):
             demand_volumes = build_corridor_private_demand_volumes(root, args.scenario)
 
     rb = RouteBuilder(
@@ -1052,9 +1085,9 @@ def _cli() -> int:
         return 1
 
     if not args.demo_demand:
-        from sim.builder.demand_parser import SCENARIO_ID_MAP, DemandParser
+        from sim.builder.demand_parser import DemandParser, scenario_has_demand_json
 
-        if args.scenario in SCENARIO_ID_MAP:
+        if scenario_has_demand_json(root, args.scenario):
             supp_xml = DemandParser(project_root=root).build_supplement_routes_xml(
                 args.scenario,
                 args.seed,

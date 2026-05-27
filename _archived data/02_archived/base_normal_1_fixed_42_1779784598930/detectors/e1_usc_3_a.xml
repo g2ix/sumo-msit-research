@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-05-26T16:37:29.483643+08:00 by Eclipse SUMO GUI 1.26.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="D:\sumo-msit-research\data\generated\../../sumo_assets/map.net.xml"/>
+        <route-files value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779784598930.rou.xml,D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779784598930_demand_supplement.rou.xml"/>
+        <additional-files value="D:\sumo-msit-research\data\generated\bus_stop.add.xml,D:\sumo-msit-research\data\generated\vss.add.xml,D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779784598930/detector_run.add.xml,D:\sumo-msit-research\data\generated\../../sumo_assets/taz_gate.add.xml,D:\sumo-msit-research\data\generated\../../sumo_assets/vtypes.add.xml"/>
+    </input>
+
+    <output>
+        <summary-output value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779784598930/summary.xml"/>
+        <tripinfo-output value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779784598930/tripinfo.xml"/>
+        <edgedata-output value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779784598930/e1_output.xml"/>
+        <lanedata-output value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779784598930/e2_output.xml"/>
+    </output>
+
+    <time>
+        <begin value="17701.0"/>
+        <end value="23400.0"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <processing>
+        <extrapolate-departpos value="true"/>
+        <lateral-resolution value="0.8"/>
+        <lanechange.overtake-right value="true"/>
+        <pedestrian.model value="striping"/>
+        <pedestrian.timegap-crossing value="5"/>
+    </processing>
+
+    <report>
+        <no-step-log value="true"/>
+    </report>
+
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+
+    <gui_only>
+        <gui-settings-file value="D:\sumo-msit-research\data\generated\../../sumo_assets/map.view.xml"/>
+        <start value="true"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<detector xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/det_e1_file.xsd">
+    <interval begin="17701.00" end="18001.00" id="e1_usc_3_a" nVehContrib="0" flow="0.00" occupancy="0.00" speed="-1.00" harmonicMeanSpeed="-1.00" length="-1.00" nVehEntered="0"/>
+    <interval begin="18001.00" end="18301.00" id="e1_usc_3_a" nVehContrib="19" flow="228.00" occupancy="5.73" speed="4.49" harmonicMeanSpeed="4.41" length="4.16" nVehEntered="19"/>
+    <interval begin="18301.00" end="18601.00" id="e1_usc_3_a" nVehContrib="14" flow="168.00" occupancy="3.35" speed="4.41" harmonicMeanSpeed="4.31" length="3.07" nVehEntered="14"/>
+    <interval begin="18601.00" end="18901.00" id="e1_usc_3_a" nVehContrib="14" flow="168.00" occupancy="3.38" speed="4.58" harmonicMeanSpeed="4.51" length="3.25" nVehEntered="14"/>
+    <interval begin="18901.00" end="19201.00" id="e1_usc_3_a" nVehContrib="13" flow="156.00" occupancy="2.95" speed="4.64" harmonicMeanSpeed="4.48" length="3.15" nVehEntered="13"/>
+    <interval begin="19201.00" end="19501.00" id="e1_usc_3_a" nVehContrib="15" flow="180.00" occupancy="3.90" speed="4.54" harmonicMeanSpeed="4.21" length="3.33" nVehEntered="16"/>
+    <interval begin="19501.00" end="19801.00" id="e1_usc_3_a" nVehContrib="13" flow="156.00" occupancy="2.49" speed="4.88" harmonicMeanSpeed="4.60" length="2.96" nVehEntered="12"/>
+    <interval begin="19801.00" end="20101.00" id="e1_usc_3_a" nVehContrib="19" flow="228.00" occupancy="6.44" speed="4.22" harmonicMeanSpeed="4.04" length="4.16" nVehEntered="19"/>
+    <interval begin="20101.00" end="20401.00" id="e1_usc_3_a" nVehContrib="13" flow="156.00" occupancy="2.69" speed="4.96" harmonicMeanSpeed="4.81" length="3.15" nVehEntered="13"/>
+    <interval begin="20401.00" end="20701.00" id="e1_usc_3_a" nVehContrib="15" flow="180.00" occupancy="3.57" speed="4.51" harmonicMeanSpeed="4.31" length="3.17" nVehEntered="15"/>
+    <interval begin="20701.00" end="21001.00" id="e1_usc_3_a" nVehContrib="13" flow="156.00" occupancy="3.11" speed="4.42" harmonicMeanSpeed="4.24" length="3.15" nVehEntered="13"/>
+    <interval begin="21001.00" end="21301.00" id="e1_usc_3_a" nVehContrib="17" flow="204.00" occupancy="3.70" speed="4.84" harmonicMeanSpeed="4.73" length="3.18" nVehEntered="17"/>
+    <interval begin="21301.00" end="21601.00" id="e1_usc_3_a" nVehContrib="11" flow="132.00" occupancy="2.52" speed="4.59" harmonicMeanSpeed="4.37" length="3.14" nVehEntered="11"/>
+    <interval begin="21601.00" end="21901.00" id="e1_usc_3_a" nVehContrib="17" flow="204.00" occupancy="5.38" speed="4.70" harmonicMeanSpeed="4.59" length="4.26" nVehEntered="17"/>
+    <interval begin="21901.00" end="22201.00" id="e1_usc_3_a" nVehContrib="16" flow="192.00" occupancy="4.02" speed="4.36" harmonicMeanSpeed="4.03" length="3.09" nVehEntered="16"/>
+    <interval begin="22201.00" end="22501.00" id="e1_usc_3_a" nVehContrib="14" flow="168.00" occupancy="3.24" speed="4.75" harmonicMeanSpeed="4.49" length="3.25" nVehEntered="14"/>
+    <interval begin="22501.00" end="22801.00" id="e1_usc_3_a" nVehContrib="13" flow="156.00" occupancy="3.10" speed="4.56" harmonicMeanSpeed="4.28" length="3.15" nVehEntered="13"/>
+    <interval begin="22801.00" end="23101.00" id="e1_usc_3_a" nVehContrib="16" flow="192.00" occupancy="3.52" speed="5.04" harmonicMeanSpeed="4.77" length="3.25" nVehEntered="16"/>
+    <interval begin="23101.00" end="23400.00" id="e1_usc_3_a" nVehContrib="12" flow="144.48" occupancy="2.72" speed="4.38" harmonicMeanSpeed="4.25" length="3.04" nVehEntered="12"/>
+</detector>

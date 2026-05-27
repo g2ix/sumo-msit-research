@@ -11,6 +11,7 @@ from typing import Any
 import traci.constants as tc_const
 
 from sim.algorithms.base_controller import BaseController, ControllerResult
+from sim.algorithms.tls_constants import TLS_IDS_USE_NET_PROGRAM
 from sim.builder.config_parser import ConfigParser, TrafficControl
 
 logger = logging.getLogger(__name__)
@@ -246,6 +247,7 @@ class ActuatedGapOutController(BaseController):
                 ph = int(self._traci.trafficlight.getPhase(tls_id))
             except Exception as e:
                 raise RuntimeError(f"trafficlight.getPhase failed for {tls_id!r}: {e}") from e
+            use_net = tls_id in TLS_IDS_USE_NET_PROGRAM
             self._sites[tls_id] = _SiteRuntime(
                 tls_id=tls_id,
                 area_keys=areas,
@@ -253,9 +255,10 @@ class ActuatedGapOutController(BaseController):
                 group_b=g_b,
                 prev_phase=ph,
                 phase_enter_sim_time=0.0,
-                gap_out_enabled=True,
+                gap_out_enabled=not use_net,
             )
-            self._install_actuated_program(tls_id)
+            if not use_net:
+                self._install_actuated_program(tls_id)
 
         try:
             t0 = float(self._traci.simulation.getTime())
@@ -276,7 +279,15 @@ class ActuatedGapOutController(BaseController):
         for jid in self._junction_ids:
             if jid in self._sites:
                 continue
-            self._install_actuated_program(jid)
+            use_net = jid in TLS_IDS_USE_NET_PROGRAM
+            if not use_net:
+                try:
+                    self._install_actuated_program(jid)
+                except RuntimeError as e:
+                    # Some TLS programs in the net may have fewer than 4 phases (e.g., 3-phase
+                    # static programs). Gap-out requires the 4-phase template; skip instead of
+                    # failing the whole run.
+                    logger.warning("Skipping actuated template install for tls=%r: %s", jid, e)
             try:
                 ph = int(self._traci.trafficlight.getPhase(jid))
             except Exception as e:
@@ -347,59 +358,80 @@ class ActuatedGapOutController(BaseController):
             if phase_changed:
                 prev = site.prev_phase
                 new_phase = phase
-                if prev == 3 and new_phase == 0 and site.priority_group == 1:
+                if jid in TLS_IDS_USE_NET_PROGRAM:
+                    phase = new_phase
+                    logger.info(
+                        "REASON=PHASE_CHANGE sim_time=%s junction_id=%s prev_phase=%s new_phase=%s",
+                        sim_time,
+                        jid,
+                        prev,
+                        phase,
+                    )
+                    site.prev_phase = phase
+                    site.phase_enter_sim_time = sim_time
+                    site.gap_empty_since = None
+                    self._stats["phase_changes"] = int(self._stats.get("phase_changes", 0)) + 1
                     try:
-                        self._traci.trafficlight.setPhase(jid, 2)
-                        new_phase = 2
+                        phase = int(self._traci.trafficlight.getPhase(jid))
+                        phase_duration = float(self._traci.trafficlight.getPhaseDuration(jid))
                     except Exception as e:
-                        logger.warning(
-                            "REASON=QUEUE_PRIORITY_APPLY_FAIL junction_id=%r err=%s",
-                            jid,
-                            e,
-                        )
-                    else:
-                        logger.info(
-                            "REASON=QUEUE_PRIORITY_APPLY junction_id=%s "
-                            "skipped_NS_green served_EW_first",
-                            jid,
-                        )
-                        site.priority_group = None
-                elif prev == 1 and new_phase == 2 and site.priority_group == 0:
+                        raise RuntimeError(
+                            f"trafficlight phase re-read failed for junction_id={jid!r}: {e}",
+                        ) from e
+                else:
+                    if prev == 3 and new_phase == 0 and site.priority_group == 1:
+                        try:
+                            self._traci.trafficlight.setPhase(jid, 2)
+                            new_phase = 2
+                        except Exception as e:
+                            logger.warning(
+                                "REASON=QUEUE_PRIORITY_APPLY_FAIL junction_id=%r err=%s",
+                                jid,
+                                e,
+                            )
+                        else:
+                            logger.info(
+                                "REASON=QUEUE_PRIORITY_APPLY junction_id=%s "
+                                "skipped_NS_green served_EW_first",
+                                jid,
+                            )
+                            site.priority_group = None
+                    elif prev == 1 and new_phase == 2 and site.priority_group == 0:
+                        try:
+                            self._traci.trafficlight.setPhase(jid, 0)
+                            new_phase = 0
+                        except Exception as e:
+                            logger.warning(
+                                "REASON=QUEUE_PRIORITY_APPLY_FAIL junction_id=%r err=%s",
+                                jid,
+                                e,
+                            )
+                        else:
+                            logger.info(
+                                "REASON=QUEUE_PRIORITY_APPLY junction_id=%s "
+                                "skipped_EW_green served_NS_first",
+                                jid,
+                            )
+                            site.priority_group = None
+                    phase = new_phase
+                    logger.info(
+                        "REASON=PHASE_CHANGE sim_time=%s junction_id=%s prev_phase=%s new_phase=%s",
+                        sim_time,
+                        jid,
+                        prev,
+                        phase,
+                    )
+                    site.prev_phase = phase
+                    site.phase_enter_sim_time = sim_time
+                    site.gap_empty_since = None
+                    self._stats["phase_changes"] = int(self._stats.get("phase_changes", 0)) + 1
                     try:
-                        self._traci.trafficlight.setPhase(jid, 0)
-                        new_phase = 0
+                        phase = int(self._traci.trafficlight.getPhase(jid))
+                        phase_duration = float(self._traci.trafficlight.getPhaseDuration(jid))
                     except Exception as e:
-                        logger.warning(
-                            "REASON=QUEUE_PRIORITY_APPLY_FAIL junction_id=%r err=%s",
-                            jid,
-                            e,
-                        )
-                    else:
-                        logger.info(
-                            "REASON=QUEUE_PRIORITY_APPLY junction_id=%s "
-                            "skipped_EW_green served_NS_first",
-                            jid,
-                        )
-                        site.priority_group = None
-                phase = new_phase
-                logger.info(
-                    "REASON=PHASE_CHANGE sim_time=%s junction_id=%s prev_phase=%s new_phase=%s",
-                    sim_time,
-                    jid,
-                    prev,
-                    phase,
-                )
-                site.prev_phase = phase
-                site.phase_enter_sim_time = sim_time
-                site.gap_empty_since = None
-                self._stats["phase_changes"] = int(self._stats.get("phase_changes", 0)) + 1
-                try:
-                    phase = int(self._traci.trafficlight.getPhase(jid))
-                    phase_duration = float(self._traci.trafficlight.getPhaseDuration(jid))
-                except Exception as e:
-                    raise RuntimeError(
-                        f"trafficlight phase re-read failed for junction_id={jid!r}: {e}",
-                    ) from e
+                        raise RuntimeError(
+                            f"trafficlight phase re-read failed for junction_id={jid!r}: {e}",
+                        ) from e
 
             vpa = self._vehicles_per_approach(jid)
             ql = self._queue_lengths(jid)

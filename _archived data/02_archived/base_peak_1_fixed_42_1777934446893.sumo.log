@@ -1,0 +1,695 @@
+***Starting server on port 8813 ***
+Loading net-file from 'D:\sumo-msit-research\data\generated\../../sumo_assets/map.net.xml' ... done (181ms).
+Loading additional-files from 'D:\sumo-msit-research\data\generated\bus_stop.add.xml' ... done (43ms).
+Loading additional-files from 'D:\sumo-msit-research\data\generated\vss.add.xml' ... done (37ms).
+Loading additional-files from 'D:\sumo-msit-research\data\generated\base_peak_1_fixed_42_1777934446893/detector_run.add.xml' ...
+Warning: Missing argument 'pos' for E2Detector 'e2_cab_a_left'. Assuming detector start == lane start of lane '-363679482#0_2'.
+Warning: The given end position (=100) for detector 'e2_cab_a_left' does not lie on the given lane '-32744073_2' with length 50.52 (adjusting to new position 50.52
+Warning: Missing argument 'pos' for E2Detector 'e2_cab_a_right'. Assuming detector start == lane start of lane '-363679482#0_1'.
+Warning: The given end position (=100) for detector 'e2_cab_a_right' does not lie on the given lane '-32744073_1' with length 50.52 (adjusting to new position 50.52
+Warning: Missing argument 'pos' for E2Detector 'e2_cab_b_left'. Assuming detector start == lane start of lane '-39819194#4_2'.
+Warning: The given end position (=100) for detector 'e2_cab_b_left' does not lie on the given lane '-39819194#2_2' with length 60.2 (adjusting to new position 60.2
+Warning: Missing argument 'pos' for E2Detector 'e2_cab_b_right'. Assuming detector start == lane start of lane '-39819194#4_1'.
+Warning: The given end position (=100) for detector 'e2_cab_b_right' does not lie on the given lane '-39819194#2_1' with length 60.2 (adjusting to new position 60.2
+Warning: Missing argument 'pos' for E2Detector 'e2_cab_c_left'. Assuming detector start == lane start of lane '1472049211#8_2'.
+Warning: The given end position (=100) for detector 'e2_cab_c_left' does not lie on the given lane '1472049211#12_2' with length 41.85 (adjusting to new position 41.85
+Warning: Missing argument 'pos' for E2Detector 'e2_cab_c_right'. Assuming detector start == lane start of lane '1472049211#8_1'.
+Warning: The given end position (=100) for detector 'e2_cab_c_right' does not lie on the given lane '1472049211#12_1' with length 41.85 (adjusting to new position 41.85
+Warning: Missing argument 'pos' for E2Detector 'e2_usc_2_b_right'. Assuming detector start == lane start of lane '39819194#32_1'.
+Warning: The given end position (=40) for detector 'e2_usc_2_b_right' does not lie on the given lane '39819194#34_1' with length 11.39 (adjusting to new position 11.39
+Warning: Missing argument 'pos' for E2Detector 'e2_usc_3_a'. Assuming detector start == lane start of lane '539763083#0_1'.
+Warning: The given end position (=40) for detector 'e2_usc_3_a' does not lie on the given lane '539763083#1_1' with length 5.63 (adjusting to new position 5.63
+ done (64ms).
+Loading additional-files from 'D:\sumo-msit-research\data\generated\../../sumo_assets/taz_gate.add.xml' ... done (42ms).
+Loading additional-files from 'D:\sumo-msit-research\data\generated\../../sumo_assets/vtypes.add.xml' ... done (39ms).
+Warning: Missing yellow phase in tlLogic '1087778564', program '0' for tl-index 3 when switching to phase 5.
+Warning: Unsafe green phase 2 in tlLogic '1087778564', program '0'. Lane '1380229377_1' is targeted by 2 'G'-links. (use 'g' instead)
+Warning: Unused states in tlLogic 'cluster1519100521_cluster_324580480_5222533058', program '0' in phase 0 after tl-index 13
+Warning: Missing green phase in tlLogic 'cluster1519100521_cluster_324580480_5222533058', program '0' for tl-index 4.
+Warning: Unused states in tlLogic 'cluster_1111307407_323632095', program '0' in phase 0 after tl-index 18
+Warning: Missing green phase in tlLogic 'cluster_1111307407_323632095', program '0' for tl-index 1.
+Loading route-files incrementally from 'D:\sumo-msit-research\data\generated\base_peak_1_fixed_42_1777934446893.rou.xml'
+Loading route-files incrementally from 'D:\sumo-msit-research\data\generated\base_peak_1_fixed_42_1777934446893_demand_supplement.rou.xml'
+Loading done.
+Simulation version 1.26.0 started with time: 23101.00.
+Warning: busStop 'bs_9' on lane '-39819194#36_1' is too short for vehicle 'base_peak_1_fixed_42_1777934446893_center_to_talamban_normal_1_puv_57'.
+Warning: Vehicle 'dp_l2_128_veh_passenger_taz_1_taz_14.0' performs emergency braking on lane ':cluster_1374413844_1509518652_2_0' with decel=9.00, wished=4.50, severity=1.00, time=23209.40.
+Warning: Vehicle 'dp_l2_176_veh_passenger_taz_14_taz_16.0' performs emergency braking on lane '-32744073_1' with decel=9.00, wished=4.50, severity=1.00, time=23209.70.
+Warning: Vehicle 'dp_l2_154_veh_passenger_taz_1_taz_15.0' performs emergency braking on lane '-1472066136#0_2' with decel=9.00, wished=4.50, severity=1.00, time=23264.00.
+Warning: Vehicle 'dp_l2_279_veh_passenger_taz_6_taz_14.0' performs emergency braking on lane '-138533723#0_0' with decel=9.00, wished=4.50, severity=1.00, time=23271.00.
+Warning: Vehicle 'dp_l2_8_veh_passenger_taz_16_taz_0.0' performs emergency braking on lane '1472066136#4_1' with decel=9.00, wished=4.50, severity=1.00, time=23271.20.
+Warning: Vehicle 'dp_l2_279_veh_passenger_taz_6_taz_14.0' performs emergency braking on lane '-138533723#0_0' with decel=9.00, wished=4.50, severity=1.00, time=23271.20.
+Warning: Vehicle 'dp_l2_116_veh_passenger_taz_7_taz_14.0' performs emergency braking on lane ':cluster1519100669_cluster_449766650_6337096462_21_0' with decel=9.00, wished=4.50, severity=1.00, time=23319.00.
+Warning: Vehicle 'dp_l2_356_veh_passenger_taz_1_taz_0.0' performs emergency braking on lane ':cluster_1374413844_1509518652_2_0' with decel=9.00, wished=4.50, severity=1.00, time=23330.40.
+Warning: Vehicle 'dp_l2_345_veh_motorcycle_taz_0_taz_12.0' performs emergency stop at the end of lane '-39819194#29_1' because of a red traffic light (decel=-14.41, offset=0.18), time=23336.40.
+Warning: Vehicle 'dp_l2_467_veh_passenger_taz_16_taz_9.0' performs emergency braking on lane '39819194#17_1' with decel=9.00, wished=4.50, severity=1.00, time=23400.70.
+Warning: Vehicle 'dp_l2_289_veh_passenger_taz_10_taz_15.0' performs emergency braking on lane '-363679482#2_1' with decel=9.00, wished=4.50, severity=1.00, time=23407.30.
+Warning: Vehicle 'dp_l2_198_veh_passenger_taz_16_taz_9.0' performs emergency braking on lane '39819194#17_1' with decel=9.00, wished=4.50, severity=1.00, time=23410.40.
+Warning: Vehicle 'dp_l2_321_veh_passenger_taz_9_taz_12.0' performs emergency braking on lane '-39819194#29_2' with decel=9.00, wished=4.50, severity=1.00, time=23430.90.
+Warning: Vehicle 'dp_l2_202_veh_passenger_taz_16_taz_3.0' performs emergency braking on lane ':cluster_1111307407_323632095_13_0' with decel=9.00, wished=4.50, severity=1.00, time=23439.10.
+Warning: Vehicle 'dp_l2_35_veh_motorcycle_taz_14_taz_8.0' performs emergency stop at the end of lane '-39819194#29_1' because of a red traffic light (decel=-19.31, offset=0.84), time=23465.00.
+Warning: Vehicle 'dp_l2_456_veh_passenger_taz_16_taz_10.0' performs emergency braking on lane '39819194#9_1' with decel=9.00, wished=4.50, severity=1.00, time=23481.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_taz_4_normal_1_veh_passenger.1' performs emergency braking on lane ':1087778564_0_0' with decel=9.00, wished=4.50, severity=1.00, time=23513.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_coaster.0' performs emergency braking on lane '1519100542_1' with decel=7.00, wished=4.00, severity=1.00, time=23516.00.
+Warning: Vehicle 'dp_l2_511_veh_passenger_taz_7_taz_1.0' performs emergency braking on lane ':cluster1519100669_cluster_449766650_6337096462_19_0' with decel=9.00, wished=4.50, severity=1.00, time=23532.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.4' performs emergency braking on lane '-1472066136#0_2' with decel=9.00, wished=4.50, severity=1.00, time=23534.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.19' performs emergency braking on lane '1472049211#1_1' with decel=9.00, wished=4.50, severity=1.00, time=23537.20.
+Warning: Vehicle 'dp_l2_22_veh_passenger_taz_16_taz_7.2' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=23557.20.
+Warning: Vehicle 'dp_l2_22_veh_passenger_taz_16_taz_7.2' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=23558.00.
+Warning: Teleporting vehicle 'dp_l2_496_veh_motorcycle_taz_6_taz_0.0'; waited too long (yield), lane='-138533723#0_0', time=23581.30.
+Warning: Vehicle 'dp_l2_496_veh_motorcycle_taz_6_taz_0.0' ends teleporting on edge '1472066136#0', time=23581.30.
+Warning: Teleporting vehicle 'dp_l2_497_veh_motorcycle_taz_6_taz_1.0'; waited too long (yield), lane='-138533723#0_0', time=23581.40.
+Warning: Vehicle 'dp_l2_497_veh_motorcycle_taz_6_taz_1.0' ends teleporting on edge '1472066136#0', time=23581.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_center_to_talamban_normal_1_puv_57' performs emergency braking on lane ':cluster_13036707241_8318269605_5_0' with decel=9.00, wished=4.50, severity=1.00, time=23595.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_mandaue_peak_1_veh_passenger.10' performs emergency braking on lane ':cluster_13036707241_8318269605_13_1' with decel=9.00, wished=4.50, severity=1.00, time=23598.50.
+Warning: Vehicle 'dp_l2_401_veh_passenger_taz_12_taz_11.0' performs emergency braking on lane ':cluster_11782204699_622269479_11_0' with decel=9.00, wished=4.50, severity=1.00, time=23610.90.
+Warning: Vehicle 'dp_l2_471_veh_passenger_taz_2_taz_11.0' performs emergency braking on lane '39819194#4_1' with decel=9.00, wished=4.50, severity=1.00, time=23633.50.
+Warning: Vehicle 'dp_l3_bike_mandaue_to_center_42.2' performs emergency braking on lane '-32744073_1' with decel=7.00, wished=3.00, severity=1.00, time=23647.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.5' performs emergency braking on lane '39819194#2_1' with decel=9.00, wished=4.50, severity=1.00, time=23664.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_mandaue_peak_1_veh_passenger.1' performs emergency braking on lane '-39819194#29_2' with decel=9.00, wished=4.50, severity=1.00, time=23687.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_mandaue_peak_1_veh_passenger.8' performs emergency braking on lane '-39819194#29_1' with decel=9.00, wished=4.50, severity=1.00, time=23723.00.
+Warning: Vehicle 'dp_l2_502_veh_passenger_taz_6_taz_14.0' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_2_0' with decel=9.00, wished=4.50, severity=1.00, time=23727.20.
+Warning: Teleporting vehicle 'dp_l2_144_veh_passenger_taz_13_taz_15.0'; waited too long (yield), lane='360118124_0', time=23785.70.
+Warning: Vehicle 'dp_l2_144_veh_passenger_taz_13_taz_15.0' ends teleporting on edge '93289843', time=23809.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.15' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=23815.00.
+Warning: Vehicle 'dp_l2_358_veh_passenger_taz_1_taz_11.0' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=23821.30.
+Warning: Vehicle 'dp_l2_358_veh_passenger_taz_1_taz_11.0' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=23824.80.
+Warning: Vehicle 'dp_l2_358_veh_passenger_taz_1_taz_11.0' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=23825.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_talamban_peak_1_veh_passenger.2' performs emergency braking on lane '-39819194#29_1' with decel=9.00, wished=4.50, severity=1.00, time=23852.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_talamban_peak_1_veh_passenger.2' performs emergency stop at the end of lane '-39819194#29_1' because of a red traffic light (decel=-13.40, offset=0.37), time=23852.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.46' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=23861.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_mandaue_peak_1_veh_passenger.7' performs emergency braking on lane '363679482#2_2' with decel=9.00, wished=4.50, severity=1.00, time=23908.20.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_talamban_to_center_normal_1_puv_57'; waited too long (yield), lane='539763476#3_0', time=23978.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_talamban_to_center_normal_1_puv_57' skips stop on lane '1472066136#2_1' time=23983.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_talamban_to_center_normal_1_puv_57' ends teleporting on edge '1472066136#16', time=24029.10.
+Warning: Teleporting vehicle 'dp_l2_505_veh_motorcycle_taz_6_taz_2.0'; waited too long (yield), lane='-138533723#0_0', time=24032.60.
+Warning: Vehicle 'dp_l2_505_veh_motorcycle_taz_6_taz_2.0' ends teleporting on edge '1472066136#0', time=24032.60.
+Warning: Teleporting vehicle 'dp_l2_25_veh_motorcycle_taz_16_taz_15.2'; waited too long (wrong lane), lane='1472049211#12_1', time=24050.90.
+Warning: Vehicle 'dp_l2_25_veh_motorcycle_taz_16_taz_15.2' ends teleporting on edge '32744073', time=24050.90.
+Warning: Vehicle 'dp_l2_66_veh_passenger_taz_12_taz_3.2' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=24082.40.
+Warning: Vehicle 'dp_l2_64_veh_passenger_taz_14_taz_3.2' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=24085.90.
+Warning: Teleporting vehicle 'dp_l2_311_veh_passenger_taz_13_taz_15.0'; waited too long (yield), lane='360118124_0', time=24088.80.
+Warning: Vehicle 'dp_l2_311_veh_passenger_taz_13_taz_15.0' ends teleporting on edge '1315889488', time=24107.30.
+Warning: Teleporting vehicle 'dp_l2_506_veh_passenger_taz_6_taz_3.0'; waited too long (yield), lane='-138533723#0_0', time=24108.20.
+Warning: Vehicle 'dp_l2_506_veh_passenger_taz_6_taz_3.0' ends teleporting on edge '1472066136#0', time=24108.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.68' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=24249.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.69' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=24253.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.86' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=24281.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_taz_4_peak_1_veh_passenger.8' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=24295.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.10' performs emergency braking on lane '1472066136#7_2' with decel=9.00, wished=4.50, severity=1.00, time=24297.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_mandaue_peak_1_veh_cargo_van.1' performs emergency braking on lane ':cluster_13062837500_1519100546_2_0' with decel=9.00, wished=4.50, severity=1.00, time=24327.80.
+Warning: Vehicle 'dp_l2_148_veh_passenger_taz_9_taz_15.0' performs emergency braking on lane ':391317873_0_0' with decel=9.00, wished=4.50, severity=1.00, time=24329.20.
+Warning: Person 'dp_person_6_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=24362.70.
+Warning: Teleporting vehicle 'dp_l2_156_veh_passenger_taz_2_taz_15.0'; waited too long (yield), lane='360118124_0', time=24391.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.76' performs emergency braking on lane '39819194#28_1' with decel=9.00, wished=4.50, severity=1.00, time=24416.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_talamban_to_center_peak_1_puv_1' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=24435.80.
+Warning: Vehicle 'dp_l2_156_veh_passenger_taz_2_taz_15.0' ends teleporting on edge '1315889488', time=24445.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.101' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=24470.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.102' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=24472.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_taz_4_peak_1_veh_passenger.10' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=24494.10.
+Warning: Teleporting vehicle 'dp_l2_333_veh_motorcycle_taz_7_taz_12.2'; collision with vehicle 'dp_l2_331_veh_motorcycle_taz_7_taz_14.2', lane='363679482#6_1', gap=-0.03, latGap=-0.00, time=24534.00, stage=move.
+Warning: Vehicle 'dp_l2_333_veh_motorcycle_taz_7_taz_12.2' ends teleporting on edge '363679482#9', time=24534.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.65' performs emergency braking on lane ':cluster_1111307407_323632095_5_1' with decel=9.00, wished=4.50, severity=1.00, time=24539.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.15' performs emergency braking on lane '539763083#2_1' with decel=9.00, wished=4.50, severity=1.00, time=24556.40.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.18' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=24570.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.153' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_2_1' with decel=9.00, wished=4.50, severity=1.00, time=24574.50.
+Warning: Person 'dp_person_9_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=24673.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_mandaue_peak_1_veh_passenger.52' performs emergency braking on lane ':cluster_1111307407_323632095_15_0' with decel=9.00, wished=4.50, severity=1.00, time=24673.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.197' performs emergency braking on lane ':cluster_13036707241_8318269605_13_1' with decel=9.00, wished=4.50, severity=1.00, time=24687.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.198' performs emergency braking on lane ':cluster_13036707241_8318269605_13_1' with decel=9.00, wished=4.50, severity=1.00, time=24689.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.126' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=24691.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.134' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=24693.10.
+Warning: Teleporting vehicle 'dp_l2_306_veh_passenger_taz_2_taz_15.0'; waited too long (yield), lane='360118124_0', time=24695.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.135' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=24695.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.200' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_2_0' with decel=9.00, wished=4.50, severity=1.00, time=24722.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.200' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_2_0' with decel=9.00, wished=4.50, severity=1.00, time=24723.70.
+Warning: Vehicle 'dp_l2_306_veh_passenger_taz_2_taz_15.0' ends teleporting on edge '93289843', time=24725.80.
+Warning: Vehicle 'dp_l3_bike_mandaue_to_center_42.7' performs emergency braking on lane '-32744073_1' with decel=7.00, wished=3.00, severity=1.00, time=24734.20.
+Warning: Person 'dp_person_10_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=24755.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_talamban_to_center_peak_1_puv_7' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_2_0' with decel=9.00, wished=4.50, severity=1.00, time=24765.80.
+Warning: Person 'dp_person_11_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=24844.10.
+Warning: Vehicle 'dp_l2_0_veh_passenger_taz_16_taz_6.1' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=24870.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.167' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=24932.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.174' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=24942.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.192' performs emergency braking on lane ':cluster_11779840316_8494940435_1_1' with decel=9.00, wished=4.50, severity=1.00, time=24965.60.
+Warning: Person 'dp_person_13_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=24967.90.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_campus_campus_inbound_via_left_turn_peak_1_veh_motorcycle.33'; waited too long (wrong lane), lane='-39819194#29_1', time=25009.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_campus_campus_inbound_via_left_turn_peak_1_veh_motorcycle.33' ends teleporting on edge '1380229377', time=25009.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.127' performs emergency braking on lane '39819194#28_1' with decel=9.00, wished=4.50, severity=1.00, time=25061.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_campus_dropoff_via_bs8_peak_1_veh_passenger.14' performs emergency braking on lane '1519100542_2' with decel=9.00, wished=4.50, severity=1.00, time=25074.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.240' performs emergency braking on lane '1472049211#12_2' with decel=9.00, wished=4.50, severity=1.00, time=25103.60.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.25' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=25106.00.
+Warning: Person 'dp_person_14_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=25129.20.
+Warning: Vehicle 'dp_l2_62_veh_passenger_taz_15_taz_7.2' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=25129.20.
+Warning: Vehicle 'dp_l2_251_veh_passenger_taz_15_taz_6.1' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=25130.60.
+Warning: Vehicle 'dp_l2_251_veh_passenger_taz_15_taz_6.1' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=25131.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.150' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=25160.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_talamban_peak_1_veh_passenger.89' performs emergency braking on lane '-32744073_1' with decel=9.00, wished=4.50, severity=1.00, time=25170.80.
+Warning: Vehicle 'dp_l2_22_veh_passenger_taz_16_taz_7.8' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=25207.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.229' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_2_0' with decel=9.00, wished=4.50, severity=1.00, time=25219.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.125' performs emergency braking on lane ':cluster_1111307407_323632095_5_0' with decel=9.00, wished=4.50, severity=1.00, time=25225.70.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.16' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=25240.90.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.16' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=25244.10.
+Warning: Person 'dp_person_15_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=25251.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.194' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_0_1' with decel=9.00, wished=4.50, severity=1.00, time=25258.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.278' performs emergency braking on lane '1472049211#12_2' with decel=9.00, wished=4.50, severity=1.00, time=25294.10.
+Warning: Teleporting vehicle 'dp_l2_339_veh_motorcycle_taz_3_taz_12.2'; waited too long (jam), lane='-93827101#0_0', time=25302.20.
+Warning: Teleporting vehicle 'dp_l2_341_veh_motorcycle_taz_3_taz_15.2'; waited too long (jam), lane='-93827101#0_0', time=25302.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.190' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=25341.90.
+Warning: Teleporting vehicle 'dp_l2_277_veh_passenger_taz_16_taz_15.0'; waited too long (yield), lane='360118124_0', time=25347.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_talamban_peak_1_veh_passenger.90' performs emergency braking on lane ':1081514066_0_0' with decel=9.00, wished=4.50, severity=1.00, time=25353.10.
+Warning: Vehicle 'dp_l2_277_veh_passenger_taz_16_taz_15.0' ends teleporting on edge '-363679482#2', time=25364.00.
+Warning: Teleporting vehicle 'dp_l2_156_veh_passenger_taz_2_taz_15.1'; waited too long (yield), lane='34131203#3_0', time=25364.10.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.30' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=25365.30.
+Warning: Vehicle 'dp_l2_339_veh_motorcycle_taz_3_taz_12.2' ends teleporting on edge '-1472066136#13', time=25366.00.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.30' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=25368.30.
+Warning: Vehicle 'dp_l2_156_veh_passenger_taz_2_taz_15.1' ends teleporting on edge '-1472066136#10', time=25379.10.
+Warning: Teleporting vehicle 'dp_l2_185_veh_motorcycle_taz_3_taz_16.5'; waited too long (yield), lane='-1472074761_0', time=25391.80.
+Warning: Teleporting vehicle 'dp_l2_336_veh_passenger_taz_3_taz_14.2'; waited too long (yield), lane='-1472074761_0', time=25391.90.
+Warning: Vehicle 'dp_l2_24_veh_passenger_taz_16_taz_15.0' performs emergency braking on lane '-363679482#2_1' with decel=9.00, wished=4.50, severity=1.00, time=25395.50.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_campus_dropoff_via_bs8_peak_1_veh_passenger.15'; waited too long (yield), lane='1519100542_2', time=25412.50.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_motorcycle.18'; waited too long (jam), lane=':5227318564_1_0', time=25415.20.
+Warning: Vehicle 'dp_l2_341_veh_motorcycle_taz_3_taz_15.2' ends teleporting on edge '-1472066136#4', time=25448.30.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.153'; waited too long (jam), lane='-1472066136#15_1', time=25457.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_campus_dropoff_via_bs8_peak_1_veh_passenger.15' teleports beyond arrival edge '539763476#1', time=25463.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_campus_dropoff_via_bs8_peak_1_veh_passenger.15' skips stop on lane '539763476#1_0' time=25463.10.
+Warning: Vehicle 'dp_l2_185_veh_motorcycle_taz_3_taz_16.5' ends teleporting on edge '-1472066136#13', time=25470.30.
+Warning: Vehicle 'dp_l2_336_veh_passenger_taz_3_taz_14.2' ends teleporting on edge '-1472066136#13', time=25480.50.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.128'; waited too long (jam), lane=':12778108400_0_0', time=25483.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_talamban_peak_1_veh_passenger.95' performs emergency braking on lane ':cluster_13036707241_8318269605_5_0' with decel=9.00, wished=4.50, severity=1.00, time=25484.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.153' ends teleporting on edge '-1472066136#7', time=25497.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_mandaue_peak_1_veh_motorcycle.9' performs emergency stop at the end of lane '-39819194#29_1' because of a red traffic light (decel=-11.44, offset=0.11), time=25529.60.
+Warning: Person 'dp_person_18_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=25531.90.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.141'; waited too long (jam), lane=':12778108400_0_0', time=25565.90.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.32' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=25575.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_motorcycle.18' ends teleporting on edge '1472066136#19', time=25576.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.209' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=25590.70.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_cargo_van.1'; waited too long (yield), lane=':cluster_476259872_5257087420_3_0', time=25593.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_cargo_van.1' ends teleporting on edge '-1472074763', time=25593.50.
+Warning: Vehicle 'dp_l2_68_veh_passenger_taz_15_taz_3.5' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=25595.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.141' ends teleporting on edge '1472066136#3', time=25628.30.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.177'; waited too long (yield), lane='539763476#3_0', time=25634.10.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.125'; waited too long (yield), lane='539763476#3_0', time=25634.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.177' ends teleporting on edge '1472066136#1', time=25651.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.125' ends teleporting on edge '1472066136#1', time=25655.70.
+Warning: Person 'dp_person_19_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=25656.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.128' ends teleporting on edge '1472066136#20', time=25675.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.168' performs emergency braking on lane '1472066136#19_2' with decel=9.00, wished=4.50, severity=1.00, time=25699.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.314' performs emergency braking on lane ':cluster_1111307407_323632095_13_0' with decel=9.00, wished=4.50, severity=1.00, time=25708.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.329' performs emergency braking on lane ':cluster_1111307407_323632095_13_0' with decel=9.00, wished=4.50, severity=1.00, time=25737.20.
+Warning: Vehicle 'dp_l2_22_veh_passenger_taz_16_taz_7.12' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=25760.30.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.41' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=25766.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.225' performs emergency braking on lane ':cluster_11779840316_8494940435_1_1' with decel=9.00, wished=4.50, severity=1.00, time=25771.40.
+Warning: Person 'dp_person_20_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=25780.40.
+Warning: Vehicle 'dp_l2_178_veh_passenger_taz_1_taz_16.1' performs emergency braking on lane ':cluster_1374413844_1509518652_2_0' with decel=9.00, wished=4.50, severity=1.00, time=25786.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.158' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=25809.40.
+Warning: Teleporting vehicle 'dp_l2_151_veh_motorcycle_taz_7_taz_15.1'; collision with vehicle 'dp_l2_334_veh_passenger_taz_7_taz_15.5', lane='363679482#5_2', gap=-0.23, latGap=-0.01, time=25820.80, stage=move.
+Warning: Teleporting vehicle 'dp_l2_25_veh_motorcycle_taz_16_taz_15.7'; collision with vehicle 'dp_l2_334_veh_passenger_taz_7_taz_15.5', lane='363679482#5_2', gap=-4.73, latGap=-0.01, time=25820.80, stage=move.
+Warning: Vehicle 'dp_l2_25_veh_motorcycle_taz_16_taz_15.7' ends teleporting on edge '-363679482#5', time=25851.70.
+Warning: Vehicle 'dp_l2_151_veh_motorcycle_taz_7_taz_15.1' ends teleporting on edge '-363679482#5', time=25853.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.133' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=25885.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_cargo_van.2' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_0_1' with decel=9.00, wished=4.50, severity=1.00, time=25885.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.173' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=25889.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.173' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=25891.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.216' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_0_1' with decel=9.00, wished=4.50, severity=1.00, time=25893.60.
+Warning: Teleporting vehicle 'dp_l2_338_veh_passenger_taz_3_taz_12.2'; waited too long (yield), lane='-1472074761_0', time=25894.10.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_cargo_van.1'; waited too long (jam), lane=':476259864_4_0', time=25904.30.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.306'; waited too long (yield), lane='916444533_0', time=25908.50.
+Warning: Teleporting vehicle 'dp_l2_158_veh_passenger_taz_6_taz_16.1'; waited too long (yield), lane='-138533723#0_0', time=25908.90.
+Warning: Vehicle 'dp_l2_158_veh_passenger_taz_6_taz_16.1' ends teleporting on edge '-39819194#36', time=25908.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.306' ends teleporting on edge '39819194#4', time=25912.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_cargo_van.1' ends teleporting on edge '1472066136#22', time=25921.30.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.316'; waited too long (jam), lane=':cluster_1111307407_323632095_13_1', time=25939.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.316' ends teleporting on edge '39819194#2', time=25939.40.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_campus_dropoff_via_bs8_peak_1_veh_passenger.24'; waited too long (wrong lane), lane='1519100542_1', time=25945.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_campus_dropoff_via_bs8_peak_1_veh_passenger.24' ends teleporting on edge '539763476#1', time=25945.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.145' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=25971.20.
+Warning: Person 'dp_person_22_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=25986.60.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.150'; waited too long (jam), lane=':13286675726_0_0', time=26028.20.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_talamban_peak_1_veh_motorcycle.10'; waited too long (yield), lane='539763083#2_1', time=26039.90.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_talamban_peak_1_veh_passenger.10'; waited too long (yield), lane='539763083#2_1', time=26040.80.
+Warning: Teleporting vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.34'; waited too long (jam), lane=':11782203582_2_0', time=26060.40.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_taz_4_peak_1_veh_coaster.2'; waited too long (jam), lane=':cluster_1111307407_323632095_13_1', time=26062.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_taz_4_peak_1_veh_coaster.2' ends teleporting on edge '39819194#2', time=26062.60.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_taz_4_peak_1_veh_passenger.19'; waited too long (jam), lane='1472049211#3_1', time=26070.20.
+Warning: Teleporting vehicle 'dp_l2_22_veh_passenger_taz_16_taz_7.13'; waited too long (yield), lane='668588596#1_0', time=26074.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.151' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=26074.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_taz_4_peak_1_veh_passenger.19' ends teleporting on edge '39819194#2', time=26102.10.
+Warning: Vehicle 'dp_l2_22_veh_passenger_taz_16_taz_7.13' ends teleporting on edge '39819194#2', time=26102.10.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.34' ends teleporting on edge '39819194#2', time=26102.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_talamban_peak_1_veh_motorcycle.10' ends teleporting on edge '-39819194#28', time=26125.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_talamban_peak_1_veh_passenger.10' ends teleporting on edge '-39819194#28', time=26125.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.197' performs emergency braking on lane ':cluster_11779840316_8494940435_1_1' with decel=9.00, wished=4.50, severity=1.00, time=26126.10.
+Warning: Person 'dp_person_25_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=26129.90.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.218'; waited too long (yield), lane='-32744073_1', time=26139.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.218' ends teleporting on edge '39819194#2', time=26139.70.
+Warning: Vehicle 'dp_l2_338_veh_passenger_taz_3_taz_12.2' ends teleporting on edge '-39819194#28', time=26152.50.
+Warning: Teleporting vehicle 'dp_l2_340_veh_passenger_taz_3_taz_15.2'; waited too long (yield), lane='-1472074761_0', time=26197.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.150' ends teleporting on edge '1472066136#19', time=26227.00.
+Warning: Teleporting vehicle 'dp_l2_154_veh_passenger_taz_1_taz_15.1'; waited too long (jam), lane='-1472066136#0_1', time=26282.30.
+Warning: Vehicle 'dp_l2_154_veh_passenger_taz_1_taz_15.1' ends teleporting on edge '-39819194#34', time=26294.70.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.179'; waited too long (yield), lane='-1472074767_0', time=26308.90.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_mandaue_peak_1_veh_passenger.95'; waited too long (jam), lane='-1472066136#9_1', time=26309.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_mandaue_peak_1_veh_passenger.95' ends teleporting on edge '-1472066136#7', time=26310.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.288' performs emergency braking on lane '1472066136#7_1' with decel=9.00, wished=4.50, severity=1.00, time=26315.10.
+Warning: Vehicle 'dp_l2_340_veh_passenger_taz_3_taz_15.2' ends teleporting on edge '-1472066136#7', time=26321.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.179' ends teleporting on edge '1472066136#13', time=26348.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.226' performs emergency braking on lane '39819194#14_1' with decel=9.00, wished=4.50, severity=1.00, time=26381.70.
+Warning: Person 'dp_person_28_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=26424.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.236' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=26439.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_talamban_peak_1_veh_passenger.108' performs emergency braking on lane '-32744073_1' with decel=9.00, wished=4.50, severity=1.00, time=26447.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.157' performs emergency braking on lane '-39819194#17_1' with decel=9.00, wished=4.50, severity=1.00, time=26503.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.178' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_0_1' with decel=9.00, wished=4.50, severity=1.00, time=26506.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.316' performs emergency braking on lane '39819194#34_1' with decel=9.00, wished=4.50, severity=1.00, time=26512.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.305' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_0_1' with decel=9.00, wished=4.50, severity=1.00, time=26517.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_mandaue_peak_1_veh_passenger.5' performs emergency braking on lane ':1087778564_3_1' with decel=9.00, wished=4.50, severity=1.00, time=26519.50.
+Warning: Vehicle 'dp_l2_24_veh_passenger_taz_16_taz_15.15' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=26537.70.
+Warning: Vehicle 'dp_l2_184_veh_passenger_taz_3_taz_16.6' performs emergency braking on lane '-39819194#29_1' with decel=9.00, wished=4.50, severity=1.00, time=26561.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_cargo_van.3' performs emergency braking on lane ':cluster_13062837500_1519100546_2_0' with decel=9.00, wished=4.50, severity=1.00, time=26565.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.310' performs emergency braking on lane '539763476#3_0' with decel=9.00, wished=4.50, severity=1.00, time=26597.80.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.59' performs emergency braking on lane '668588596#1_0' with decel=9.00, wished=4.50, severity=1.00, time=26615.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.345' performs emergency braking on lane '39819194#34_1' with decel=9.00, wished=4.50, severity=1.00, time=26616.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.28' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_8_0' with decel=9.00, wished=4.50, severity=1.00, time=26618.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.424' performs emergency braking on lane '1472049211#12_2' with decel=9.00, wished=4.50, severity=1.00, time=26628.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.174' performs emergency braking on lane '-39819194#29_2' with decel=9.00, wished=4.50, severity=1.00, time=26639.10.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.59' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=26655.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.241' performs emergency braking on lane ':cluster_1111307407_323632095_2_0' with decel=9.00, wished=4.50, severity=1.00, time=26704.30.
+Warning: Teleporting vehicle 'dp_l2_64_veh_passenger_taz_14_taz_3.8'; collision with vehicle 'dp_l2_63_veh_motorcycle_taz_15_taz_7.4', lane='-32744073_2', gap=-0.12, latGap=-0.00, time=26706.30, stage=move.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_talamban_peak_1_veh_motorcycle.12'; collision with vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.29', lane='539763083#1_1', gap=-3.61, latGap=-0.01, time=26711.80, stage=move.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_talamban_peak_1_veh_motorcycle.12' ends teleporting on edge '-39819194#34', time=26718.20.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_motorcycle.72'; waited too long (jam), lane='-93827101#0_0', time=26743.10.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_taz_4_peak_1_veh_passenger.30'; waited too long (jam), lane='-93827101#0_0', time=26743.20.
+Warning: Person 'dp_person_32_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=26751.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.372' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_0_1' with decel=9.00, wished=4.50, severity=1.00, time=26780.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.372' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_0_1' with decel=9.00, wished=4.50, severity=1.00, time=26781.20.
+Warning: Person 'dp_person_31_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=26785.00.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.32' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=26789.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_talamban_to_center_peak_1_puv_10' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=26797.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_talamban_to_center_peak_1_puv_10' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=26797.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_motorcycle.72' ends teleporting on edge '-1472066136#7', time=26856.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_taz_4_peak_1_veh_passenger.30' ends teleporting on edge '-1472066136#7', time=26856.70.
+Warning: Vehicle 'dp_l2_64_veh_passenger_taz_14_taz_3.8' ends teleporting on edge '39819194#21', time=26860.80.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.179'; waited too long (yield), lane='-1472074761_0', time=26890.00.
+Warning: Vehicle 'dp_l2_182_veh_passenger_taz_15_taz_16.12' performs emergency braking on lane ':1081514066_0_0' with decel=9.00, wished=4.50, severity=1.00, time=26892.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.316' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=26972.20.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_talamban_peak_1_veh_passenger.12'; waited too long (yield), lane='539763083#2_1', time=27031.20.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.30'; waited too long (jam), lane='539763083#1_1', time=27032.90.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.177'; waited too long (jam), lane='459927081#1_1', time=27038.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_talamban_peak_1_veh_passenger.12' ends teleporting on edge '-39819194#34', time=27041.40.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_mandaue_peak_1_veh_passenger.6'; waited too long (yield), lane='539763083#2_1', time=27050.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_mandaue_peak_1_veh_passenger.91' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_6_1' with decel=9.00, wished=4.50, severity=1.00, time=27054.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.179' ends teleporting on edge '1519100542', time=27055.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_mandaue_peak_1_veh_passenger.91' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_6_1' with decel=9.00, wished=4.50, severity=1.00, time=27056.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.30' ends teleporting on edge '1472066136#9', time=27056.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_mandaue_peak_1_veh_passenger.6' ends teleporting on edge '-39819194#34', time=27059.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.197' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=27061.40.
+Warning: Vehicle 'dp_l2_74_veh_passenger_taz_6_taz_14.1' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_2_0' with decel=9.00, wished=4.50, severity=1.00, time=27062.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_talamban_to_center_peak_1_puv_11' performs emergency braking on lane '539763476#3_0' with decel=9.00, wished=4.50, severity=1.00, time=27063.70.
+Warning: Teleporting vehicle 'dp_l2_156_veh_passenger_taz_2_taz_15.1'; waited too long (yield), lane='360118124_0', time=27093.40.
+Warning: Person 'dp_person_38_42' is jammed on edge ':cluster_1081513954_1081513957_9222578288_w0', time=27116.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.458' performs emergency braking on lane '39819194#18_2' with decel=9.00, wished=4.50, severity=1.00, time=27116.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.521' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_2_1' with decel=9.00, wished=4.50, severity=1.00, time=27117.00.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.177'; waited too long (yield), lane='-1472074767_0', time=27117.10.
+Warning: Vehicle 'dp_l2_156_veh_passenger_taz_2_taz_15.1' ends teleporting on edge '1315889488', time=27136.50.
+Warning: Vehicle 'dp_l2_136_veh_passenger_taz_6_taz_15.2' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_2_0' with decel=9.00, wished=4.50, severity=1.00, time=27136.90.
+Warning: Person 'dp_person_36_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=27158.10.
+Warning: Teleporting vehicle 'dp_l2_76_veh_passenger_taz_10_taz_16.1'; waited too long (jam), lane=':1081514010_7_0', time=27173.70.
+Warning: Vehicle 'dp_l2_76_veh_passenger_taz_10_taz_16.1' ends teleporting on edge '-39819194#9', time=27173.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.177' ends teleporting on edge '1472066136#0', time=27185.10.
+Warning: Vehicle 'dp_l2_66_veh_passenger_taz_12_taz_3.6' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_0_1' with decel=9.00, wished=4.50, severity=1.00, time=27186.70.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.190'; waited too long (jam), lane='-93827101#0_0', time=27196.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_taz_4_peak_1_veh_coaster.3' performs emergency braking on lane ':8511794543_2_0' with decel=7.00, wished=4.00, severity=1.00, time=27208.60.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_campus_campus_inbound_via_left_turn_peak_1_veh_passenger.51'; waited too long (wrong lane), lane='-39819194#29_1', time=27213.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_campus_campus_inbound_via_left_turn_peak_1_veh_passenger.51' ends teleporting on edge '1380229377', time=27213.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_taz_4_peak_1_veh_passenger.24' performs emergency braking on lane '39819194#2_1' with decel=9.00, wished=4.50, severity=1.00, time=27223.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.177' ends teleporting on edge '1472066136#19', time=27240.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_mandaue_peak_1_veh_passenger.97' performs emergency braking on lane '-39819194#29_2' with decel=9.00, wished=4.50, severity=1.00, time=27284.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.190' ends teleporting on edge '-1472066136#7', time=27303.90.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_cargo_van.2'; waited too long (yield), lane=':cluster_476259872_5257087420_3_0', time=27326.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_cargo_van.2' ends teleporting on edge '-1472074763', time=27326.10.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_motorcycle.24'; waited too long (jam), lane='539763083#2_1', time=27354.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_motorcycle.24' ends teleporting on edge '1472066136#0', time=27354.30.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.35'; waited too long (jam), lane='459927081#1_1', time=27364.30.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.188'; waited too long (yield), lane='-1472074761_0', time=27404.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.355' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=27409.50.
+Warning: Teleporting vehicle 'dp_l2_109_veh_motorcycle_taz_9_taz_12.1'; waited too long (jam), lane=':cluster_1081513963_1081513964_11_0', time=27440.20.
+Warning: Vehicle 'dp_l2_334_veh_passenger_taz_7_taz_15.10' performs emergency braking on lane ':1111307442_13_0' with decel=9.00, wished=4.50, severity=1.00, time=27441.50.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_motorcycle.130'; waited too long (yield), lane='-32744073_1', time=27449.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_motorcycle.130' ends teleporting on edge '39819194#2', time=27449.50.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_motorcycle.123'; waited too long (yield), lane='-32744073_1', time=27454.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_motorcycle.123' ends teleporting on edge '39819194#2', time=27454.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.188' ends teleporting on edge '-1472066136#13', time=27484.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.203' performs emergency braking on lane '539763476#3_0' with decel=9.00, wished=4.50, severity=1.00, time=27494.70.
+Warning: Teleporting vehicle 'dp_l2_148_veh_passenger_taz_9_taz_15.2'; waited too long (jam), lane=':cluster_1081513963_1081513964_11_0', time=27513.70.
+Warning: Vehicle 'dp_l2_109_veh_motorcycle_taz_9_taz_12.1' ends teleporting on edge '39819194#21', time=27521.80.
+Warning: Teleporting vehicle 'dp_l2_142_veh_passenger_taz_0_taz_15.2'; waited too long (yield), lane='34233959#4_0', time=27543.30.
+Warning: Person 'dp_person_42_42' is jammed on edge ':cluster_1081513954_1081513957_9222578288_c0', time=27543.90.
+Warning: Vehicle 'dp_l2_90_veh_passenger_taz_0_taz_12.1' performs emergency braking on lane ':cluster_392604027_392604032_10_0' with decel=9.00, wished=4.50, severity=1.00, time=27545.50.
+Warning: Vehicle 'dp_l2_148_veh_passenger_taz_9_taz_15.2' ends teleporting on edge '39819194#18', time=27546.70.
+Warning: Vehicle 'dp_l2_156_veh_passenger_taz_2_taz_15.2' performs emergency braking on lane ':cluster_391343127_391343191_2_0' with decel=9.00, wished=4.50, severity=1.00, time=27550.60.
+Warning: Teleporting vehicle 'dp_l2_62_veh_passenger_taz_15_taz_7.6'; waited too long (jam), lane='-93289841#0_0', time=27552.00.
+Warning: Vehicle 'dp_l2_62_veh_passenger_taz_15_taz_7.6' ends teleporting on edge '93289842', time=27552.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.35' ends teleporting on edge '1472066136#16', time=27577.10.
+Warning: Vehicle 'dp_l2_142_veh_passenger_taz_0_taz_15.2' ends teleporting on edge '1472066136#13', time=27579.80.
+Warning: Teleporting vehicle 'dp_l2_23_veh_motorcycle_taz_16_taz_7.18'; waited too long (jam), lane=':8511794553_4_0', time=27585.20.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.504'; waited too long (jam), lane=':8511794553_4_0', time=27585.50.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.511'; waited too long (yield), lane='1472049211#12_1', time=27591.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.511' ends teleporting on edge '39819194#2', time=27593.00.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_campus_campus_inbound_via_left_turn_peak_1_veh_passenger.56'; waited too long (wrong lane), lane='-39819194#29_1', time=27606.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_campus_campus_inbound_via_left_turn_peak_1_veh_passenger.56' ends teleporting on edge '1380229377', time=27606.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.264' performs emergency braking on lane '39819194#17_1' with decel=9.00, wished=4.50, severity=1.00, time=27614.00.
+Warning: Teleporting vehicle 'dp_l2_257_veh_passenger_taz_15_taz_0.1'; collision with vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_motorcycle.27', lane='539763083#2_1', gap=-2.95, latGap=-0.02, time=27618.40, stage=move.
+Warning: Vehicle 'dp_l2_257_veh_passenger_taz_15_taz_0.1' ends teleporting on edge '1472066136#0', time=27618.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.555' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_2_0' with decel=9.00, wished=4.50, severity=1.00, time=27629.80.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_cargo_van.2'; waited too long (jam), lane=':476259864_4_0', time=27635.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_cargo_van.2' ends teleporting on edge '1472066136#20', time=27635.00.
+Warning: Vehicle 'dp_l2_78_veh_passenger_taz_10_taz_12.1' performs emergency braking on lane ':1081514010_7_0' with decel=9.00, wished=4.50, severity=1.00, time=27643.50.
+Warning: Vehicle 'dp_l2_78_veh_passenger_taz_10_taz_12.1' performs emergency braking on lane ':1081514010_7_0' with decel=9.00, wished=4.50, severity=1.00, time=27647.30.
+Warning: Vehicle 'dp_l2_253_veh_passenger_taz_15_taz_10.2' performs emergency braking on lane '39819194#9_1' with decel=9.00, wished=4.50, severity=1.00, time=27657.80.
+Warning: Vehicle 'dp_l2_23_veh_motorcycle_taz_16_taz_7.18' ends teleporting on edge '39819194#4', time=27658.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.504' ends teleporting on edge '39819194#4', time=27667.40.
+Warning: Teleporting vehicle 'dp_l2_263_veh_passenger_taz_15_taz_9.2'; waited too long (yield), lane='-32744073_2', time=27673.30.
+Warning: Vehicle 'dp_l2_263_veh_passenger_taz_15_taz_9.2' ends teleporting on edge '39819194#2', time=27675.40.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.273'; waited too long (yield), lane='916444533_0', time=27677.60.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_motorcycle.125'; waited too long (yield), lane='916444533_0', time=27677.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_motorcycle.125' ends teleporting on edge '39819194#4', time=27678.70.
+Warning: Teleporting vehicle 'dp_l2_334_veh_passenger_taz_7_taz_15.11'; waited too long (yield), lane='360118124_0', time=27688.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.273' ends teleporting on edge '39819194#10', time=27692.20.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.125'; waited too long (yield), lane='-1472074767_0', time=27698.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.147' performs emergency braking on lane ':1375782072_5_0' with decel=9.00, wished=4.50, severity=1.00, time=27699.40.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.537'; waited too long (jam), lane='1472049211#3_1', time=27701.10.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.311'; waited too long (jam), lane='-363679482#3_2', time=27701.50.
+Warning: Teleporting vehicle 'dp_l2_340_veh_passenger_taz_3_taz_15.2'; waited too long (jam), lane='-363679482#3_1', time=27702.70.
+Warning: Teleporting vehicle 'dp_l2_24_veh_passenger_taz_16_taz_15.21'; waited too long (yield), lane='668588596#1_0', time=27704.90.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.310'; waited too long (jam), lane=':3647178595_0_1', time=27706.00.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_talamban_peak_1_veh_passenger.150'; waited too long (jam), lane=':3647178595_0_0', time=27706.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.147' performs emergency braking on lane ':1375782072_5_0' with decel=9.00, wished=4.50, severity=1.00, time=27707.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.147' performs emergency braking on lane ':1375782072_5_0' with decel=9.00, wished=4.50, severity=1.00, time=27708.10.
+Warning: Vehicle 'dp_l2_24_veh_passenger_taz_16_taz_15.21' ends teleporting on edge '32744073', time=27711.40.
+Warning: Vehicle 'dp_l2_334_veh_passenger_taz_7_taz_15.11' ends teleporting on edge '93289843', time=27712.60.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_talamban_peak_1_veh_passenger.156'; waited too long (jam), lane='-363679482#4_1', time=27715.20.
+Warning: Teleporting vehicle 'dp_l2_151_veh_motorcycle_taz_7_taz_15.2'; waited too long (yield), lane=':1111307442_10_0', time=27718.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.537' ends teleporting on edge '39819194#4', time=27723.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_talamban_peak_1_veh_passenger.156' ends teleporting on edge '-363679482#3', time=27724.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.125' ends teleporting on edge '1472066136#10', time=27725.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.311' ends teleporting on edge '93289843', time=27726.00.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_taz_4_peak_1_veh_passenger.27'; waited too long (jam), lane='-363679482#4_2', time=27726.40.
+Warning: Vehicle 'dp_l2_151_veh_motorcycle_taz_7_taz_15.2' ends teleporting on edge '-363679482#5', time=27729.00.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.320'; waited too long (jam), lane='-363679482#6_2', time=27739.20.
+Warning: Teleporting vehicle 'dp_l2_334_veh_passenger_taz_7_taz_15.10'; waited too long (jam), lane=':1111307442_13_0', time=27741.60.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_taz_4_peak_1_veh_motorcycle.83'; waited too long (jam), lane='-363679482#6_2', time=27741.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_taz_4_peak_1_veh_motorcycle.83' ends teleporting on edge '-363679482#5', time=27741.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.571' performs emergency braking on lane '1472049211#12_2' with decel=9.00, wished=4.50, severity=1.00, time=27742.50.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.323'; waited too long (jam), lane='-363679482#9_1', time=27744.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.323' ends teleporting on edge '-363679482#6', time=27744.60.
+Warning: Vehicle 'dp_l2_340_veh_passenger_taz_3_taz_15.2' ends teleporting on edge '1315889488', time=27751.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.288' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=27760.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_talamban_peak_1_veh_passenger.150' ends teleporting on edge '363679482#1', time=27761.60.
+Warning: Vehicle 'dp_l2_265_veh_passenger_taz_15_taz_7.2' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=27763.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_talamban_to_center_peak_1_puv_14' performs emergency braking on lane '539763476#3_0' with decel=9.00, wished=4.50, severity=1.00, time=27764.90.
+Warning: Vehicle 'dp_l2_58_veh_passenger_taz_14_taz_7.6' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=27780.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_taz_4_peak_1_veh_passenger.27' ends teleporting on edge '-363679482#3', time=27780.90.
+Warning: Vehicle 'dp_l2_182_veh_passenger_taz_15_taz_16.16' performs emergency braking on lane '93289842_0' with decel=9.00, wished=4.50, severity=1.00, time=27788.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.37' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_8_0' with decel=9.00, wished=4.50, severity=1.00, time=27788.90.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_motorcycle.31'; junction collision with vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.36', lane=':cluster1519100521_cluster_324580480_5222533058_8_0', gap=-0.36, latGap=-0.12, time=27792.90, stage=move.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_motorcycle.31' ends teleporting on edge '1472066136#0', time=27792.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.297' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=27794.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.298' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=27803.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.435' performs emergency braking on lane '1472066136#0_1' with decel=9.00, wished=4.50, severity=1.00, time=27823.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.320' ends teleporting on edge '-363679482#1', time=27843.70.
+Warning: Vehicle 'dp_l2_334_veh_passenger_taz_7_taz_15.10' ends teleporting on edge '93289843', time=27844.20.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_mandaue_peak_1_veh_motorcycle.56'; junction collision with vehicle 'dp_l3_bike_talamban_to_center_42.27', lane=':1083067980_7_1', gap=-0.29, latGap=-0.00, time=27854.80, stage=move.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_mandaue_peak_1_veh_motorcycle.56' ends teleporting on edge '32744073', time=27855.50.
+Warning: Teleporting vehicle 'dp_l2_61_veh_motorcycle_taz_12_taz_7.6'; junction collision with vehicle 'dp_l3_bike_mandaue_to_center_42.26', lane=':cluster11779828851_cluster_5917414355_5918483396_0_0', gap=-0.37, latGap=-0.00, time=27870.60, stage=move.
+Warning: Vehicle 'dp_l2_61_veh_motorcycle_taz_12_taz_7.6' ends teleporting on edge '-363679482#6', time=27870.60.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.43' performs emergency braking on lane '-1472066136#22_1' with decel=9.00, wished=4.50, severity=1.00, time=27873.60.
+Warning: Person 'dp_person_48_42' is jammed on edge ':cluster_1081513963_1081513964_w0', time=27881.30.
+Warning: Teleporting vehicle 'dp_l2_184_veh_passenger_taz_3_taz_16.8'; waited too long (jam), lane='-93827101#0_0', time=27899.00.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.78' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=27926.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.259' performs emergency braking on lane '39819194#34_1' with decel=9.00, wished=4.50, severity=1.00, time=27934.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.467' performs emergency braking on lane '39819194#34_1' with decel=9.00, wished=4.50, severity=1.00, time=28008.00.
+Warning: Vehicle 'dp_l2_184_veh_passenger_taz_3_taz_16.8' ends teleporting on edge '-1472066136#7', time=28028.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.310' ends teleporting on edge '39819194#27', time=28035.70.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_motorcycle.104'; collision with vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_mandaue_peak_1_veh_passenger.120', lane='-1472066136#9_2', gap=-0.11, latGap=-0.00, time=28043.20, stage=move.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_talamban_peak_1_veh_passenger.150' performs emergency braking on lane ':391317873_1_0' with decel=9.00, wished=4.50, severity=1.00, time=28056.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_motorcycle.104' ends teleporting on edge '-39819194#36', time=28083.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.260' performs emergency braking on lane ':cluster1519100669_cluster_449766650_6337096462_19_0' with decel=9.00, wished=4.50, severity=1.00, time=28143.10.
+Warning: Teleporting vehicle 'dp_l2_336_veh_passenger_taz_3_taz_14.3'; waited too long (jam), lane='-93827101#0_0', time=28204.60.
+Warning: Teleporting vehicle 'dp_l2_83_veh_motorcycle_taz_11_taz_16.1'; waited too long (yield), lane='-1472052226#0_0', time=28222.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.430' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=28222.30.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_campus_campus_inbound_via_left_turn_peak_1_veh_motorcycle.97'; waited too long (wrong lane), lane='-39819194#29_1', time=28232.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_campus_campus_inbound_via_left_turn_peak_1_veh_motorcycle.97' ends teleporting on edge '1380229377', time=28232.80.
+Warning: Teleporting vehicle 'dp_l2_84_veh_passenger_taz_11_taz_12.1'; waited too long (jam), lane=':cluster_11782204699_622269479_9_0', time=28236.60.
+Warning: Vehicle 'dp_l2_84_veh_passenger_taz_11_taz_12.1' ends teleporting on edge '-39819194#4', time=28236.60.
+Warning: Vehicle 'dp_l2_184_veh_passenger_taz_3_taz_16.5' performs emergency braking on lane '-39819194#29_1' with decel=9.00, wished=4.50, severity=1.00, time=28238.00.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_taz_4_peak_1_veh_motorcycle.65'; waited too long (yield), lane='-959692369#0_0', time=28268.10.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_motorcycle.122'; waited too long (yield), lane='-959692369#0_0', time=28268.20.
+Warning: Vehicle 'dp_l2_336_veh_passenger_taz_3_taz_14.3' ends teleporting on edge '-1472066136#13', time=28270.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_talamban_peak_1_veh_passenger.155' performs emergency braking on lane ':13427118946_0_0' with decel=9.00, wished=4.50, severity=1.00, time=28284.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.619' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_2_0' with decel=9.00, wished=4.50, severity=1.00, time=28288.20.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_cargo_van.3'; waited too long (yield), lane=':cluster_476259872_5257087420_3_0', time=28355.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_cargo_van.3' ends teleporting on edge '-1472074763', time=28355.10.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_cargo_van.5'; waited too long (yield), lane='1324296414#2_0', time=28361.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_cargo_van.5' ends teleporting on edge '93827124', time=28371.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.565' performs emergency braking on lane ':cluster1519100669_cluster_449766650_6337096462_2_1' with decel=9.00, wished=4.50, severity=1.00, time=28401.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.463' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=28403.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_taz_4_peak_1_veh_motorcycle.65' ends teleporting on edge '39819194#28', time=28407.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_motorcycle.122' ends teleporting on edge '39819194#28', time=28409.30.
+Warning: Vehicle 'dp_l2_178_veh_passenger_taz_1_taz_16.2' performs emergency braking on lane '-39819194#17_2' with decel=9.00, wished=4.50, severity=1.00, time=28415.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.446' performs emergency braking on lane ':cluster_1081513963_1081513964_11_0' with decel=9.00, wished=4.50, severity=1.00, time=28428.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.446' performs emergency braking on lane ':cluster_1081513963_1081513964_11_0' with decel=9.00, wished=4.50, severity=1.00, time=28428.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.446' performs emergency braking on lane ':cluster_1081513963_1081513964_11_0' with decel=9.00, wished=4.50, severity=1.00, time=28429.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.463' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=28429.70.
+Warning: Vehicle 'dp_l2_83_veh_motorcycle_taz_11_taz_16.1' ends teleporting on edge '39819194#30', time=28453.20.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_motorcycle.95'; waited too long (jam), lane='539763476#2_1', time=28456.00.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_motorcycle.117'; waited too long (jam), lane='539763476#2_1', time=28458.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_motorcycle.95' ends teleporting on edge '1472066136#0', time=28479.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_motorcycle.117' ends teleporting on edge '1472066136#0', time=28491.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.262' performs emergency braking on lane ':cluster1519100669_cluster_449766650_6337096462_19_0' with decel=9.00, wished=4.50, severity=1.00, time=28528.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.262' performs emergency braking on lane ':cluster1519100669_cluster_449766650_6337096462_19_0' with decel=9.00, wished=4.50, severity=1.00, time=28534.50.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.40'; waited too long (jam), lane='539763083#1_1', time=28555.30.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_mandaue_peak_1_veh_passenger.8'; waited too long (yield), lane='539763083#2_1', time=28556.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.40' ends teleporting on edge '539763083#2', time=28556.30.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.43'; waited too long (jam), lane='459927081#1_1', time=28562.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_mandaue_peak_1_veh_passenger.8' ends teleporting on edge '-39819194#34', time=28573.20.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_motorcycle.19'; waited too long (yield), lane='-1472074767_0', time=28599.00.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_motorcycle.38'; collision with vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_coaster.8', lane='539763083#1_1', gap=-2.04, latGap=-0.06, time=28644.30, stage=move.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_motorcycle.19' ends teleporting on edge '1472066136#16', time=28658.90.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.278'; waited too long (yield), lane='916444533_0', time=28668.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_motorcycle.38' ends teleporting on edge '1472066136#9', time=28669.00.
+Warning: Teleporting vehicle 'dp_l2_185_veh_motorcycle_taz_3_taz_16.8'; waited too long (yield), lane='-1472074761_0', time=28679.70.
+Warning: Teleporting vehicle 'dp_l2_341_veh_motorcycle_taz_3_taz_15.3'; waited too long (yield), lane='-1472074761_0', time=28687.50.
+Warning: Vehicle 'dp_l3_bike_talamban_to_center_42.32' performs emergency braking on lane ':cluster_1111307407_323632095_13_0' with decel=7.00, wished=3.00, severity=1.00, time=28697.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.43' ends teleporting on edge '1472066136#0', time=28697.30.
+Warning: Person 'dp_person_53_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=28700.00.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.279'; waited too long (yield), lane='-959692369#0_0', time=28702.80.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_campus_dropoff_via_bs8_peak_1_veh_passenger.52'; waited too long (yield), lane='1519100542_2', time=28704.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_campus_dropoff_via_bs8_peak_1_veh_passenger.52' ends teleporting on edge '539763476#1', time=28704.00.
+Warning: Vehicle 'dp_l2_185_veh_motorcycle_taz_3_taz_16.8' ends teleporting on edge '-1472066136#15', time=28728.00.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_mandaue_peak_1_veh_motorcycle.20'; collision with vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_coaster.8', lane='539763083#1_1', gap=-2.04, latGap=-0.03, time=28746.80, stage=move.
+Warning: Vehicle 'dp_l2_341_veh_motorcycle_taz_3_taz_15.3' ends teleporting on edge '-1472066136#13', time=28753.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_mandaue_peak_1_veh_motorcycle.20' ends teleporting on edge '-39819194#34', time=28756.40.
+Warning: Vehicle 'dp_l2_136_veh_passenger_taz_6_taz_15.3' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_2_0' with decel=9.00, wished=4.50, severity=1.00, time=28760.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_talamban_to_center_peak_1_puv_18' performs emergency braking on lane '539763476#3_0' with decel=9.00, wished=4.50, severity=1.00, time=28765.10.
+Warning: Person 'dp_person_54_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=28770.30.
+Warning: Vehicle 'dp_l2_180_veh_passenger_taz_7_taz_16.19' performs emergency braking on lane '-39819194#17_1' with decel=9.00, wished=4.50, severity=1.00, time=28782.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_talamban_to_center_peak_1_puv_16' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=28785.90.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_cargo_van.3'; waited too long (yield), lane='-39723718#0_0', time=28814.10.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_mandaue_peak_1_veh_cargo_van.5'; waited too long (yield), lane='1324296414#2_0', time=28822.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_cargo_van.3' ends teleporting on edge '1472066136#22', time=28828.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_mandaue_peak_1_veh_cargo_van.5' ends teleporting on edge '1472074764#1', time=28836.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.684' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_2_0' with decel=9.00, wished=4.50, severity=1.00, time=28855.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.172' performs emergency braking on lane ':1375782072_5_0' with decel=9.00, wished=4.50, severity=1.00, time=28861.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.172' performs emergency braking on lane ':1375782072_5_0' with decel=9.00, wished=4.50, severity=1.00, time=28861.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.583' performs emergency braking on lane ':1375782072_1_0' with decel=9.00, wished=4.50, severity=1.00, time=28866.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.279' ends teleporting on edge '39819194#29', time=28873.90.
+Warning: Person 'dp_person_58_42' is jammed on edge ':cluster_1081513954_1081513957_9222578288_w0', time=28875.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_coaster.8' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_8_0' with decel=7.00, wished=4.00, severity=1.00, time=28875.80.
+Warning: Vehicle 'dp_l2_142_veh_passenger_taz_0_taz_15.3' performs emergency braking on lane ':cluster_392604027_392604032_10_0' with decel=9.00, wished=4.50, severity=1.00, time=28889.80.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.46'; waited too long (jam), lane='459927081#1_1', time=28941.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.621' performs emergency braking on lane ':cluster_11779840316_8494940435_1_0' with decel=9.00, wished=4.50, severity=1.00, time=28948.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.278' ends teleporting on edge '39819194#34', time=28966.10.
+Warning: Teleporting vehicle 'dp_l2_165_veh_motorcycle_taz_11_taz_16.1'; waited too long (yield), lane='-1472052226#0_0', time=28996.70.
+Warning: Teleporting vehicle 'dp_l2_86_veh_passenger_taz_11_taz_14.1'; waited too long (jam), lane=':cluster_11782204699_622269479_9_0', time=29000.90.
+Warning: Vehicle 'dp_l2_86_veh_passenger_taz_11_taz_14.1' ends teleporting on edge '-39819194#4', time=29000.90.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.494'; waited too long (yield), lane='916444533_0', time=29071.60.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_talamban_peak_1_veh_motorcycle.21'; waited too long (jam), lane='539763083#1_1', time=29071.90.
+Warning: Person 'dp_person_57_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=29076.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_talamban_peak_1_veh_motorcycle.21' ends teleporting on edge '1519100542', time=29077.00.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_motorcycle.212'; waited too long (yield), lane='-959692369#0_0', time=29081.80.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_motorcycle.39'; waited too long (jam), lane=':5227318564_1_0', time=29084.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_motorcycle.39' ends teleporting on edge '1472066136#0', time=29092.50.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.522'; waited too long (yield), lane='-959692369#0_0', time=29098.70.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_cargo_van.5'; waited too long (yield), lane='93827121#1_0', time=29109.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.46' ends teleporting on edge '1472066136#6', time=29122.10.
+Warning: Vehicle 'dp_l2_165_veh_motorcycle_taz_11_taz_16.1' ends teleporting on edge '38192163', time=29122.60.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.41'; waited too long (jam), lane='539763083#2_1', time=29138.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.41' ends teleporting on edge '1472066136#0', time=29140.30.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_mandaue_peak_1_veh_cargo_van.5'; waited too long (yield), lane='-1472074764#1_0', time=29145.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.494' ends teleporting on edge '39819194#13', time=29150.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.695' performs emergency braking on lane ':cluster_1111307407_323632095_13_0' with decel=9.00, wished=4.50, severity=1.00, time=29155.20.
+Warning: Teleporting vehicle 'dp_l2_184_veh_passenger_taz_3_taz_16.9'; waited too long (jam), lane=':cluster_1090142006_11890703658_2_0', time=29157.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_cargo_van.5' ends teleporting on edge '-1472066136#7', time=29170.90.
+Warning: Person 'dp_person_59_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=29173.70.
+Warning: Vehicle 'dp_l2_334_veh_passenger_taz_7_taz_15.16' performs emergency braking on lane ':cluster_1111307407_323632095_4_0' with decel=9.00, wished=4.50, severity=1.00, time=29173.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.235' performs emergency braking on lane '-39819194#21_1' with decel=9.00, wished=4.50, severity=1.00, time=29176.00.
+Warning: Teleporting vehicle 'dp_l2_251_veh_passenger_taz_15_taz_6.3'; waited too long (yield), lane='-360118124_0', time=29180.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_mandaue_peak_1_veh_cargo_van.5' ends teleporting on edge '-1472066136#13', time=29181.10.
+Warning: Vehicle 'dp_l2_184_veh_passenger_taz_3_taz_16.9' ends teleporting on edge '-1472066136#17', time=29182.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.626' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=29213.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_talamban_to_center_peak_1_puv_20' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=29214.10.
+Warning: Teleporting vehicle 'dp_l2_64_veh_passenger_taz_14_taz_3.13'; waited too long (jam), lane='-363679482#0_2', time=29214.40.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.106' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=29216.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.522' ends teleporting on edge '39819194#25', time=29217.90.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.348'; waited too long (yield), lane='-32744073_2', time=29235.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.348' ends teleporting on edge '39819194#2', time=29235.10.
+Warning: Vehicle 'dp_l2_251_veh_passenger_taz_15_taz_6.3' ends teleporting on edge '39819194#2', time=29235.10.
+Warning: Teleporting vehicle 'dp_l2_24_veh_passenger_taz_16_taz_15.24'; waited too long (wrong lane), lane='-363679482#2_2', time=29235.40.
+Warning: Vehicle 'dp_l2_24_veh_passenger_taz_16_taz_15.24' ends teleporting on edge '93289843', time=29235.40.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.356'; waited too long (wrong lane), lane='-363679482#2_2', time=29238.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.356' ends teleporting on edge '93289843', time=29238.00.
+Warning: Teleporting vehicle 'dp_l2_148_veh_passenger_taz_9_taz_15.2'; waited too long (yield), lane='360118124_0', time=29244.00.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.47'; waited too long (jam), lane='459927081#1_1', time=29244.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_motorcycle.212' ends teleporting on edge '39819194#29', time=29253.30.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_taz_4_peak_1_veh_passenger.31'; waited too long (jam), lane='-363679482#4_2', time=29269.90.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_campus_campus_inbound_via_left_turn_peak_1_veh_passenger.67'; waited too long (wrong lane), lane='-39819194#29_1', time=29277.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_campus_campus_inbound_via_left_turn_peak_1_veh_passenger.67' ends teleporting on edge '1380229377', time=29277.60.
+Warning: Vehicle 'dp_l2_148_veh_passenger_taz_9_taz_15.2' ends teleporting on edge '1315889488', time=29283.00.
+Warning: Vehicle 'dp_l3_bike_mandaue_to_center_42.29' performs emergency braking on lane '-32744073_1' with decel=7.00, wished=3.00, severity=1.00, time=29296.60.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.358'; waited too long (jam), lane='-363679482#3_2', time=29303.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.760' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_2_0' with decel=9.00, wished=4.50, severity=1.00, time=29312.60.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_talamban_peak_1_veh_passenger.180'; waited too long (jam), lane='-363679482#6_1', time=29312.90.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.277'; waited too long (yield), lane='-1472066136#0_1', time=29316.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.277' ends teleporting on edge '-39819194#36', time=29316.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.223' performs emergency braking on lane '-39819194#17_2' with decel=9.00, wished=4.50, severity=1.00, time=29321.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_talamban_peak_1_veh_passenger.180' ends teleporting on edge '-363679482#5', time=29331.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.358' ends teleporting on edge '-363679482#0', time=29340.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.354' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=29341.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_taz_4_peak_1_veh_passenger.31' ends teleporting on edge '-363679482#2', time=29366.80.
+Warning: Vehicle 'dp_l2_64_veh_passenger_taz_14_taz_3.13' ends teleporting on edge '39819194#10', time=29386.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.47' ends teleporting on edge '539763083#2', time=29396.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_mandaue_peak_1_veh_passenger.131' performs emergency braking on lane '-39819194#29_1' with decel=9.00, wished=4.50, severity=1.00, time=29399.00.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.75' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=29405.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_passenger.42' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_8_0' with decel=9.00, wished=4.50, severity=1.00, time=29421.80.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.114' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=29429.00.
+Warning: Person 'dp_person_61_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=29448.50.
+Warning: Teleporting vehicle 'dp_l2_337_veh_motorcycle_taz_3_taz_14.3'; waited too long (jam), lane='-93827101#0_0', time=29462.70.
+Warning: Teleporting vehicle 'dp_l2_338_veh_passenger_taz_3_taz_12.3'; waited too long (jam), lane='-93827101#0_0', time=29462.80.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.506'; waited too long (yield), lane='916444533_0', time=29464.30.
+Warning: Vehicle 'dp_l2_24_veh_passenger_taz_16_taz_15.34' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=29467.00.
+Warning: Vehicle 'dp_l2_24_veh_passenger_taz_16_taz_15.34' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=29467.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.493' performs emergency braking on lane ':8511794543_2_0' with decel=9.00, wished=4.50, severity=1.00, time=29467.20.
+Warning: Vehicle 'dp_l2_24_veh_passenger_taz_16_taz_15.34' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=29469.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.747' performs emergency braking on lane '1472049211#12_2' with decel=9.00, wished=4.50, severity=1.00, time=29470.70.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.115' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=29474.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_campus_campus_inbound_via_left_turn_peak_1_veh_passenger.77' performs emergency braking on lane '-39819194#29_2' with decel=9.00, wished=4.50, severity=1.00, time=29497.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_talamban_peak_1_veh_passenger.169' performs emergency braking on lane '-32744073_1' with decel=9.00, wished=4.50, severity=1.00, time=29511.00.
+Warning: Vehicle 'dp_l3_bike_mandaue_to_talamban_42.6' performs emergency braking on lane '-32744073_1' with decel=7.00, wished=3.00, severity=1.00, time=29526.70.
+Warning: Vehicle 'dp_l3_bike_mandaue_to_talamban_42.6' performs emergency braking on lane ':cluster_1111307407_323632095_16_0' with decel=7.00, wished=3.00, severity=1.00, time=29530.40.
+Warning: Person 'dp_person_68_42' is jammed on edge ':cluster_1081513963_1081513964_w0', time=29532.20.
+Warning: Person 'dp_person_63_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=29577.80.
+Warning: Vehicle 'dp_l2_60_veh_passenger_taz_12_taz_7.5' performs emergency braking on lane ':cluster_1081513963_1081513964_11_0' with decel=9.00, wished=4.50, severity=1.00, time=29586.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.500' performs emergency braking on lane ':8511794543_2_0' with decel=9.00, wished=4.50, severity=1.00, time=29586.20.
+Warning: Vehicle 'dp_l2_337_veh_motorcycle_taz_3_taz_14.3' ends teleporting on edge '-39819194#36', time=29607.90.
+Warning: Vehicle 'dp_l2_338_veh_passenger_taz_3_taz_12.3' ends teleporting on edge '-39819194#34', time=29631.40.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_cargo_van.4'; waited too long (yield), lane=':cluster_476259872_5257087420_3_0', time=29649.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_cargo_van.4' ends teleporting on edge '-1472074763', time=29649.10.
+Warning: Vehicle 'dp_l2_140_veh_passenger_taz_11_taz_15.2' performs emergency braking on lane ':cluster_11782204699_622269479_9_0' with decel=9.00, wished=4.50, severity=1.00, time=29668.10.
+Warning: Vehicle 'dp_l2_22_veh_passenger_taz_16_taz_7.36' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=29687.90.
+Warning: Vehicle 'dp_l2_334_veh_passenger_taz_7_taz_15.13' performs emergency braking on lane ':3647178595_4_0' with decel=9.00, wished=4.50, severity=1.00, time=29729.00.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.506' ends teleporting on edge '39819194#29', time=29740.50.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_cargo_van.6'; waited too long (yield), lane='1324296414#2_0', time=29745.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.627' performs emergency braking on lane '539763476#3_0' with decel=9.00, wished=4.50, severity=1.00, time=29750.60.
+Warning: Teleporting vehicle 'dp_l2_152_veh_passenger_taz_3_taz_15.2'; waited too long (yield), lane='-1472074761_0', time=29751.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.580' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=29761.40.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.90' performs emergency braking on lane '539763476#3_0' with decel=9.00, wished=4.50, severity=1.00, time=29761.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_cargo_van.6' ends teleporting on edge '93827124', time=29774.30.
+Warning: Vehicle 'dp_l2_152_veh_passenger_taz_3_taz_15.2' ends teleporting on edge '-1472066136#13', time=29806.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.479' performs emergency braking on lane ':cluster_1081513963_1081513964_11_0' with decel=9.00, wished=4.50, severity=1.00, time=29843.30.
+Warning: Vehicle 'dp_l2_66_veh_passenger_taz_12_taz_3.17' performs emergency braking on lane '-32744073_2' with decel=9.00, wished=4.50, severity=1.00, time=29948.00.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_cargo_van.4'; waited too long (jam), lane=':476259864_4_0', time=29959.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_cargo_van.4' ends teleporting on edge '1472066136#20', time=29959.70.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_taz_4_peak_1_veh_passenger.33' performs emergency braking on lane '-32744073_1' with decel=9.00, wished=4.50, severity=1.00, time=29973.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_taz_4_peak_1_veh_passenger.33' performs emergency braking on lane '-32744073_1' with decel=9.00, wished=4.50, severity=1.00, time=29973.50.
+Warning: Person 'dp_person_67_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=29976.60.
+Warning: Teleporting vehicle 'dp_l3_bike_talamban_to_center_42.34'; collision with vehicle 'dp_l3_bike_mandaue_to_center_42.31', lane='39819194#35_1', gap=-0.00, latGap=-0.01, time=29982.20, stage=move.
+Warning: Vehicle 'dp_l3_bike_talamban_to_center_42.34' ends teleporting on edge '39819194#36', time=29982.20.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_campus_dropoff_via_bs8_peak_1_veh_passenger.59'; waited too long (wrong lane), lane='1519100542_1', time=29982.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_campus_dropoff_via_bs8_peak_1_veh_passenger.59' ends teleporting on edge '539763476#1', time=29982.90.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_motorcycle.281'; collision with vehicle 'dp_l3_bike_mandaue_to_center_42.31', lane='39819194#35_1', gap=-0.12, latGap=-0.26, time=29984.70, stage=move.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_motorcycle.281' ends teleporting on edge '1472066136#0', time=29994.40.
+Warning: Teleporting vehicle 'dp_l2_185_veh_motorcycle_taz_3_taz_16.9'; waited too long (yield), lane='-1472074761_0', time=30054.00.
+Warning: Teleporting vehicle 'dp_l2_340_veh_passenger_taz_3_taz_15.3'; waited too long (yield), lane='-1472074761_0', time=30054.90.
+Warning: Vehicle 'dp_l2_185_veh_motorcycle_taz_3_taz_16.9' ends teleporting on edge '-1472066136#19', time=30094.50.
+Warning: Vehicle 'dp_l2_340_veh_passenger_taz_3_taz_15.3' ends teleporting on edge '-1472066136#19', time=30095.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_talamban_to_center_peak_1_puv_22' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=30109.50.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.121' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=30118.90.
+Warning: Person 'dp_person_69_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=30119.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_mandaue_peak_1_veh_passenger.251' performs emergency braking on lane ':cluster_1111307407_323632095_15_0' with decel=9.00, wished=4.50, severity=1.00, time=30119.60.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.121' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=30120.30.
+Warning: Vehicle 'dp_l3_bike_mandaue_to_center_42.38' performs emergency braking on lane '-32744073_1' with decel=7.00, wished=3.00, severity=1.00, time=30210.60.
+Warning: Person 'dp_person_71_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=30269.10.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.638'; waited too long (jam), lane='539763476#3_0', time=30285.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.638' ends teleporting on edge '1472066136#0', time=30286.30.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_campus_campus_inbound_via_left_turn_peak_1_veh_motorcycle.136'; waited too long (wrong lane), lane='-39819194#29_1', time=30300.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_campus_campus_inbound_via_left_turn_peak_1_veh_motorcycle.136' ends teleporting on edge '1380229377', time=30300.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_taz_4_peak_1_veh_passenger.47' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_2_0' with decel=9.00, wished=4.50, severity=1.00, time=30328.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_taz_4_peak_1_veh_passenger.47' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_2_0' with decel=9.00, wished=4.50, severity=1.00, time=30329.40.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.768'; waited too long (yield), lane='-959692369#0_0', time=30329.70.
+Warning: Vehicle 'dp_l3_bike_talamban_to_center_42.41' performs emergency braking on lane ':cluster_1111307407_323632095_13_0' with decel=7.00, wished=3.00, severity=1.00, time=30348.70.
+Warning: Vehicle 'dp_l3_bike_talamban_to_center_42.41' performs emergency braking on lane ':cluster_1111307407_323632095_13_0' with decel=7.00, wished=3.00, severity=1.00, time=30348.90.
+Warning: Vehicle 'dp_l3_bike_talamban_to_center_42.41' performs emergency braking on lane ':cluster_1111307407_323632095_13_0' with decel=7.00, wished=3.00, severity=1.00, time=30349.20.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_motorcycle.49'; waited too long (jam), lane='539763083#1_1', time=30360.10.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.199'; waited too long (jam), lane='-93827101#0_0', time=30361.00.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_talamban_peak_1_veh_motorcycle.25'; waited too long (jam), lane='539763083#1_1', time=30361.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_center_peak_1_veh_motorcycle.49' ends teleporting on edge '1472066136#0', time=30361.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_taz5_to_talamban_peak_1_veh_motorcycle.25' ends teleporting on edge '-39819194#36', time=30363.90.
+Warning: Teleporting vehicle 'dp_l2_60_veh_passenger_taz_12_taz_7.11'; waited too long (wrong lane), lane='-363679482#9_2', time=30370.50.
+Warning: Vehicle 'dp_l2_60_veh_passenger_taz_12_taz_7.11' ends teleporting on edge '-363679482#6', time=30370.50.
+Warning: Person 'dp_person_72_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=30373.10.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.199' ends teleporting on edge '-1472066136#13', time=30424.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.303' performs emergency braking on lane '-39819194#29_1' with decel=9.00, wished=4.50, severity=1.00, time=30431.00.
+Warning: Teleporting vehicle 'dp_l2_137_veh_motorcycle_taz_6_taz_15.3'; waited too long (jam), lane='-363679482#2_1', time=30431.40.
+Warning: Vehicle 'dp_l2_137_veh_motorcycle_taz_6_taz_15.3' ends teleporting on edge '1315889488', time=30437.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_center_peak_1_veh_passenger.768' ends teleporting on edge '39819194#25', time=30471.20.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_taz_4_peak_1_veh_passenger.34'; waited too long (yield), lane='-360118124_0', time=30473.50.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.316' performs emergency braking on lane '39819194#34_1' with decel=9.00, wished=4.50, severity=1.00, time=30475.60.
+Warning: Vehicle 'dp_l2_184_veh_passenger_taz_3_taz_16.10' performs emergency braking on lane ':cluster_1090142006_11890703658_2_0' with decel=9.00, wished=4.50, severity=1.00, time=30482.10.
+Warning: Teleporting vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_cargo_van.6'; waited too long (yield), lane='93827121#1_0', time=30501.80.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.296' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_10_1' with decel=9.00, wished=4.50, severity=1.00, time=30506.00.
+Warning: Vehicle 'dp_l2_26_veh_passenger_taz_16_taz_3.128' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=30506.00.
+Warning: Vehicle 'dp_l2_271_veh_passenger_taz_15_taz_2.3' performs emergency braking on lane ':cluster_11779840316_8494940435_1_1' with decel=9.00, wished=4.50, severity=1.00, time=30513.10.
+Warning: Vehicle 'dp_l2_24_veh_passenger_taz_16_taz_15.38' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=30517.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_taz_4_peak_1_veh_passenger.34' ends teleporting on edge '39819194#2', time=30524.20.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.298' performs emergency braking on lane '-39819194#6_2' with decel=9.00, wished=4.50, severity=1.00, time=30533.40.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.362' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_0_1' with decel=9.00, wished=4.50, severity=1.00, time=30557.30.
+Warning: Vehicle 'dp_l3_bike_talamban_to_mandaue_42.9' performs emergency braking on lane '1472049211#12_2' with decel=7.00, wished=3.00, severity=1.00, time=30559.90.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.351' performs emergency braking on lane '539763476#3_0' with decel=9.00, wished=4.50, severity=1.00, time=30573.30.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_mandaue_to_center_peak_1_veh_passenger.351' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_12_0' with decel=9.00, wished=4.50, severity=1.00, time=30573.50.
+Warning: Person 'dp_person_74_42' is jammed on edge ':cluster_1111307407_323632095_w1', time=30585.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_talamban_to_mandaue_peak_1_veh_passenger.269' performs emergency braking on lane ':cluster_1111307407_323632095_15_0' with decel=9.00, wished=4.50, severity=1.00, time=30585.60.
+Warning: Vehicle 'dp_l2_24_veh_passenger_taz_16_taz_15.40' performs emergency braking on lane ':cluster_1083067982_1083067995_13507320900_6261062845_14_0' with decel=9.00, wished=4.50, severity=1.00, time=30592.60.
+Warning: Vehicle 'base_peak_1_fixed_42_1777934446893_priv_center_to_talamban_peak_1_veh_passenger.293' performs emergency braking on lane ':13427118946_0_0' with decel=9.00, wished=4.50, severity=1.00, time=30596.10.
+Simulation ended at time: 30600.00.
+Reason: TraCI requested termination.
+Performance:
+ Duration: 4201.50s
+ TraCI-Duration: 459.20s
+ Real time factor: 1.78484
+ UPS: 20766.040867
+ UPS-Persons: 128.766777
+Vehicles:
+ Inserted: 6383 (Loaded: 15689)
+ Running: 1363
+ Waiting: 9306
+ Teleports: 168 (Collisions: 14, Jam: 65, Yield: 77, Wrong Lane: 12)
+ Emergency Stops: 4
+ Emergency Braking: 264
+Persons:
+ Inserted: 83
+ Running: 10
+ Jammed: 32
+DijkstraRouter answered 101775 queries and explored 5.12 edges on average.
+DijkstraRouter spent 0.31s answering queries (0.00ms on average).
+DijkstraRouter answered 84554 queries and explored 318.17 edges on average.
+DijkstraRouter spent 18.72s answering queries (0.22ms on average).

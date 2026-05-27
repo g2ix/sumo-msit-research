@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from sim.algorithms.base_controller import BaseController, ControllerResult
+from sim.algorithms.tls_constants import TLS_IDS_USE_NET_PROGRAM
 from sim.builder.config_parser import ConfigParser
 
 logger = logging.getLogger(__name__)
@@ -110,6 +111,8 @@ class FixedTimeController(BaseController):
                         self._junction_e2[jid].append(det_id)
 
         for jid in self._junction_ids:
+            if jid in TLS_IDS_USE_NET_PROGRAM:
+                continue
             self._install_four_phase_program(jid)
 
         for jid in self._junction_ids:

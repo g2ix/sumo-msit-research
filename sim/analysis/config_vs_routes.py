@@ -24,6 +24,8 @@ from sim.builder.config_parser import ORDERED_BAND_IDS, ConfigParser
 from sim.builder.demand_parser import (
     _load_scenario_demand_multiplier,
     build_corridor_private_demand_volumes,
+    load_puv_frequency_multipliers,
+    puv_frequency_scale,
 )
 from sim.builder.route_builder import _expand_puv_family_splits
 
@@ -148,11 +150,18 @@ def _config_puv_total_vph(
     cfg: Any,
     route_id: str,
     band_id: str,
+    *,
+    frequency_scale: float = 1.0,
 ) -> float:
     pr = cfg.puv_routes.get(route_id)
     if pr is None or pr.status != "active":
         return 0.0
-    splits = _expand_puv_family_splits(pr, band_id, cfg)
+    splits = _expand_puv_family_splits(
+        pr,
+        band_id,
+        cfg,
+        frequency_scale=frequency_scale,
+    )
     return float(sum(v for _, v in splits))
 
 
@@ -171,6 +180,7 @@ def analyze(
     cp = ConfigParser(project_root=project_root)
     cfg = cp.load()
     bands = list(ORDERED_BAND_IDS)
+    puv_global, puv_by_band = load_puv_frequency_multipliers(project_root, scenario_id)
 
     rows: list[dict[str, Any]] = []
     tree = ET.parse(rou_path)
@@ -254,7 +264,13 @@ def analyze(
         begin_f = float(tb.begin)
         end_f = float(tb.end)
         dur_h = max(0.0, end_f - begin_f) / 3600.0
-        cfg_vph = _config_puv_total_vph(cfg, route_id, band_id)
+        puv_scale = puv_frequency_scale(puv_global, puv_by_band, band_id)
+        cfg_vph = _config_puv_total_vph(
+            cfg,
+            route_id,
+            band_id,
+            frequency_scale=puv_scale,
+        )
         eff_vph = (n / dur_h) if dur_h > 0 else 0.0
         rows.append(
             {
@@ -289,6 +305,8 @@ def analyze(
         "run_id": run_id,
         "rou_xml": str(rou_path.resolve()),
         "demand_multiplier": _load_scenario_demand_multiplier(project_root, scenario_id),
+        "puv_frequency_multiplier": puv_global,
+        "puv_frequency_multiplier_by_band": puv_by_band,
         "rows": rows,
         "rollup_by_band_flows": {k: {kk: round(vv, 2) for kk, vv in v.items()} for k, v in sorted(by_band.items())},
     }

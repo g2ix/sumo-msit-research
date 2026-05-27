@@ -78,15 +78,105 @@ def _lane_to_edge(lane_id: str) -> str:
     return lane_id
 
 
-def _resolve_demand_stem(scenario_id: str) -> str:
+def load_scenario_json(project_root: Path, scenario_id: str) -> dict[str, Any] | None:
+    """Load ``config/scenarios/{scenario_id}.json`` when present."""
+    path = project_root / "config" / "scenarios" / f"{scenario_id}.json"
+    if not path.is_file():
+        return None
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        raise ValueError(f"Invalid scenario JSON {path}: {e}") from e
+    if not isinstance(raw, dict):
+        raise ValueError(f"Scenario file must be a JSON object: {path}")
+    return raw
+
+
+def resolve_demand_stem(project_root: Path, scenario_id: str) -> str:
+    """
+  Resolve demand JSON stem (filename without ``.json``).
+
+  Order: ``demand_stem`` in scenario JSON → ``SCENARIO_ID_MAP`` → stem equals ``scenario_id``.
+  """
+    scen = load_scenario_json(project_root, scenario_id)
+    if scen is not None:
+        raw_stem = scen.get("demand_stem")
+        if raw_stem is not None and str(raw_stem).strip():
+            stem = str(raw_stem).strip()
+            if stem.endswith(".json"):
+                stem = stem[:-5]
+            return stem
     if scenario_id in SCENARIO_ID_MAP:
         return SCENARIO_ID_MAP[scenario_id]
     if scenario_id in SCENARIO_ID_MAP.values():
         return scenario_id
     raise ValueError(
-        f"Unknown scenario_id {scenario_id!r}. Expected one of {sorted(SCENARIO_ID_MAP)} "
-        f"or a mapped stem like '01_base_offpeak_1'.",
+        f"Unknown scenario_id {scenario_id!r}. Set demand_stem in "
+        f"config/scenarios/{scenario_id}.json, add to SCENARIO_ID_MAP, or use a "
+        f"mapped stem like '01_base_offpeak_1'.",
     )
+
+
+def _resolve_demand_stem(scenario_id: str, project_root: Path | None = None) -> str:
+    root = project_root or Path(__file__).resolve().parent.parent.parent
+    return resolve_demand_stem(root, scenario_id)
+
+
+def load_puv_frequency_multipliers(
+    project_root: Path,
+    scenario_id: str,
+) -> tuple[float, dict[str, float]]:
+    """
+    ``(global_multiplier, per_band_multipliers)`` from scenario JSON.
+
+  Effective PUV scale for a band is ``global * per_band.get(band_id, 1.0)``.
+  """
+    scen = load_scenario_json(project_root, scenario_id)
+    global_m = 1.0
+    by_band: dict[str, float] = {}
+    if scen is None:
+        return global_m, by_band
+    if "puv_frequency_multiplier" in scen:
+        try:
+            global_m = float(scen["puv_frequency_multiplier"])
+        except (TypeError, ValueError) as e:
+            raise ValueError(
+                f"Invalid puv_frequency_multiplier in config/scenarios/{scenario_id}.json",
+            ) from e
+    raw_bb = scen.get("puv_frequency_multiplier_by_band")
+    if raw_bb is not None:
+        if not isinstance(raw_bb, dict):
+            raise ValueError(
+                f"puv_frequency_multiplier_by_band must be an object in "
+                f"config/scenarios/{scenario_id}.json",
+            )
+        for band_id, mult in raw_bb.items():
+            try:
+                by_band[str(band_id)] = float(mult)
+            except (TypeError, ValueError) as e:
+                raise ValueError(
+                    f"Invalid PUV multiplier for band {band_id!r} in "
+                    f"config/scenarios/{scenario_id}.json",
+                ) from e
+    return global_m, by_band
+
+
+def puv_frequency_scale(
+    global_multiplier: float,
+    by_band: dict[str, float],
+    band_id: str,
+) -> float:
+    return float(global_multiplier) * float(by_band.get(band_id, 1.0))
+
+
+def scenario_has_demand_json(project_root: Path, scenario_id: str) -> bool:
+    """True when demand JSON exists for this scenario (map, demand_stem, or stem id)."""
+    try:
+        stem = resolve_demand_stem(project_root, scenario_id)
+    except ValueError:
+        return False
+    path = project_root / "config" / "demand" / f"{stem}.json"
+    return path.is_file()
 
 
 def _load_demand_json(project_root: Path, stem: str) -> dict[str, Any]:
@@ -164,10 +254,10 @@ def build_corridor_private_demand_volumes(project_root: Path, scenario_id: str) 
             sid = _BAND_SCENARIO_MAP.get(band_id)
             if sid is None:
                 continue
-            raw_band = _load_demand_json(project_root, _resolve_demand_stem(sid))
+            raw_band = _load_demand_json(project_root, resolve_demand_stem(project_root, sid))
             _ingest_flows_for_band(raw_band, band_id)
     else:
-        stem = _resolve_demand_stem(scenario_id)
+        stem = resolve_demand_stem(project_root, scenario_id)
         raw = _load_demand_json(project_root, stem)
         scen = project_root / "config" / "scenarios" / f"{scenario_id}.json"
         time_band_id = "peak_1"
@@ -515,7 +605,7 @@ class DemandParser:
             if sumo_net_path is not None
             else (self._project_root / "sumo_assets" / "map.net.xml").resolve()
         )
-        stem = _resolve_demand_stem(scenario_id)
+        stem = resolve_demand_stem(self._project_root, scenario_id)
         raw = _load_demand_json(self._project_root, stem)
         file_m = _load_scenario_demand_multiplier(self._project_root, scenario_id)
         effective_mult = float(demand_multiplier) * file_m
@@ -607,7 +697,7 @@ class DemandParser:
         ``include_persons`` defaults to False: ``personTrip`` edges from demand layer 4
         are not guaranteed to be connected for ``modes=public`` until intermodal routing is wired.
         """
-        if scenario_id not in SCENARIO_ID_MAP:
+        if not scenario_has_demand_json(self._project_root, scenario_id):
             return None
         routing_net = (
             sumo_net_path.expanduser().resolve()
@@ -625,7 +715,7 @@ class DemandParser:
                 sid = _BAND_SCENARIO_MAP.get(band_id)
                 if sid is None:
                     continue
-                raw = _load_demand_json(self._project_root, _resolve_demand_stem(sid))
+                raw = _load_demand_json(self._project_root, resolve_demand_stem(self._project_root, sid))
                 horizon = int(raw.get("horizon_seconds", 0))
                 if horizon <= 0:
                     raise ValueError("demand JSON horizon_seconds must be positive")
@@ -712,7 +802,7 @@ class DemandParser:
 
             return _merge_route_xml_fragments(fragments)
 
-        stem = _resolve_demand_stem(scenario_id)
+        stem = resolve_demand_stem(self._project_root, scenario_id)
         raw = _load_demand_json(self._project_root, stem)
         horizon = int(raw.get("horizon_seconds", 0))
         if horizon <= 0:
@@ -806,7 +896,7 @@ class DemandParser:
         total. May differ slightly from :meth:`parse` summaries where layer 1 applies
         ±10% veh/hr jitter.
         """
-        stem = _resolve_demand_stem(scenario_id)
+        stem = resolve_demand_stem(self._project_root, scenario_id)
         raw = _load_demand_json(self._project_root, stem)
         file_m = _load_scenario_demand_multiplier(self._project_root, scenario_id)
         taz_entries = _taz_entries_from_demand(raw)

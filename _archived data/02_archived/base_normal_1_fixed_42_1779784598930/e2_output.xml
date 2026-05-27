@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-05-26T16:37:29.800696+08:00 by Eclipse SUMO GUI 1.26.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="D:\sumo-msit-research\data\generated\../../sumo_assets/map.net.xml"/>
+        <route-files value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779784598930.rou.xml,D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779784598930_demand_supplement.rou.xml"/>
+        <additional-files value="D:\sumo-msit-research\data\generated\bus_stop.add.xml,D:\sumo-msit-research\data\generated\vss.add.xml,D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779784598930/detector_run.add.xml,D:\sumo-msit-research\data\generated\../../sumo_assets/taz_gate.add.xml,D:\sumo-msit-research\data\generated\../../sumo_assets/vtypes.add.xml"/>
+    </input>
+
+    <output>
+        <summary-output value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779784598930/summary.xml"/>
+        <tripinfo-output value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779784598930/tripinfo.xml"/>
+        <edgedata-output value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779784598930/e1_output.xml"/>
+        <lanedata-output value="D:\sumo-msit-research\data\generated\base_normal_1_fixed_42_1779784598930/e2_output.xml"/>
+    </output>
+
+    <time>
+        <begin value="17701.0"/>
+        <end value="23400.0"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <processing>
+        <extrapolate-departpos value="true"/>
+        <lateral-resolution value="0.8"/>
+        <lanechange.overtake-right value="true"/>
+        <pedestrian.model value="striping"/>
+        <pedestrian.timegap-crossing value="5"/>
+    </processing>
+
+    <report>
+        <no-step-log value="true"/>
+    </report>
+
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+
+    <gui_only>
+        <gui-settings-file value="D:\sumo-msit-research\data\generated\../../sumo_assets/map.view.xml"/>
+        <start value="true"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
+    <interval begin="17701.00" end="23400.00" id="DEFAULT_LANEDATA">
+        <edge id="-137631289">
+            <lane id="-137631289_0" sampledSeconds="46.90" traveltime="3.87" overlapTraveltime="4.16" density="0.22" overlapDensity="0.23" laneDensity="0.22" occupancy="0.06" waitingTime="0.00" timeLoss="13.38" speed="9.47" speedRelative="0.68" departed="0" arrived="4" entered="16" left="0" laneChangedFrom="12" laneChangedTo="0" flow="7.60"/>
+            <lane id="-137631289_1" sampledSeconds="15.56" traveltime="3.23" overlapTraveltime="3.53" density="0.06" overlapDensity="0.07" laneDensity="0.06" occupancy="0.03" waitingTime="0.00" timeLoss="1.66" speed="11.51" speedRelative="0.83" departed="0" arrived="12" entered="0" left="0" laneChangedFrom="0" laneChangedTo="12" flow="2.50"/>
+        </edge>
+        <edge id="-138533723#0">
+            <lane id="-138533723#0_0" sampledSeconds="1361.76" traveltime="69.55" overlapTraveltime="69.65" density="5.66" overlapDensity="5.77" laneDensity="5.66" occupancy="1.69" waitingTime="1029.00" timeLoss="1195.86" speed="0.64" speedRelative="0.13" departed="21" arrived="0" entered="0" left="21" laneChangedFrom="0" laneChangedTo="0" flow="12.14"/>
+        </edge>
+        <edge id="-1472049211#0">
+            <lane id="-1472049211#0_1" sampledSeconds="48643.04" traveltime="92.40" overlapTraveltime="93.39" density="27.98" overlapDensity="28.05" laneDensity="27.98" occupancy="9.39" waitingTime="0.00" timeLoss="8724.10" speed="3.29" speedRelative="0.79" departed="0" arrived="564" entered="459" left="0" laneChangedFrom="308" laneChangedTo="421" flow="331.70"/>
+            <lane id="-1472049211#0_2" sampledSeconds="9114.39" traveltime="80.74" overlapTraveltime="81.81" density="5.25" overlapDensity="5.26" laneDensity="5.25" occupancy="2.12" waitingTime="0.00" timeLoss="1431.73" speed="3.77" speedRelative="0.90" departed="0" arrived="68" entered="181" left="0" laneChangedFrom="421" laneChangedTo="308" flow="71.20"/>
+        </edge>
+        <edge id="-1472049211#1">
+            <lane id="-1472049211#1_1" sampledSeconds="3326.52" traveltime="5.95" overlapTraveltime="6.85" density="26.09" overlapDensity="29.75" laneDensity="26.09" occupancy="9.28" waitingTime="0.00" timeLoss="836.40" speed="3.41" speedRelative="0.82" departed="0" arrived="45" entered="494" left="483" laneChangedFrom="36" laneChangedTo="70" flow="309.49"/>
+            <lane id="-1472049211#1_2" sampledSeconds="1223.99" traveltime="5.31" overlapTraveltime="6.25" density="9.78" overlapDensity="10.95" laneDensity="9.78" occupancy="3.66" waitingTime="0.00" timeLoss="272.03" speed="3.78" speedRelative="0.91" departed="0" arrived="11" entered="202" left="157" laneChangedFrom="70" laneChangedTo="36" flow="130.16"/>
+        </edge>
+        <edge id="-1472049211#10">
+            <lane id="-1472049211#10_1" sampledSeconds="1406.89" traveltime="2.18" overlapTraveltime="2.61" density="9.18" overlapDensity="10.92" laneDensity="9.18" occupancy="3.64" waitingTime="22.00" timeLoss="272.45" speed="10.19" speedRelative="0.73" departed="0" arrived="0" entered="526" left="543" laneChangedFrom="21" laneChangedTo="38" flow="342.87"/>
+            <lane id="-1472049211#10_2" sampledSeconds="672.57" traveltime="2.11" overlapTraveltime="2.52" density="4.40" overlapDensity="5.22" laneDensity="4.40" occupancy="1.66" waitingTime="0.00" timeLoss="131.26" speed="10.48" speedRelative="0.75" departed="0" arrived="0" entered="285" left="268" laneChangedFrom="38" laneChangedTo="21" flow="169.43"/>
+        </edge>
+        <edge id="-1472049211#11">
+            <lane id="-1472049211#11_1" sampledSeconds="215.47" traveltime="0.08" overlapTraveltime="0.47" density="8.06" overlapDensity="39.80" laneDensity="8.06" occupancy="3.01" waitingTime="0.00" timeLoss="22.61" speed="11.37" speedRelative="0.82" departed="0" arrived="0" entered="516" left="518" laneChangedFrom="0" laneChangedTo="2" flow="326.31"/>
+            <lane id="-1472049211#11_2" sampledSeconds="117.32" traveltime="0.08" overlapTraveltime="0.45" density="4.44" overlapDensity="21.67" laneDensity="4.44" occupancy="1.64" waitingTime="0.00" timeLoss="12.08" speed="11.66" speedRelative="0.84" departed="0" arrived="0" entered="295" left="293" laneChangedFrom="2" laneChangedTo="0" flow="185.99"/>
+        </edge>
+        <edge id="-1472049211#3">
+            <lane id="-1472049211#3_1" sampledSeconds="14172.24" traveltime="26.53" overlapTraveltime="27.40" density="27.74" overlapDensity="28.75" laneDensity="27.74" occupancy="10.41" waitingTime="10.00" timeLoss="2901.95" speed="3.29" speedRelative="0.79" departed="0" arrived="0" entered="377" left="559" laneChangedFrom="97" laneChangedTo="281" flow="325.53"/>
+            <lane id="-1472049211#3_2" sampledSeconds="4419.41" traveltime="23.80" overlapTraveltime="24.68" density="8.74" overlapDensity="8.97" laneDensity="8.74" occupancy="3.21" waitingTime="8.00" timeLoss="837.51" speed="3.66" speedRelative="0.88" departed="0" arrived="0" entered="322" left="137" laneChangedFrom="281" laneChangedTo="97" flow="114.27"/>
+        </edge>
+        <edge id="-1472049211#7">
+            <lane id="-1472049211#7_1" sampledSeconds="343.79" traveltime="0.06" overlapTraveltime="1.09" density="19.53" overlapDensity="301.62" laneDensity="19.53" occupancy="5.71" waitingTime="0.00" timeLoss="225.23" speed="4.36" speedRelative="1.05" departed="0" arrived="0" entered="374" left="374" laneChangedFrom="1" laneChangedTo="1" flow="236.08"/>
+            <lane id="-1472049211#7_2" sampledSeconds="430.07" traveltime="0.06" overlapTraveltime="1.12" density="24.54" overlapDensity="377.32" laneDensity="24.54" occupancy="7.15" waitingTime="23.50" timeLoss="295.05" speed="3.89" speedRelative="0.93" departed="0" arrived="0" entered="437" left="437" laneChangedFrom="1" laneChangedTo="1" flow="276.22"/>
+        </edge>
+        <edge id="-1472049211#8">
+            <lane id="-1472049211#8_1" sampledSeconds="2698.46" traveltime="5.85" overlapTraveltime="7.13" density="24.57" overlapDensity="27.93" laneDensity="24.57" occupancy="12.57" waitingTime="336.50" timeLoss="1172.97" speed="3.09" speedRelative="0.22" departed="0" arrived="0" entered="454" left="378" laneChangedFrom="83" laneChangedTo="7" flow="256.31"/>
+            <lane id="-1472049211#8_2" sampledSeconds="1395.95" traveltime="2.72" overlapTraveltime="3.45" density="11.42" overlapDensity="14.45" laneDensity="11.42" occupancy="4.38" waitingTime="38.50" timeLoss="737.22" speed="6.05" speedRelative="0.44" departed="0" arrived="0" entered="357" left="433" laneChangedFrom="7" laneChangedTo="83" flow="255.99"/>
+        </edge>
+        <edge id="-1472049211#9">
+            <lane id="-1472049211#9_1" sampledSeconds="920.74" traveltime="1.22" overlapTraveltime="1.86" density="12.51" overlapDensity="17.97" laneDensity="12.51" occupancy="5.16" waitingTime="52.00" timeLoss="401.97" speed="7.12" speedRelative="0.51" departed="0" arrived="0" entered="533" left="501" laneChangedFrom="40" laneChangedTo="8" flow="331.22"/>
+            <lane id="-1472049211#9_2" sampledSeconds="476.96" traveltime="1.12" overlapTraveltime="1.67" density="6.28" overlapDensity="9.31" laneDensity="6.28" occupancy="2.55" waitingTime="1.00" timeLoss="190.42" speed="7.81" speedRelative="0.56" departed="0" arrived="0" entered="278" left="310" laneChangedFrom="8" laneChangedTo="40" flow="181.08"/>
+        </edge>
+        <edge id="-1472052226#0">
+            <lane id="-1472052226#0_0" sampledSeconds="2826.70" traveltime="131.21" overlapTraveltime="132.45" density="3.82" overlapDensity="3.84" laneDensity="3.82" occupancy="1.49" waitingTime="2181.50" timeLoss="2603.23" speed="1.00" speedRelative="0.07" departed="22" arrived="0" entered="0" left="22" laneChangedFrom="0" laneChangedTo="0" flow="13.51"/>
+        </edge>
+        <edge id="-1472066136#0">
+            <lane id="-1472066136#0_1" sampledSeconds="5430.87" traveltime="8.65" overlapTraveltime="9.33" density="40.16" overlapDensity="42.39" laneDensity="40.16" occupancy="15.26" waitingTime="2942.50" timeLoss="4202.54" speed="2.82" speedRelative="0.20" departed="0" arrived="0" entered="650" left="550" laneChangedFrom="162" laneChangedTo="64" flow="375.92"/>
+            <lane id="-1472066136#0_2" sampledSeconds="3577.25" traveltime="7.14" overlapTraveltime="7.61" density="25.91" overlapDensity="27.92" laneDensity="25.91" occupancy="9.64" waitingTime="1632.50" timeLoss="2628.06" speed="3.44" speedRelative="0.25" departed="0" arrived="0" entered="411" left="508" laneChangedFrom="64" laneChangedTo="162" flow="293.76"/>
+        </edge>
+        <edge id="-1472066136#1">
+            <lane id="-1472066136#1_1" sampledSeconds="1418.71" traveltime="1.67" overlapTraveltime="2.05" density="11.14" overlapDensity="13.62" laneDensity="11.14" occupancy="3.89" waitingTime="11.00" timeLoss="213.14" speed="10.63" speedRelative="0.77" departed="0" arrived="0" entered="704" left="684" laneChangedFrom="41" laneChangedTo="22" flow="439.85"/>
+            <lane id="-1472066136#1_2" sampledSeconds="714.21" traveltime="1.59" overlapTraveltime="1.95" density="5.58" overlapDensity="6.86" laneDensity="5.58" occupancy="2.18" waitingTime="0.00" timeLoss="90.92" speed="11.43" speedRelative="0.82" departed="0" arrived="0" entered="360" left="378" laneChangedFrom="22" laneChangedTo="41" flow="231.44"/>
+        </edge>
+        <edge id="-1472066136#10">
+            <lane id="-1472066136#10_1" sampledSeconds="1190.92" traveltime="1.25" overlapTraveltime="1.56" density="11.62" overlapDensity="14.42" laneDensity="11.62" occupancy="4.10" waitingTime="0.00" timeLoss="96.78" speed="11.65" speedRelative="0.84" departed="0" arrived="0" entered="771" left="765" laneChangedFrom="15" laneChangedTo="9" flow="484.80"/>
+            <lane id="-1472066136#10_2" sampledSeconds="456.90" traveltime="1.26" overlapTraveltime="1.58" density="4.42" overlapDensity="5.53" laneDensity="4.42" occupancy="1.60" waitingTime="0.00" timeLoss="46.32" speed="11.55" speedRelative="0.83" departed="0" arrived="0" entered="287" left="293" laneChangedFrom="9" laneChangedTo="15" flow="183.53"/>
+        </edge>
+        <edge id="-1472066136#11">
+            <lane id="-1472066136#11_1" sampledSeconds="777.37" traveltime="0.70" overlapTraveltime="1.03" density="11.65" overlapDensity="16.76" laneDensity="11.65" occupancy="4.17" waitingTime="0.00" timeLoss="64.88" speed="11.63" speedRelative="0.84" departed="0" arrived="0" entered="759" left="770" laneChangedFrom="13" laneChangedTo="24" flow="484.25"/>
+            <lane id="-1472066136#11_2" sampledSeconds="292.46" traveltime="0.70" overlapTraveltime="1.02" density="4.41" overlapDensity="6.30" laneDensity="4.41" occupancy="1.55" waitingTime="0.00" timeLoss="28.00" speed="11.61" speedRelative="0.84" departed="0" arrived="0" entered="299" left="288" laneChangedFrom="24" laneChangedTo="13" flow="184.08"/>
+        </edge>
+        <edge id="-1472066136#12">
+            <lane id="-1472066136#12_1" sampledSeconds="1321.00" traveltime="1.53" overlapTraveltime="1.86" density="11.33" overlapDensity="13.74" laneDensity="11.33" occupancy="4.11" waitingTime="0.00" timeLoss="160.62" speed="11.10" speedRelative="0.80" departed="0" arrived="0" entered="676" left="736" laneChangedFrom="23" laneChangedTo="83" flow="449.66"/>
+            <lane id="-1472066136#12_2" sampledSeconds="593.69" traveltime="1.44" overlapTraveltime="1.75" density="5.19" overlapDensity="6.18" laneDensity="5.19" occupancy="1.84" waitingTime="0.00" timeLoss="53.03" speed="11.75" speedRelative="0.85" departed="0" arrived="0" entered="383" left="323" laneChangedFrom="83" laneChangedTo="23" flow="219.30"/>
+        </edge>
+        <edge id="-1472066136#13">
+            <lane id="-1472066136#13_1" sampledSeconds="2222.36" traveltime="2.72" overlapTraveltime="3.58" density="26.58" overlapDensity="31.17" laneDensity="26.58" occupancy="15.17" waitingTime="50.50" timeLoss="382.30" speed="5.04" speedRelative="0.36" departed="0" arrived="0" entered="739" left="681" laneChangedFrom="65" laneChangedTo="7" flow="439.87"/>
+            <lane id="-1472066136#13_2" sampledSeconds="548.71" traveltime="1.20" overlapTraveltime="1.51" density="6.09" overlapDensity="7.70" laneDensity="6.09" occupancy="2.10" waitingTime="2.00" timeLoss="96.31" speed="10.69" speedRelative="0.77" departed="0" arrived="0" entered="320" left="378" laneChangedFrom="7" laneChangedTo="65" flow="229.09"/>
+        </edge>
+        <edge id="-1472066136#15">
+            <lane id="-1472066136#15_1" sampledSeconds="2397.38" traveltime="2.23" overlapTraveltime="2.56" density="15.28" overlapDensity="17.25" laneDensity="15.28" occupancy="5.39" waitingTime="29.50" timeLoss="314.26" speed="10.96" speedRelative="0.79" departed="0" arrived="0" entered="980" left="882" laneChangedFrom="106" laneChangedTo="8" flow="601.30"/>
+            <lane id="-1472066136#15_2" sampledSeconds="333.06" traveltime="2.48" overlapTraveltime="2.95" density="1.84" overlapDensity="2.40" laneDensity="1.84" occupancy="0.81" waitingTime="0.00" timeLoss="93.03" speed="9.62" speedRelative="0.69" departed="0" arrived="0" entered="75" left="173" laneChangedFrom="8" laneChangedTo="106" flow="65.13"/>
+        </edge>
+        <edge id="-1472066136#16">
+            <lane id="-1472066136#16_1" sampledSeconds="1792.26" traveltime="1.51" overlapTraveltime="1.82" density="14.95" overlapDensity="17.96" laneDensity="14.95" occupancy="5.28" waitingTime="0.00" timeLoss="144.29" speed="11.64" speedRelative="0.84" departed="0" arrived="0" entered="996" left="988" laneChangedFrom="17" laneChangedTo="9" flow="624.94"/>
+            <lane id="-1472066136#16_2" sampledSeconds="114.41" traveltime="1.40" overlapTraveltime="1.72" density="0.93" overlapDensity="1.15" laneDensity="0.93" occupancy="0.37" waitingTime="0.00" timeLoss="9.70" speed="12.52" speedRelative="0.90" departed="0" arrived="0" entered="60" left="68" laneChangedFrom="9" laneChangedTo="17" flow="42.12"/>
+        </edge>
+        <edge id="-1472066136#17">
+            <lane id="-1472066136#17_1" sampledSeconds="2921.12" traveltime="2.62" overlapTraveltime="2.93" density="15.04" overlapDensity="16.76" laneDensity="15.04" occupancy="5.28" waitingTime="0.00" timeLoss="226.45" speed="11.69" speedRelative="0.84" departed="0" arrived="0" entered="1009" left="993" laneChangedFrom="27" laneChangedTo="11" flow="631.38"/>
+            <lane id="-1472066136#17_2" sampledSeconds="155.13" traveltime="2.40" overlapTraveltime="2.73" density="0.78" overlapDensity="0.89" laneDensity="0.78" occupancy="0.33" waitingTime="0.00" timeLoss="9.94" speed="12.75" speedRelative="0.92" departed="0" arrived="0" entered="47" left="63" laneChangedFrom="11" laneChangedTo="27" flow="35.69"/>
+        </edge>
+        <edge id="-1472066136#19">
+            <lane id="-1472066136#19_1" sampledSeconds="2115.57" traveltime="1.81" overlapTraveltime="2.12" density="15.05" overlapDensity="17.55" laneDensity="15.05" occupancy="5.28" waitingTime="0.00" timeLoss="161.36" speed="11.71" speedRelative="0.84" departed="0" arrived="0" entered="997" left="1002" laneChangedFrom="8" laneChangedTo="13" flow="632.64"/>
+            <lane id="-1472066136#19_2" sampledSeconds="106.11" traveltime="1.62" overlapTraveltime="1.96" density="0.73" overlapDensity="0.88" laneDensity="0.73" occupancy="0.31" waitingTime="0.00" timeLoss="4.27" speed="13.04" speedRelative="0.94" departed="0" arrived="0" entered="59" left="54" laneChangedFrom="13" laneChangedTo="8" flow="34.43"/>
+        </edge>
+        <edge id="-1472066136#2">
+            <lane id="-1472066136#2_1" sampledSeconds="535.01" traveltime="0.46" overlapTraveltime="0.77" density="10.91" overlapDensity="17.98" laneDensity="10.91" occupancy="3.71" waitingTime="0.00" timeLoss="43.19" speed="11.55" speedRelative="0.83" departed="0" arrived="0" entered="711" left="712" laneChangedFrom="6" laneChangedTo="7" flow="450.50"/>
+            <lane id="-1472066136#2_2" sampledSeconds="270.90" traveltime="0.44" overlapTraveltime="0.80" density="5.23" overlapDensity="9.11" laneDensity="5.23" occupancy="2.03" waitingTime="0.00" timeLoss="24.82" speed="11.86" speedRelative="0.85" departed="0" arrived="0" entered="353" left="352" laneChangedFrom="7" laneChangedTo="6" flow="221.62"/>
+        </edge>
+        <edge id="-1472066136#20">
+            <lane id="-1472066136#20_1" sampledSeconds="2220.77" traveltime="1.93" overlapTraveltime="2.23" density="15.30" overlapDensity="17.69" laneDensity="15.30" occupancy="5.34" waitingTime="0.00" timeLoss="204.19" speed="11.50" speedRelative="0.83" departed="0" arrived="0" entered="1003" left="997" laneChangedFrom="14" laneChangedTo="8" flow="630.16"/>
+            <lane id="-1472066136#20_2" sampledSeconds="119.12" traveltime="1.71" overlapTraveltime="2.04" density="0.79" overlapDensity="0.95" laneDensity="0.79" occupancy="0.34" waitingTime="0.00" timeLoss="6.64" speed="12.94" speedRelative="0.93" departed="0" arrived="0" entered="53" left="59" laneChangedFrom="8" laneChangedTo="14" flow="36.90"/>
+        </edge>
+        <edge id="-1472066136#22">
+            <lane id="-1472066136#22_1" sampledSeconds="14559.33" traveltime="15.12" overlapTraveltime="15.42" density="16.72" overlapDensity="17.06" laneDensity="16.72" occupancy="6.08" waitingTime="3.00" timeLoss="3125.10" speed="9.94" speedRelative="0.72" departed="884" arrived="0" entered="128" left="955" laneChangedFrom="126" laneChangedTo="69" flow="596.31"/>
+            <lane id="-1472066136#22_2" sampledSeconds="629.86" traveltime="13.40" overlapTraveltime="13.70" density="0.72" overlapDensity="0.74" laneDensity="0.72" occupancy="0.30" waitingTime="0.00" timeLoss="108.18" speed="11.23" speedRelative="0.81" departed="0" arrived="0" entered="0" left="57" laneChangedFrom="69" laneChangedTo="126" flow="28.84"/>
+        </edge>
+        <edge id="-1472066136#3">
+            <lane id="-1472066136#3_1" sampledSeconds="701.98" traveltime="0.71" overlapTraveltime="1.02" density="10.80" overlapDensity="15.40" laneDensity="10.80" occupancy="3.70" waitingTime="0.00" timeLoss="64.32" speed="11.40" speedRelative="0.82" departed="0" arrived="0" entered="687" left="703" laneChangedFrom="15" laneChangedTo="31" flow="439.50"/>
+            <lane id="-1472066136#3_2" sampledSeconds="368.92" traveltime="0.68" overlapTraveltime="1.03" density="5.50" overlapDensity="8.09" laneDensity="5.50" occupancy="2.10" waitingTime="0.00" timeLoss="35.50" speed="11.80" speedRelative="0.85" departed="0" arrived="0" entered="377" left="361" laneChangedFrom="31" laneChangedTo="15" flow="232.61"/>
+        </edge>
+        <edge id="-1472066136#4">
+            <lane id="-1472066136#4_1" sampledSeconds="528.43" traveltime="0.50" overlapTraveltime="0.84" density="10.53" overlapDensity="17.11" laneDensity="10.53" occupancy="3.61" waitingTime="0.00" timeLoss="63.94" speed="11.01" speedRelative="0.79" departed="0" arrived="0" entered="655" left="659" laneChangedFrom="6" laneChangedTo="10" flow="414.62"/>
+            <lane id="-1472066136#4_2" sampledSeconds="320.04" traveltime="0.46" overlapTraveltime="0.81" density="6.12" overlapDensity="10.36" laneDensity="6.12" occupancy="2.35" waitingTime="0.00" timeLoss="31.47" speed="11.77" speedRelative="0.85" departed="0" arrived="0" entered="409" left="405" laneChangedFrom="10" laneChangedTo="6" flow="257.50"/>
+        </edge>
+        <edge id="-1472066136#6">
+            <lane id="-1472066136#6_1" sampledSeconds="1683.85" traveltime="2.35" overlapTraveltime="3.52" density="36.94" overlapDensity="44.70" laneDensity="36.94" occupancy="22.18" waitingTime="31.50" timeLoss="296.73" speed="3.54" speedRelative="0.25" departed="0" arrived="0" entered="602" left="591" laneChangedFrom="15" laneChangedTo="4" flow="373.97"/>
+            <lane id="-1472066136#6_2" sampledSeconds="471.10" traveltime="0.65" overlapTraveltime="1.02" density="8.20" overlapDensity="12.51" laneDensity="8.20" occupancy="2.97" waitingTime="0.00" timeLoss="91.08" speed="10.41" speedRelative="0.75" departed="0" arrived="0" entered="462" left="473" laneChangedFrom="4" laneChangedTo="15" flow="298.14"/>
+        </edge>
+        <edge id="-1472066136#7">
+            <lane id="-1472066136#7_1" sampledSeconds="1524.51" traveltime="1.84" overlapTraveltime="2.19" density="11.69" overlapDensity="13.71" laneDensity="11.69" occupancy="3.95" waitingTime="5.00" timeLoss="249.14" speed="10.52" speedRelative="0.76" departed="0" arrived="0" entered="717" left="660" laneChangedFrom="79" laneChangedTo="22" flow="447.08"/>
+            <lane id="-1472066136#7_2" sampledSeconds="812.83" traveltime="1.83" overlapTraveltime="2.24" density="5.86" overlapDensity="7.31" laneDensity="5.86" occupancy="2.36" waitingTime="0.00" timeLoss="154.97" speed="10.50" speedRelative="0.76" departed="0" arrived="0" entered="347" left="404" laneChangedFrom="22" laneChangedTo="79" flow="225.04"/>
+        </edge>
+        <edge id="-1472066136#9">
+            <lane id="-1472066136#9_1" sampledSeconds="2503.75" traveltime="3.09" overlapTraveltime="3.39" density="11.21" overlapDensity="12.29" laneDensity="11.21" occupancy="3.89" waitingTime="0.00" timeLoss="202.10" speed="11.58" speedRelative="0.83" departed="0" arrived="0" entered="761" left="725" laneChangedFrom="67" laneChangedTo="32" flow="467.42"/>
+            <lane id="-1472066136#9_2" sampledSeconds="1088.62" traveltime="3.08" overlapTraveltime="3.41" density="4.80" overlapDensity="5.34" laneDensity="4.80" occupancy="1.82" waitingTime="0.00" timeLoss="111.44" speed="11.60" speedRelative="0.83" departed="0" arrived="0" entered="297" left="332" laneChangedFrom="32" laneChangedTo="67" flow="200.45"/>
+        </edge>
+        <edge id="-1472074761">
+            <lane id="-1472074761_0" sampledSeconds="526.49" traveltime="9.60" overlapTraveltime="11.05" density="421.15" overlapDensity="461.92" laneDensity="421.15" occupancy="4.93" waitingTime="472.50" timeLoss="494.86" speed="0.33" speedRelative="0.06" departed="0" arrived="0" entered="50" left="50" laneChangedFrom="0" laneChangedTo="0" flow="31.58"/>
+        </edge>
+        <edge id="-32744073">
+            <lane id="-32744073_1" sampledSeconds="23910.79" traveltime="54.42" overlapTraveltime="55.21" density="82.01" overlapDensity="83.05" laneDensity="82.01" occupancy="27.68" waitingTime="19078.00" timeLoss="22008.24" speed="0.98" speedRelative="0.07" departed="0" arrived="0" entered="512" left="413" laneChangedFrom="145" laneChangedTo="46" flow="274.09"/>
+            <lane id="-32744073_2" sampledSeconds="13822.95" traveltime="81.33" overlapTraveltime="81.63" density="47.48" overlapDensity="48.01" laneDensity="47.48" occupancy="17.50" waitingTime="11358.00" timeLoss="13084.09" speed="0.66" speedRelative="0.05" departed="0" arrived="0" entered="90" left="189" laneChangedFrom="46" laneChangedTo="145" flow="106.18"/>
+        </edge>
+        <edge id="-360118124">
+            <lane id="-360118124_0" sampledSeconds="34.44" traveltime="33.74" overlapTraveltime="34.44" density="0.05" overlapDensity="0.05" laneDensity="0.05" occupancy="0.01" waitingTime="6.00" timeLoss="13.67" speed="3.59" speedRelative="0.72" departed="0" arrived="0" entered="1" left="1" laneChangedFrom="0" laneChangedTo="0" flow="0.63"/>
+        </edge>
+        <edge id="-363679482#0">
+            <lane id="-363679482#0_1" sampledSeconds="7490.78" traveltime="13.34" overlapTraveltime="13.67" density="20.74" overlapDensity="21.28" laneDensity="20.74" occupancy="6.51" waitingTime="3584.00" timeLoss="4672.42" speed="4.75" speedRelative="0.34" departed="0" arrived="0" entered="569" left="517" laneChangedFrom="67" laneChangedTo="15" flow="345.68"/>
+            <lane id="-363679482#0_2" sampledSeconds="2492.68" traveltime="45.31" overlapTraveltime="44.91" density="6.92" overlapDensity="7.08" laneDensity="6.92" occupancy="2.61" waitingTime="1675.50" timeLoss="2215.76" speed="1.46" speedRelative="0.11" departed="0" arrived="0" entered="32" left="84" laneChangedFrom="15" laneChangedTo="67" flow="33.97"/>
+        </edge>
+        <edge id="-363679482#1">
+            <lane id="-363679482#1_1" sampledSeconds="394.50" traveltime="0.50" overlapTraveltime="0.83" density="9.75" overlapDensity="15.88" laneDensity="9.75" occupancy="3.30" waitingTime="45.50" timeLoss="89.07" speed="9.75" speedRelative="0.70" departed="0" arrived="0" entered="489" left="489" laneChangedFrom="3" laneChangedTo="3" flow="308.92"/>
+            <lane id="-363679482#1_2" sampledSeconds="80.13" traveltime="1.74" overlapTraveltime="2.09" density="2.52" overlapDensity="3.23" laneDensity="2.52" occupancy="0.70" waitingTime="39.50" timeLoss="58.93" speed="3.59" speedRelative="0.26" departed="0" arrived="0" entered="36" left="36" laneChangedFrom="3" laneChangedTo="3" flow="22.72"/>
+        </edge>
+        <edge id="-363679482#10">
+            <lane id="-363679482#10_1" sampledSeconds="464.20" traveltime="0.65" overlapTraveltime="0.96" density="7.48" overlapDensity="10.99" laneDensity="7.48" occupancy="2.61" waitingTime="0.00" timeLoss="41.63" speed="11.55" speedRelative="0.83" departed="0" arrived="0" entered="489" left="489" laneChangedFrom="0" laneChangedTo="0" flow="308.90"/>
+        </edge>
+        <edge id="-363679482#11">
+            <lane id="-363679482#11_1" sampledSeconds="7168.84" traveltime="14.43" overlapTraveltime="14.73" density="7.53" overlapDensity="7.69" laneDensity="7.53" occupancy="2.62" waitingTime="0.00" timeLoss="746.34" speed="11.35" speedRelative="0.82" departed="0" arrived="0" entered="478" left="488" laneChangedFrom="0" laneChangedTo="10" flow="307.35"/>
+            <lane id="-363679482#11_2" sampledSeconds="33.50" traveltime="13.50" overlapTraveltime="13.87" density="0.04" overlapDensity="0.04" laneDensity="0.04" occupancy="0.01" waitingTime="0.00" timeLoss="3.71" speed="12.11" speedRelative="0.87" departed="0" arrived="0" entered="11" left="1" laneChangedFrom="10" laneChangedTo="0" flow="1.55"/>
+        </edge>
+        <edge id="-363679482#12">
+            <lane id="-363679482#12_1" sampledSeconds="1350.34" traveltime="3.42" overlapTraveltime="3.87" density="16.40" overlapDensity="20.53" laneDensity="16.40" occupancy="6.69" waitingTime="4.00" timeLoss="930.50" speed="3.93" speedRelative="0.28" departed="451" arrived="0" entered="0" left="472" laneChangedFrom="0" laneChangedTo="21" flow="199.02"/>
+            <lane id="-363679482#12_2" sampledSeconds="44.04" traveltime="1.30" overlapTraveltime="1.65" density="0.59" overlapDensity="0.67" laneDensity="0.59" occupancy="0.18" waitingTime="0.00" timeLoss="12.84" speed="9.10" speedRelative="0.66" departed="0" arrived="0" entered="38" left="17" laneChangedFrom="21" laneChangedTo="0" flow="18.90"/>
+        </edge>
+        <edge id="-363679482#2">
+            <lane id="-363679482#2_1" sampledSeconds="1912.64" traveltime="2.93" overlapTraveltime="3.26" density="9.74" overlapDensity="10.90" laneDensity="9.74" occupancy="3.35" waitingTime="31.50" timeLoss="299.97" speed="10.51" speedRelative="0.76" departed="0" arrived="0" entered="507" left="621" laneChangedFrom="10" laneChangedTo="124" flow="368.62"/>
+            <lane id="-363679482#2_2" sampledSeconds="278.82" traveltime="3.58" overlapTraveltime="3.94" density="1.52" overlapDensity="1.59" laneDensity="1.52" occupancy="0.50" waitingTime="7.00" timeLoss="94.98" speed="8.77" speedRelative="0.63" departed="0" arrived="0" entered="151" left="37" laneChangedFrom="124" laneChangedTo="10" flow="47.03"/>
+        </edge>
+        <edge id="-363679482#3">
+            <lane id="-363679482#3_1" sampledSeconds="3135.10" traveltime="5.87" overlapTraveltime="6.16" density="7.69" overlapDensity="8.08" laneDensity="7.69" occupancy="2.63" waitingTime="0.00" timeLoss="245.75" speed="11.60" speedRelative="0.84" departed="0" arrived="0" entered="507" left="508" laneChangedFrom="12" laneChangedTo="13" flow="321.07"/>
+            <lane id="-363679482#3_2" sampledSeconds="195.38" traveltime="5.30" overlapTraveltime="5.63" density="0.47" overlapDensity="0.50" laneDensity="0.47" occupancy="0.20" waitingTime="0.00" timeLoss="10.80" speed="12.84" speedRelative="0.92" departed="0" arrived="0" entered="36" left="35" laneChangedFrom="13" laneChangedTo="12" flow="21.94"/>
+        </edge>
+        <edge id="-363679482#4">
+            <lane id="-363679482#4_1" sampledSeconds="322.58" traveltime="0.34" overlapTraveltime="0.66" density="7.71" overlapDensity="14.29" laneDensity="7.71" occupancy="2.62" waitingTime="0.00" timeLoss="24.52" speed="11.64" speedRelative="0.84" departed="0" arrived="0" entered="505" left="505" laneChangedFrom="1" laneChangedTo="1" flow="318.92"/>
+            <lane id="-363679482#4_2" sampledSeconds="23.91" traveltime="0.31" overlapTraveltime="0.65" density="0.52" overlapDensity="1.06" laneDensity="0.52" occupancy="0.22" waitingTime="0.00" timeLoss="1.16" speed="12.87" speedRelative="0.93" departed="0" arrived="0" entered="38" left="38" laneChangedFrom="1" laneChangedTo="1" flow="24.09"/>
+        </edge>
+        <edge id="-363679482#5">
+            <lane id="-363679482#5_1" sampledSeconds="1731.13" traveltime="3.15" overlapTraveltime="3.44" density="7.70" overlapDensity="8.43" laneDensity="7.70" occupancy="2.63" waitingTime="0.00" timeLoss="152.62" speed="11.48" speedRelative="0.83" departed="0" arrived="0" entered="489" left="505" laneChangedFrom="5" laneChangedTo="21" flow="317.52"/>
+            <lane id="-363679482#5_2" sampledSeconds="138.41" traveltime="3.13" overlapTraveltime="3.45" density="0.61" overlapDensity="0.67" laneDensity="0.61" occupancy="0.24" waitingTime="0.00" timeLoss="18.84" speed="11.67" speedRelative="0.84" departed="0" arrived="0" entered="54" left="38" laneChangedFrom="21" laneChangedTo="5" flow="25.49"/>
+        </edge>
+        <edge id="-363679482#6">
+            <lane id="-363679482#6_1" sampledSeconds="2620.19" traveltime="4.90" overlapTraveltime="5.19" density="7.73" overlapDensity="8.18" laneDensity="7.73" occupancy="2.64" waitingTime="0.00" timeLoss="230.62" speed="11.49" speedRelative="0.83" departed="0" arrived="0" entered="526" left="489" laneChangedFrom="37" laneChangedTo="0" flow="319.22"/>
+            <lane id="-363679482#6_2" sampledSeconds="109.48" traveltime="4.71" overlapTraveltime="5.02" density="0.30" overlapDensity="0.34" laneDensity="0.30" occupancy="0.14" waitingTime="0.00" timeLoss="11.84" speed="12.04" speedRelative="0.87" departed="0" arrived="0" entered="0" left="37" laneChangedFrom="0" laneChangedTo="37" flow="13.05"/>
+        </edge>
+        <edge id="-363679482#9">
+            <lane id="-363679482#9_1" sampledSeconds="2892.17" traveltime="5.27" overlapTraveltime="5.57" density="8.03" overlapDensity="8.51" laneDensity="8.03" occupancy="2.79" waitingTime="0.00" timeLoss="302.22" speed="11.32" speedRelative="0.82" departed="0" arrived="0" entered="489" left="526" laneChangedFrom="0" laneChangedTo="37" flow="327.27"/>
+            <lane id="-363679482#9_2" sampledSeconds="70.97" traveltime="8.97" overlapTraveltime="9.54" density="0.21" overlapDensity="0.21" laneDensity="0.21" occupancy="0.07" waitingTime="8.00" timeLoss="32.57" speed="6.64" speedRelative="0.48" departed="0" arrived="0" entered="37" left="0" laneChangedFrom="37" laneChangedTo="0" flow="5.00"/>
+        </edge>
+        <edge id="-39819194#0">
+            <lane id="-39819194#0_1" sampledSeconds="2229.31" traveltime="3.83" overlapTraveltime="4.16" density="8.67" overlapDensity="9.39" laneDensity="8.67" occupancy="3.20" waitingTime="0.00" timeLoss="299.89" speed="10.94" speedRelative="0.79" departed="0" arrived="0" entered="529" left="512" laneChangedFrom="90" laneChangedTo="74" flow="340.11"/>
+            <lane id="-39819194#0_2" sampledSeconds="1086.72" traveltime="3.63" overlapTraveltime="3.95" density="4.18" overlapDensity="4.57" laneDensity="4.18" occupancy="1.57" waitingTime="0.00" timeLoss="122.91" speed="11.51" speedRelative="0.83" departed="0" arrived="0" entered="283" left="299" laneChangedFrom="74" laneChangedTo="90" flow="172.61"/>
+        </edge>
+        <edge id="-39819194#10">
+            <lane id="-39819194#10_1" sampledSeconds="1178.75" traveltime="0.82" overlapTraveltime="1.13" density="15.96" overlapDensity="21.96" laneDensity="15.96" occupancy="5.64" waitingTime="0.00" timeLoss="101.44" speed="11.60" speedRelative="0.84" departed="0" arrived="0" entered="1046" left="1051" laneChangedFrom="3" laneChangedTo="8" flow="662.70"/>
+            <lane id="-39819194#10_2" sampledSeconds="113.94" traveltime="0.88" overlapTraveltime="1.23" density="1.54" overlapDensity="2.12" laneDensity="1.54" occupancy="0.57" waitingTime="6.00" timeLoss="22.30" speed="10.81" speedRelative="0.78" departed="0" arrived="0" entered="97" left="92" laneChangedFrom="8" laneChangedTo="3" flow="59.32"/>
+        </edge>
+        <edge id="-39819194#11">
+            <lane id="-39819194#11_1" sampledSeconds="333.58" traveltime="0.02" overlapTraveltime="0.38" density="15.70" overlapDensity="292.67" laneDensity="15.70" occupancy="5.54" waitingTime="0.00" timeLoss="23.10" speed="11.85" speedRelative="0.85" departed="0" arrived="0" entered="1039" left="1039" laneChangedFrom="0" laneChangedTo="0" flow="656.27"/>
+            <lane id="-39819194#11_2" sampledSeconds="33.93" traveltime="0.02" overlapTraveltime="0.37" density="1.47" overlapDensity="29.77" laneDensity="1.47" occupancy="0.57" waitingTime="0.00" timeLoss="2.46" speed="12.50" speedRelative="0.90" departed="0" arrived="0" entered="105" left="105" laneChangedFrom="0" laneChangedTo="0" flow="66.33"/>
+        </edge>
+        <edge id="-39819194#12">
+            <lane id="-39819194#12_1" sampledSeconds="3686.05" traveltime="3.29" overlapTraveltime="3.59" density="15.44" overlapDensity="16.87" laneDensity="15.44" occupancy="5.44" waitingTime="0.00" timeLoss="288.09" speed="11.67" speedRelative="0.84" departed="0" arrived="0" entered="1015" left="1030" laneChangedFrom="17" laneChangedTo="34" flow="647.70"/>
+            <lane id="-39819194#12_2" sampledSeconds="397.30" traveltime="3.02" overlapTraveltime="3.34" density="1.66" overlapDensity="1.82" laneDensity="1.66" occupancy="0.65" waitingTime="0.00" timeLoss="24.46" speed="12.69" speedRelative="0.91" departed="0" arrived="0" entered="132" left="114" laneChangedFrom="34" laneChangedTo="17" flow="75.87"/>
+        </edge>
+        <edge id="-39819194#13">
+            <lane id="-39819194#13_1" sampledSeconds="3159.91" traveltime="2.78" overlapTraveltime="3.09" density="15.45" overlapDensity="17.12" laneDensity="15.45" occupancy="5.43" waitingTime="0.00" timeLoss="249.95" speed="11.65" speedRelative="0.84" departed="0" arrived="0" entered="1026" left="1017" laneChangedFrom="28" laneChangedTo="20" flow="647.09"/>
+            <lane id="-39819194#13_2" sampledSeconds="356.53" traveltime="2.57" overlapTraveltime="2.88" density="1.71" overlapDensity="1.93" laneDensity="1.71" occupancy="0.68" waitingTime="0.00" timeLoss="23.78" speed="12.64" speedRelative="0.91" departed="0" arrived="0" entered="122" left="130" laneChangedFrom="20" laneChangedTo="28" flow="77.84"/>
+        </edge>
+        <edge id="-39819194#14">
+            <lane id="-39819194#14_1" sampledSeconds="1140.52" traveltime="0.81" overlapTraveltime="1.13" density="15.40" overlapDensity="21.13" laneDensity="15.40" occupancy="5.42" waitingTime="0.00" timeLoss="86.32" speed="11.70" speedRelative="0.84" departed="0" arrived="0" entered="1022" left="1022" laneChangedFrom="6" laneChangedTo="6" flow="645.90"/>
+            <lane id="-39819194#14_2" sampledSeconds="133.77" traveltime="0.75" overlapTraveltime="1.07" density="1.76" overlapDensity="2.48" laneDensity="1.76" occupancy="0.69" waitingTime="0.00" timeLoss="8.73" speed="12.65" speedRelative="0.91" departed="0" arrived="0" entered="127" left="127" laneChangedFrom="6" laneChangedTo="6" flow="79.91"/>
+        </edge>
+        <edge id="-39819194#15">
+            <lane id="-39819194#15_1" sampledSeconds="1044.83" traveltime="0.72" overlapTraveltime="1.04" density="15.49" overlapDensity="21.96" laneDensity="15.49" occupancy="5.43" waitingTime="0.00" timeLoss="84.17" speed="11.65" speedRelative="0.84" departed="0" arrived="0" entered="1018" left="1018" laneChangedFrom="5" laneChangedTo="5" flow="644.36"/>
+            <lane id="-39819194#15_2" sampledSeconds="128.16" traveltime="0.67" overlapTraveltime="1.00" density="1.83" overlapDensity="2.69" laneDensity="1.83" occupancy="0.72" waitingTime="0.00" timeLoss="9.62" speed="12.50" speedRelative="0.90" departed="0" arrived="0" entered="132" left="132" laneChangedFrom="5" laneChangedTo="5" flow="82.08"/>
+        </edge>
+        <edge id="-39819194#17">
+            <lane id="-39819194#17_1" sampledSeconds="4960.80" traveltime="4.59" overlapTraveltime="4.96" density="15.30" overlapDensity="16.52" laneDensity="15.30" occupancy="5.46" waitingTime="43.00" timeLoss="504.80" speed="11.35" speedRelative="0.82" departed="0" arrived="0" entered="943" left="1005" laneChangedFrom="44" laneChangedTo="106" flow="632.20"/>
+            <lane id="-39819194#17_2" sampledSeconds="709.62" traveltime="4.38" overlapTraveltime="4.77" density="2.18" overlapDensity="2.36" laneDensity="2.18" occupancy="0.85" waitingTime="5.00" timeLoss="83.84" speed="11.89" speedRelative="0.86" departed="0" arrived="0" entered="207" left="145" laneChangedFrom="106" laneChangedTo="44" flow="94.24"/>
+        </edge>
+        <edge id="-39819194#18">
+            <lane id="-39819194#18_1" sampledSeconds="5495.70" traveltime="6.04" overlapTraveltime="6.43" density="17.61" overlapDensity="18.49" laneDensity="17.61" occupancy="7.46" waitingTime="33.00" timeLoss="728.70" speed="8.78" speedRelative="0.63" departed="0" arrived="0" entered="888" left="882" laneChangedFrom="76" laneChangedTo="70" flow="546.71"/>
+            <lane id="-39819194#18_2" sampledSeconds="1429.83" traveltime="4.61" overlapTraveltime="5.03" density="4.43" overlapDensity="4.81" laneDensity="4.43" occupancy="1.71" waitingTime="35.00" timeLoss="216.60" speed="11.14" speedRelative="0.80" departed="0" arrived="0" entered="263" left="269" laneChangedFrom="70" laneChangedTo="76" flow="180.36"/>
+        </edge>
+        <edge id="-39819194#2">
+            <lane id="-39819194#2_1" sampledSeconds="34768.23" traveltime="41.03" overlapTraveltime="41.70" density="99.98" overlapDensity="101.34" laneDensity="99.98" occupancy="36.47" waitingTime="24413.50" timeLoss="30448.85" speed="1.53" speedRelative="0.11" departed="0" arrived="0" entered="907" left="817" laneChangedFrom="130" laneChangedTo="51" flow="528.11"/>
+            <lane id="-39819194#2_2" sampledSeconds="17227.93" traveltime="50.51" overlapTraveltime="51.01" density="49.72" overlapDensity="50.22" laneDensity="49.72" occupancy="18.64" waitingTime="12910.50" timeLoss="15547.77" speed="1.25" speedRelative="0.09" departed="0" arrived="0" entered="273" left="344" laneChangedFrom="51" laneChangedTo="130" flow="213.35"/>
+        </edge>
+        <edge id="-39819194#21">
+            <lane id="-39819194#21_1" sampledSeconds="2223.51" traveltime="1.88" overlapTraveltime="2.19" density="15.63" overlapDensity="18.18" laneDensity="15.63" occupancy="5.47" waitingTime="0.00" timeLoss="214.07" speed="11.42" speedRelative="0.82" departed="0" arrived="0" entered="1024" left="1002" laneChangedFrom="41" laneChangedTo="19" flow="643.80"/>
+            <lane id="-39819194#21_2" sampledSeconds="276.58" traveltime="1.76" overlapTraveltime="2.11" density="1.86" overlapDensity="2.26" laneDensity="1.86" occupancy="0.76" waitingTime="0.00" timeLoss="27.19" speed="12.14" speedRelative="0.87" departed="0" arrived="0" entered="124" left="146" laneChangedFrom="19" laneChangedTo="41" flow="81.37"/>
+        </edge>
+        <edge id="-39819194#22">
+            <lane id="-39819194#22_1" sampledSeconds="3079.53" traveltime="2.72" overlapTraveltime="3.02" density="15.33" overlapDensity="17.04" laneDensity="15.33" occupancy="5.39" waitingTime="0.00" timeLoss="246.54" speed="11.67" speedRelative="0.84" departed="0" arrived="0" entered="990" left="1026" laneChangedFrom="26" laneChangedTo="64" flow="642.76"/>
+            <lane id="-39819194#22_2" sampledSeconds="388.59" traveltime="2.68" overlapTraveltime="2.99" density="1.94" overlapDensity="2.15" laneDensity="1.94" occupancy="0.74" waitingTime="0.00" timeLoss="41.16" speed="11.93" speedRelative="0.86" departed="0" arrived="0" entered="160" left="122" laneChangedFrom="64" laneChangedTo="26" flow="82.62"/>
+        </edge>
+        <edge id="-39819194#25">
+            <lane id="-39819194#25_1" sampledSeconds="2053.53" traveltime="1.88" overlapTraveltime="2.19" density="14.25" overlapDensity="16.66" laneDensity="14.25" occupancy="5.03" waitingTime="0.00" timeLoss="184.94" speed="11.55" speedRelative="0.83" departed="0" arrived="0" entered="881" left="978" laneChangedFrom="9" laneChangedTo="106" flow="589.51"/>
+            <lane id="-39819194#25_2" sampledSeconds="304.98" traveltime="1.86" overlapTraveltime="2.22" density="2.20" overlapDensity="2.47" laneDensity="2.20" occupancy="0.86" waitingTime="2.50" timeLoss="37.03" speed="11.65" speedRelative="0.84" departed="0" arrived="0" entered="198" left="101" laneChangedFrom="106" laneChangedTo="9" flow="92.08"/>
+        </edge>
+        <edge id="-39819194#26">
+            <lane id="-39819194#26_1" sampledSeconds="3964.08" traveltime="4.21" overlapTraveltime="4.66" density="20.42" overlapDensity="21.93" laneDensity="20.42" occupancy="9.30" waitingTime="9.50" timeLoss="581.73" speed="7.80" speedRelative="0.56" departed="0" arrived="0" entered="885" left="874" laneChangedFrom="33" laneChangedTo="22" flow="553.52"/>
+            <lane id="-39819194#26_2" sampledSeconds="720.47" traveltime="3.21" overlapTraveltime="3.56" density="3.60" overlapDensity="3.99" laneDensity="3.60" occupancy="1.40" waitingTime="2.50" timeLoss="164.66" speed="10.06" speedRelative="0.72" departed="0" arrived="0" entered="194" left="205" laneChangedFrom="22" laneChangedTo="33" flow="128.07"/>
+        </edge>
+        <edge id="-39819194#27">
+            <lane id="-39819194#27_1" sampledSeconds="1142.04" traveltime="0.83" overlapTraveltime="1.24" density="17.65" overlapDensity="25.30" laneDensity="17.65" occupancy="6.28" waitingTime="22.00" timeLoss="290.42" speed="9.47" speedRelative="0.68" departed="0" arrived="0" entered="979" left="923" laneChangedFrom="60" laneChangedTo="4" flow="605.01"/>
+            <lane id="-39819194#27_2" sampledSeconds="205.60" traveltime="1.01" overlapTraveltime="1.58" density="2.72" overlapDensity="4.56" laneDensity="2.72" occupancy="1.31" waitingTime="2.00" timeLoss="84.21" speed="7.84" speedRelative="0.56" departed="0" arrived="0" entered="100" left="156" laneChangedFrom="4" laneChangedTo="60" flow="76.58"/>
+        </edge>
+        <edge id="-39819194#28">
+            <lane id="-39819194#28_1" sampledSeconds="4370.27" traveltime="4.02" overlapTraveltime="4.36" density="15.67" overlapDensity="16.95" laneDensity="15.67" occupancy="5.65" waitingTime="0.00" timeLoss="505.10" speed="11.21" speedRelative="0.81" departed="0" arrived="0" entered="1005" left="987" laneChangedFrom="45" laneChangedTo="27" flow="634.31"/>
+            <lane id="-39819194#28_2" sampledSeconds="321.23" traveltime="3.97" overlapTraveltime="4.33" density="1.12" overlapDensity="1.25" laneDensity="1.12" occupancy="0.42" waitingTime="0.00" timeLoss="50.14" speed="11.32" speedRelative="0.81" departed="0" arrived="0" entered="72" left="90" laneChangedFrom="27" laneChangedTo="45" flow="46.02"/>
+        </edge>
+        <edge id="-39819194#29">
+            <lane id="-39819194#29_1" sampledSeconds="7190.64" traveltime="7.04" overlapTraveltime="7.48" density="19.67" overlapDensity="20.96" laneDensity="19.67" occupancy="7.24" waitingTime="731.50" timeLoss="2345.73" speed="8.54" speedRelative="0.61" departed="0" arrived="0" entered="966" left="1002" laneChangedFrom="73" laneChangedTo="109" flow="605.64"/>
+            <lane id="-39819194#29_2" sampledSeconds="9794.20" traveltime="35.68" overlapTraveltime="36.52" density="28.09" overlapDensity="28.55" laneDensity="28.09" occupancy="8.91" waitingTime="7200.00" timeLoss="8459.81" speed="1.73" speedRelative="0.12" departed="0" arrived="0" entered="263" left="225" laneChangedFrom="109" laneChangedTo="73" flow="170.64"/>
+        </edge>
+        <edge id="-39819194#3">
+            <lane id="-39819194#3_1" sampledSeconds="4087.55" traveltime="3.71" overlapTraveltime="4.41" density="35.27" overlapDensity="41.60" laneDensity="35.27" occupancy="12.96" waitingTime="1347.38" timeLoss="2556.32" speed="4.75" speedRelative="0.34" departed="0" arrived="0" entered="934" left="930" laneChangedFrom="57" laneChangedTo="53" flow="590.55"/>
+            <lane id="-39819194#3_2" sampledSeconds="876.19" traveltime="2.78" overlapTraveltime="3.53" density="6.94" overlapDensity="8.92" laneDensity="6.94" occupancy="2.54" waitingTime="306.50" timeLoss="476.42" speed="5.93" speedRelative="0.43" departed="0" arrived="0" entered="246" left="250" laneChangedFrom="53" laneChangedTo="57" flow="154.85"/>
+        </edge>
+        <edge id="-39819194#30">
+            <lane id="-39819194#30_1" sampledSeconds="954.72" traveltime="0.68" overlapTraveltime="1.00" density="14.71" overlapDensity="21.42" laneDensity="14.71" occupancy="5.24" waitingTime="0.00" timeLoss="83.46" speed="11.58" speedRelative="0.83" departed="0" arrived="0" entered="966" left="965" laneChangedFrom="5" laneChangedTo="5" flow="610.43"/>
+            <lane id="-39819194#30_2" sampledSeconds="249.20" traveltime="0.66" overlapTraveltime="0.96" density="3.90" overlapDensity="5.59" laneDensity="3.90" occupancy="1.33" waitingTime="0.00" timeLoss="21.09" speed="11.89" speedRelative="0.86" departed="0" arrived="0" entered="264" left="264" laneChangedFrom="5" laneChangedTo="5" flow="166.48"/>
+        </edge>
+        <edge id="-39819194#32">
+            <lane id="-39819194#32_1" sampledSeconds="1722.17" traveltime="1.48" overlapTraveltime="1.80" density="14.60" overlapDensity="17.61" laneDensity="14.60" occupancy="5.18" waitingTime="0.00" timeLoss="145.74" speed="11.61" speedRelative="0.84" departed="0" arrived="0" entered="961" left="961" laneChangedFrom="11" laneChangedTo="11" flow="607.79"/>
+            <lane id="-39819194#32_2" sampledSeconds="464.50" traveltime="1.45" overlapTraveltime="1.74" density="3.96" overlapDensity="4.75" laneDensity="3.96" occupancy="1.36" waitingTime="0.00" timeLoss="38.47" speed="11.91" speedRelative="0.86" departed="0" arrived="0" entered="269" left="269" laneChangedFrom="11" laneChangedTo="11" flow="169.18"/>
+        </edge>
+        <edge id="-39819194#33">
+            <lane id="-39819194#33_1" sampledSeconds="1049.69" traveltime="0.79" overlapTraveltime="1.11" density="14.45" overlapDensity="20.02" laneDensity="14.45" occupancy="5.13" waitingTime="0.00" timeLoss="85.04" speed="11.65" speedRelative="0.84" departed="0" arrived="0" entered="953" left="954" laneChangedFrom="5" laneChangedTo="6" flow="602.64"/>
+            <lane id="-39819194#33_2" sampledSeconds="294.28" traveltime="0.78" overlapTraveltime="1.08" density="4.09" overlapDensity="5.61" laneDensity="4.09" occupancy="1.41" waitingTime="0.00" timeLoss="25.61" speed="11.88" speedRelative="0.86" departed="0" arrived="0" entered="277" left="276" laneChangedFrom="6" laneChangedTo="5" flow="174.34"/>
+        </edge>
+        <edge id="-39819194#34">
+            <lane id="-39819194#34_1" sampledSeconds="1216.29" traveltime="0.99" overlapTraveltime="1.31" density="14.27" overlapDensity="18.74" laneDensity="14.27" occupancy="5.08" waitingTime="0.00" timeLoss="102.83" speed="11.59" speedRelative="0.83" departed="0" arrived="0" entered="927" left="945" laneChangedFrom="2" laneChangedTo="20" flow="591.85"/>
+            <lane id="-39819194#34_2" sampledSeconds="362.61" traveltime="0.96" overlapTraveltime="1.26" density="4.34" overlapDensity="5.59" laneDensity="4.34" occupancy="1.47" waitingTime="0.00" timeLoss="31.96" speed="11.88" speedRelative="0.86" departed="0" arrived="0" entered="303" left="285" laneChangedFrom="20" laneChangedTo="2" flow="185.13"/>
+        </edge>
+        <edge id="-39819194#36">
+            <lane id="-39819194#36_1" sampledSeconds="2829.18" traveltime="3.35" overlapTraveltime="4.10" density="26.27" overlapDensity="29.89" laneDensity="26.27" occupancy="13.67" waitingTime="159.50" timeLoss="706.85" speed="5.30" speedRelative="0.38" departed="0" arrived="0" entered="763" left="730" laneChangedFrom="62" laneChangedTo="29" flow="468.53"/>
+            <lane id="-39819194#36_2" sampledSeconds="1003.33" traveltime="1.73" overlapTraveltime="2.06" density="8.94" overlapDensity="10.60" laneDensity="8.94" occupancy="3.08" waitingTime="7.00" timeLoss="240.43" speed="9.79" speedRelative="0.71" departed="0" arrived="0" entered="467" left="500" laneChangedFrom="29" laneChangedTo="62" flow="308.44"/>
+        </edge>
+        <edge id="-39819194#4">
+            <lane id="-39819194#4_1" sampledSeconds="5102.97" traveltime="5.01" overlapTraveltime="5.72" density="27.37" overlapDensity="30.51" laneDensity="27.37" occupancy="11.98" waitingTime="469.50" timeLoss="1763.82" speed="5.89" speedRelative="0.42" departed="0" arrived="0" entered="938" left="918" laneChangedFrom="80" laneChangedTo="60" flow="577.44"/>
+            <lane id="-39819194#4_2" sampledSeconds="1064.17" traveltime="3.59" overlapTraveltime="4.01" density="5.71" overlapDensity="6.36" laneDensity="5.71" occupancy="2.06" waitingTime="88.50" timeLoss="389.28" speed="8.29" speedRelative="0.60" departed="0" arrived="0" entered="242" left="262" laneChangedFrom="60" laneChangedTo="80" flow="167.96"/>
+        </edge>
+        <edge id="-39819194#6">
+            <lane id="-39819194#6_1" sampledSeconds="783.29" traveltime="0.37" overlapTraveltime="0.80" density="21.38" overlapDensity="43.77" laneDensity="21.38" occupancy="7.57" waitingTime="57.50" timeLoss="241.50" speed="8.79" speedRelative="0.63" departed="0" arrived="0" entered="1045" left="1032" laneChangedFrom="14" laneChangedTo="1" flow="657.08"/>
+            <lane id="-39819194#6_2" sampledSeconds="136.49" traveltime="0.45" overlapTraveltime="1.07" density="3.01" overlapDensity="7.63" laneDensity="3.01" occupancy="1.27" waitingTime="23.50" timeLoss="69.66" speed="6.47" speedRelative="0.47" departed="0" arrived="0" entered="114" left="127" laneChangedFrom="1" laneChangedTo="14" flow="75.05"/>
+        </edge>
+        <edge id="-39819194#7">
+            <lane id="-39819194#7_1" sampledSeconds="2757.51" traveltime="2.16" overlapTraveltime="2.56" density="19.39" overlapDensity="22.98" laneDensity="19.39" occupancy="6.91" waitingTime="108.50" timeLoss="663.41" speed="9.64" speedRelative="0.69" departed="0" arrived="0" entered="1087" left="1068" laneChangedFrom="24" laneChangedTo="6" flow="682.13"/>
+            <lane id="-39819194#7_2" sampledSeconds="207.49" traveltime="2.12" overlapTraveltime="2.56" density="1.41" overlapDensity="1.73" laneDensity="1.41" occupancy="0.56" waitingTime="1.50" timeLoss="56.42" speed="9.77" speedRelative="0.70" departed="0" arrived="0" entered="73" left="91" laneChangedFrom="6" laneChangedTo="24" flow="50.32"/>
+        </edge>
+        <edge id="-39819194#8">
+            <lane id="-39819194#8_1" sampledSeconds="2879.49" traveltime="2.29" overlapTraveltime="2.65" density="19.51" overlapDensity="22.62" laneDensity="19.51" occupancy="6.76" waitingTime="103.50" timeLoss="661.15" speed="9.78" speedRelative="0.70" departed="0" arrived="0" entered="1086" left="1084" laneChangedFrom="15" laneChangedTo="13" flow="685.44"/>
+            <lane id="-39819194#8_2" sampledSeconds="174.17" traveltime="1.94" overlapTraveltime="2.33" density="1.14" overlapDensity="1.37" laneDensity="1.14" occupancy="0.46" waitingTime="0.50" timeLoss="27.84" speed="11.30" speedRelative="0.81" departed="0" arrived="0" entered="74" left="76" laneChangedFrom="13" laneChangedTo="15" flow="47.32"/>
+        </edge>
+        <edge id="-39819194#9">
+            <lane id="-39819194#9_1" sampledSeconds="2897.93" traveltime="2.35" overlapTraveltime="2.69" density="17.10" overlapDensity="19.59" laneDensity="17.10" occupancy="6.07" waitingTime="14.00" timeLoss="382.97" speed="11.01" speedRelative="0.79" departed="0" arrived="0" entered="1061" left="1086" laneChangedFrom="13" laneChangedTo="38" flow="681.26"/>
+            <lane id="-39819194#9_2" sampledSeconds="213.48" traveltime="2.32" overlapTraveltime="2.65" density="1.28" overlapDensity="1.44" laneDensity="1.28" occupancy="0.48" waitingTime="0.00" timeLoss="33.43" speed="11.29" speedRelative="0.81" departed="0" arrived="0" entered="99" left="74" laneChangedFrom="38" laneChangedTo="13" flow="51.50"/>
+        </edge>
+        <edge id="-676726424">
+            <lane id="-676726424_0" sampledSeconds="4388.30" traveltime="63.53" overlapTraveltime="64.37" density="12.92" overlapDensity="13.17" laneDensity="12.92" occupancy="4.14" waitingTime="3009.50" timeLoss="3643.84" speed="0.96" speedRelative="0.17" departed="72" arrived="0" entered="0" left="72" laneChangedFrom="0" laneChangedTo="0" flow="42.82"/>
+        </edge>
+        <edge id="-93289821#0">
+            <lane id="-93289821#0_0" sampledSeconds="3242.94" traveltime="148.54" overlapTraveltime="149.20" density="9.13" overlapDensity="9.23" laneDensity="9.13" occupancy="3.20" waitingTime="1267.50" timeLoss="1812.62" speed="0.44" speedRelative="0.44" departed="23" arrived="0" entered="0" left="23" laneChangedFrom="0" laneChangedTo="0" flow="13.65"/>
+        </edge>
+        <edge id="-93289824">
+            <lane id="-93289824_0" sampledSeconds="398.14" traveltime="18.16" overlapTraveltime="18.71" density="0.62" overlapDensity="0.64" laneDensity="0.62" occupancy="0.23" waitingTime="95.00" timeLoss="211.76" speed="6.00" speedRelative="0.43" departed="22" arrived="0" entered="0" left="22" laneChangedFrom="0" laneChangedTo="0" flow="13.45"/>
+        </edge>
+        <edge id="-93289841#0">
+            <lane id="-93289841#0_0" sampledSeconds="8581.48" traveltime="113.88" overlapTraveltime="114.71" density="7.05" overlapDensity="7.10" laneDensity="7.05" occupancy="2.32" waitingTime="2922.00" timeLoss="5351.72" speed="1.88" speedRelative="0.38" departed="76" arrived="0" entered="0" left="76" laneChangedFrom="0" laneChangedTo="0" flow="47.25"/>
+        </edge>
+        <edge id="-93415259#0">
+            <lane id="-93415259#0_0" sampledSeconds="747.72" traveltime="19.52" overlapTraveltime="20.09" density="0.79" overlapDensity="0.81" laneDensity="0.79" occupancy="0.27" waitingTime="75.50" timeLoss="251.51" speed="8.23" speedRelative="0.59" departed="38" arrived="0" entered="0" left="38" laneChangedFrom="0" laneChangedTo="0" flow="23.52"/>
+        </edge>
+        <edge id="-93827101#0">
+            <lane id="-93827101#0_0" sampledSeconds="2200.20" traveltime="38.23" overlapTraveltime="44.78" density="1.60" overlapDensity="1.87" laneDensity="1.60" occupancy="0.56" waitingTime="743.00" timeLoss="1128.76" speed="4.68" speedRelative="0.47" departed="50" arrived="0" entered="0" left="50" laneChangedFrom="0" laneChangedTo="0" flow="31.06"/>
+        </edge>
+        <edge id="-95910733#0">
+            <lane id="-95910733#0_0" sampledSeconds="1173.42" traveltime="33.04" overlapTraveltime="33.82" density="4.03" overlapDensity="4.15" laneDensity="4.03" occupancy="1.30" waitingTime="504.50" timeLoss="824.74" speed="1.56" speedRelative="0.28" departed="37" arrived="0" entered="0" left="37" laneChangedFrom="0" laneChangedTo="0" flow="21.78"/>
+        </edge>
+        <edge id="-95910737#0">
+            <lane id="-95910737#0_0" sampledSeconds="326.63" traveltime="16.84" overlapTraveltime="17.42" density="1.16" overlapDensity="1.21" laneDensity="1.16" occupancy="0.36" waitingTime="61.50" timeLoss="134.53" speed="2.90" speedRelative="0.58" departed="20" arrived="0" entered="0" left="20" laneChangedFrom="0" laneChangedTo="0" flow="11.74"/>
+        </edge>
+        <edge id="-959692369#0">
+            <lane id="-959692369#0_0" sampledSeconds="172.75" traveltime="9.99" overlapTraveltime="10.70" density="1.63" overlapDensity="1.77" laneDensity="1.63" occupancy="0.68" waitingTime="81.50" timeLoss="139.21" speed="1.97" speedRelative="0.14" departed="20" arrived="0" entered="0" left="20" laneChangedFrom="0" laneChangedTo="0" flow="10.07"/>
+        </edge>
+        <edge id="1315889488">
+            <lane id="1315889488_0" sampledSeconds="6814.28" traveltime="51.62" overlapTraveltime="52.38" density="5.69" overlapDensity="5.71" laneDensity="5.69" occupancy="1.80" waitingTime="0.00" timeLoss="1199.87" speed="4.06" speedRelative="0.81" departed="0" arrived="131" entered="132" left="0" laneChangedFrom="0" laneChangedTo="0" flow="83.08"/>
+        </edge>
+        <edge id="137631289">
+            <lane id="137631289_0" sampledSeconds="1032.81" traveltime="48.26" overlapTraveltime="48.69" density="4.87" overlapDensity="4.96" laneDensity="4.87" occupancy="1.46" waitingTime="664.00" timeLoss="861.14" speed="0.81" speedRelative="0.16" departed="23" arrived="0" entered="0" left="23" laneChangedFrom="0" laneChangedTo="0" flow="13.26"/>
+        </edge>
+        <edge id="1380229377">
+            <lane id="1380229377_1" sampledSeconds="699.41" traveltime="1.23" overlapTraveltime="1.98" density="14.19" overlapDensity="22.40" laneDensity="14.19" occupancy="4.51" waitingTime="0.00" timeLoss="116.48" speed="4.52" speedRelative="0.81" departed="0" arrived="0" entered="360" left="360" laneChangedFrom="0" laneChangedTo="0" flow="227.41"/>
+        </edge>
+        <edge id="1472049211#0">
+            <lane id="1472049211#0_1" sampledSeconds="19908.27" traveltime="27.85" overlapTraveltime="28.17" density="11.59" overlapDensity="11.73" laneDensity="11.59" occupancy="4.49" waitingTime="3.00" timeLoss="3122.00" speed="10.71" speedRelative="0.77" departed="761" arrived="0" entered="0" left="702" laneChangedFrom="180" laneChangedTo="122" flow="446.40"/>
+            <lane id="1472049211#0_2" sampledSeconds="1094.18" traveltime="24.69" overlapTraveltime="25.01" density="0.63" overlapDensity="0.64" laneDensity="0.63" occupancy="0.26" waitingTime="0.00" timeLoss="119.80" speed="12.08" speedRelative="0.87" departed="0" arrived="0" entered="0" left="58" laneChangedFrom="122" laneChangedTo="180" flow="27.51"/>
+        </edge>
+        <edge id="1472049211#1">
+            <lane id="1472049211#1_1" sampledSeconds="1490.75" traveltime="1.71" overlapTraveltime="2.20" density="10.51" overlapDensity="13.38" laneDensity="10.51" occupancy="4.16" waitingTime="73.50" timeLoss="237.96" speed="10.65" speedRelative="0.77" departed="0" arrived="0" entered="695" left="666" laneChangedFrom="35" laneChangedTo="7" flow="431.49"/>
+            <lane id="1472049211#1_2" sampledSeconds="199.55" traveltime="1.79" overlapTraveltime="2.56" density="1.22" overlapDensity="1.79" laneDensity="1.22" occupancy="0.59" waitingTime="19.50" timeLoss="62.23" speed="9.36" speedRelative="0.67" departed="0" arrived="0" entered="65" left="93" laneChangedFrom="7" laneChangedTo="35" flow="47.97"/>
+        </edge>
+        <edge id="1472049211#10">
+            <lane id="1472049211#10_1" sampledSeconds="1481.96" traveltime="2.09" overlapTraveltime="2.42" density="9.14" overlapDensity="10.54" laneDensity="9.14" occupancy="3.40" waitingTime="0.00" timeLoss="120.85" speed="11.77" speedRelative="0.85" departed="0" arrived="0" entered="617" left="612" laneChangedFrom="12" laneChangedTo="7" flow="387.53"/>
+            <lane id="1472049211#10_2" sampledSeconds="808.62" traveltime="2.20" overlapTraveltime="2.66" density="4.76" overlapDensity="5.75" laneDensity="4.76" occupancy="1.84" waitingTime="10.00" timeLoss="125.73" speed="10.71" speedRelative="0.77" departed="0" arrived="0" entered="301" left="306" laneChangedFrom="7" laneChangedTo="12" flow="192.36"/>
+        </edge>
+        <edge id="1472049211#11">
+            <lane id="1472049211#11_1" sampledSeconds="301.82" traveltime="0.15" overlapTraveltime="0.53" density="16.87" overlapDensity="55.75" laneDensity="16.87" occupancy="3.87" waitingTime="34.00" timeLoss="78.44" speed="9.51" speedRelative="0.69" departed="0" arrived="0" entered="611" left="610" laneChangedFrom="2" laneChangedTo="1" flow="385.93"/>
+            <lane id="1472049211#11_2" sampledSeconds="312.11" traveltime="0.22" overlapTraveltime="1.18" density="12.38" overlapDensity="57.65" laneDensity="12.38" occupancy="4.11" waitingTime="112.00" timeLoss="198.16" speed="4.68" speedRelative="0.34" departed="0" arrived="0" entered="307" left="308" laneChangedFrom="1" laneChangedTo="2" flow="193.95"/>
+        </edge>
+        <edge id="1472049211#12">
+            <lane id="1472049211#12_1" sampledSeconds="8424.34" traveltime="13.59" overlapTraveltime="14.04" density="34.22" overlapDensity="35.32" laneDensity="34.22" occupancy="13.62" waitingTime="4724.00" timeLoss="6278.23" speed="3.27" speedRelative="0.24" departed="0" arrived="0" entered="604" left="613" laneChangedFrom="56" laneChangedTo="67" flow="379.45"/>
+            <lane id="1472049211#12_2" sampledSeconds="18732.07" traveltime="58.54" overlapTraveltime="59.39" density="77.76" overlapDensity="78.54" laneDensity="77.76" occupancy="27.94" waitingTime="15307.00" timeLoss="17574.17" speed="0.77" speedRelative="0.06" departed="0" arrived="0" entered="314" left="300" laneChangedFrom="67" laneChangedTo="56" flow="200.11"/>
+        </edge>
+        <edge id="1472049211#3">
+            <lane id="1472049211#3_1" sampledSeconds="4634.57" traveltime="9.54" overlapTraveltime="10.09" density="9.31" overlapDensity="9.74" laneDensity="9.31" occupancy="4.32" waitingTime="6.00" timeLoss="532.29" speed="8.73" speedRelative="0.63" departed="0" arrived="0" entered="578" left="447" laneChangedFrom="178" laneChangedTo="48" flow="292.96"/>
+            <lane id="1472049211#3_2" sampledSeconds="2221.65" traveltime="7.20" overlapTraveltime="7.52" density="4.46" overlapDensity="4.67" laneDensity="4.46" occupancy="1.70" waitingTime="0.50" timeLoss="192.36" speed="11.60" speedRelative="0.84" departed="0" arrived="0" entered="181" left="311" laneChangedFrom="48" laneChangedTo="178" flow="186.05"/>
+        </edge>
+        <edge id="1472049211#7">
+            <lane id="1472049211#7_1" sampledSeconds="241.70" traveltime="0.02" overlapTraveltime="0.43" density="11.32" overlapDensity="212.05" laneDensity="11.32" occupancy="4.02" waitingTime="0.00" timeLoss="43.15" speed="10.58" speedRelative="0.76" departed="0" arrived="0" entered="654" left="654" laneChangedFrom="0" laneChangedTo="0" flow="413.12"/>
+            <lane id="1472049211#7_2" sampledSeconds="85.70" traveltime="0.02" overlapTraveltime="0.38" density="3.90" overlapDensity="75.19" laneDensity="3.90" occupancy="1.43" waitingTime="0.00" timeLoss="4.50" speed="12.08" speedRelative="0.87" departed="0" arrived="0" entered="264" left="264" laneChangedFrom="0" laneChangedTo="0" flow="166.76"/>
+        </edge>
+        <edge id="1472049211#8">
+            <lane id="1472049211#8_1" sampledSeconds="1183.17" traveltime="1.44" overlapTraveltime="1.76" density="10.37" overlapDensity="12.59" laneDensity="10.37" occupancy="3.79" waitingTime="0.00" timeLoss="121.47" speed="11.53" speedRelative="0.83" departed="0" arrived="0" entered="674" left="671" laneChangedFrom="12" laneChangedTo="9" flow="426.37"/>
+            <lane id="1472049211#8_2" sampledSeconds="424.87" traveltime="1.42" overlapTraveltime="1.75" density="3.67" overlapDensity="4.52" laneDensity="3.67" occupancy="1.38" waitingTime="0.00" timeLoss="31.88" speed="11.65" speedRelative="0.84" departed="0" arrived="0" entered="244" left="247" laneChangedFrom="9" laneChangedTo="12" flow="153.52"/>
+        </edge>
+        <edge id="1472049211#9">
+            <lane id="1472049211#9_1" sampledSeconds="708.85" traveltime="0.80" overlapTraveltime="1.13" density="9.46" overlapDensity="13.04" laneDensity="9.46" occupancy="3.47" waitingTime="0.00" timeLoss="52.02" speed="11.92" speedRelative="0.86" departed="0" arrived="0" entered="657" left="626" laneChangedFrom="34" laneChangedTo="3" flow="403.83"/>
+            <lane id="1472049211#9_2" sampledSeconds="321.36" traveltime="0.82" overlapTraveltime="1.15" density="4.21" overlapDensity="5.91" laneDensity="4.21" occupancy="1.59" waitingTime="0.00" timeLoss="22.97" speed="11.71" speedRelative="0.84" departed="0" arrived="0" entered="261" left="292" laneChangedFrom="3" laneChangedTo="34" flow="176.06"/>
+        </edge>
+        <edge id="1472066136#0">
+            <lane id="1472066136#0_1" sampledSeconds="1538.48" traveltime="2.15" overlapTraveltime="2.52" density="10.32" overlapDensity="12.01" laneDensity="10.32" occupancy="3.87" waitingTime="0.00" timeLoss="269.19" speed="10.48" speedRelative="0.75" departed="0" arrived="0" entered="608" left="614" laneChangedFrom="17" laneChangedTo="23" flow="387.64"/>
+            <lane id="1472066136#0_2" sampledSeconds="440.91" traveltime="1.95" overlapTraveltime="2.29" density="2.93" overlapDensity="3.44" laneDensity="2.93" occupancy="1.11" waitingTime="0.00" timeLoss="54.19" speed="11.48" speedRelative="0.83" departed="0" arrived="0" entered="198" left="192" laneChangedFrom="23" laneChangedTo="17" flow="121.51"/>
+        </edge>
+        <edge id="1472066136#1">
+            <lane id="1472066136#1_1" sampledSeconds="1793.80" traveltime="2.07" overlapTraveltime="3.11" density="11.97" overlapDensity="17.22" laneDensity="11.97" occupancy="5.91" waitingTime="268.00" timeLoss="739.31" speed="7.33" speedRelative="0.53" departed="0" arrived="0" entered="608" left="578" laneChangedFrom="48" laneChangedTo="18" flow="379.56"/>
+            <lane id="1472066136#1_2" sampledSeconds="477.28" traveltime="1.89" overlapTraveltime="2.30" density="3.71" overlapDensity="4.58" laneDensity="3.71" occupancy="1.49" waitingTime="2.00" timeLoss="124.90" speed="9.67" speedRelative="0.70" departed="0" arrived="0" entered="198" left="228" laneChangedFrom="18" laneChangedTo="48" flow="129.58"/>
+        </edge>
+        <edge id="1472066136#10">
+            <lane id="1472066136#10_1" sampledSeconds="1231.39" traveltime="1.46" overlapTraveltime="1.90" density="11.62" overlapDensity="14.91" laneDensity="11.62" occupancy="4.34" waitingTime="0.00" timeLoss="297.48" speed="9.63" speedRelative="0.69" departed="0" arrived="0" entered="674" left="637" laneChangedFrom="45" laneChangedTo="8" flow="416.23"/>
+            <lane id="1472066136#10_2" sampledSeconds="335.99" traveltime="1.56" overlapTraveltime="2.15" density="2.88" overlapDensity="4.07" laneDensity="2.88" occupancy="1.33" waitingTime="0.00" timeLoss="112.79" speed="8.80" speedRelative="0.63" departed="0" arrived="0" entered="138" left="175" laneChangedFrom="8" laneChangedTo="45" flow="96.70"/>
+        </edge>
+        <edge id="1472066136#11">
+            <lane id="1472066136#11_1" sampledSeconds="1104.52" traveltime="1.14" overlapTraveltime="1.90" density="15.03" overlapDensity="23.81" laneDensity="15.03" occupancy="6.02" waitingTime="0.00" timeLoss="506.44" speed="6.42" speedRelative="0.46" departed="0" arrived="0" entered="627" left="592" laneChangedFrom="41" laneChangedTo="6" flow="386.06"/>
+            <lane id="1472066136#11_2" sampledSeconds="441.90" traveltime="1.27" overlapTraveltime="2.17" density="5.49" overlapDensity="9.53" laneDensity="5.49" occupancy="2.66" waitingTime="0.00" timeLoss="234.26" speed="5.83" speedRelative="0.42" departed="0" arrived="0" entered="185" left="220" laneChangedFrom="6" laneChangedTo="41" flow="126.87"/>
+        </edge>
+        <edge id="1472066136#12">
+            <lane id="1472066136#12_1" sampledSeconds="3371.88" traveltime="4.96" overlapTraveltime="5.84" density="29.68" overlapDensity="35.07" laneDensity="29.68" occupancy="10.44" waitingTime="10.00" timeLoss="977.73" speed="3.52" speedRelative="0.85" departed="0" arrived="0" entered="576" left="599" laneChangedFrom="39" laneChangedTo="63" flow="363.48"/>
+            <lane id="1472066136#12_2" sampledSeconds="1306.49" traveltime="4.68" overlapTraveltime="5.67" density="11.48" overlapDensity="13.59" laneDensity="11.48" occupancy="4.58" waitingTime="0.00" timeLoss="350.90" speed="3.72" speedRelative="0.89" departed="0" arrived="0" entered="236" left="211" laneChangedFrom="63" laneChangedTo="39" flow="148.94"/>
+        </edge>
+        <edge id="1472066136#13">
+            <lane id="1472066136#13_1" sampledSeconds="2574.17" traveltime="3.82" overlapTraveltime="4.69" density="29.62" overlapDensity="36.11" laneDensity="29.62" occupancy="10.33" waitingTime="45.50" timeLoss="823.19" speed="3.47" speedRelative="0.83" departed="0" arrived="0" entered="575" left="556" laneChangedFrom="53" laneChangedTo="35" flow="349.39"/>
+            <lane id="1472066136#13_2" sampledSeconds="1056.07" traveltime="3.29" overlapTraveltime="4.18" density="11.84" overlapDensity="14.81" laneDensity="11.84" occupancy="4.71" waitingTime="3.50" timeLoss="295.10" speed="4.00" speedRelative="0.96" departed="0" arrived="0" entered="235" left="253" laneChangedFrom="35" laneChangedTo="53" flow="161.84"/>
+        </edge>
+        <edge id="1472066136#15">
+            <lane id="1472066136#15_1" sampledSeconds="4339.85" traveltime="7.29" overlapTraveltime="8.20" density="27.60" overlapDensity="31.24" laneDensity="27.60" occupancy="9.94" waitingTime="1.50" timeLoss="1084.80" speed="3.43" speedRelative="0.82" departed="0" arrived="0" entered="532" left="557" laneChangedFrom="61" laneChangedTo="87" flow="332.20"/>
+            <lane id="1472066136#15_2" sampledSeconds="1957.01" traveltime="6.17" overlapTraveltime="7.05" density="12.52" overlapDensity="14.09" laneDensity="12.52" occupancy="4.83" waitingTime="0.00" timeLoss="427.03" speed="4.03" speedRelative="0.97" departed="0" arrived="0" entered="277" left="251" laneChangedFrom="87" laneChangedTo="61" flow="178.27"/>
+        </edge>
+        <edge id="1472066136#16">
+            <lane id="1472066136#16_1" sampledSeconds="3321.62" traveltime="5.26" overlapTraveltime="6.14" density="28.36" overlapDensity="33.31" laneDensity="28.36" occupancy="10.06" waitingTime="0.50" timeLoss="906.35" speed="3.46" speedRelative="0.83" departed="0" arrived="0" entered="552" left="565" laneChangedFrom="49" laneChangedTo="62" flow="339.78"/>
+            <lane id="1472066136#16_2" sampledSeconds="1374.87" traveltime="4.34" overlapTraveltime="5.22" density="11.76" overlapDensity="13.79" laneDensity="11.76" occupancy="4.57" waitingTime="0.00" timeLoss="333.14" speed="4.13" speedRelative="0.99" departed="0" arrived="0" entered="256" left="243" laneChangedFrom="62" laneChangedTo="49" flow="170.63"/>
+        </edge>
+        <edge id="1472066136#17">
+            <lane id="1472066136#17_1" sampledSeconds="5413.49" traveltime="9.27" overlapTraveltime="10.11" density="28.20" overlapDensity="31.05" laneDensity="28.20" occupancy="10.23" waitingTime="5.50" timeLoss="1286.01" speed="3.40" speedRelative="0.82" departed="0" arrived="0" entered="548" left="577" laneChangedFrom="102" laneChangedTo="131" flow="334.99"/>
+            <lane id="1472066136#17_2" sampledSeconds="2309.11" traveltime="7.67" overlapTraveltime="8.49" density="12.21" overlapDensity="13.25" laneDensity="12.21" occupancy="4.61" waitingTime="0.00" timeLoss="481.30" speed="4.06" speedRelative="0.97" departed="0" arrived="0" entered="260" left="231" laneChangedFrom="131" laneChangedTo="102" flow="175.41"/>
+        </edge>
+        <edge id="1472066136#19">
+            <lane id="1472066136#19_1" sampledSeconds="3774.16" traveltime="6.39" overlapTraveltime="7.28" density="27.14" overlapDensity="31.31" laneDensity="27.14" occupancy="10.03" waitingTime="1.50" timeLoss="981.00" speed="3.43" speedRelative="0.82" departed="0" arrived="0" entered="542" left="558" laneChangedFrom="75" laneChangedTo="91" flow="323.54"/>
+            <lane id="1472066136#19_2" sampledSeconds="1773.36" traveltime="5.33" overlapTraveltime="6.17" density="13.09" overlapDensity="14.71" laneDensity="13.09" occupancy="4.75" waitingTime="0.00" timeLoss="409.42" speed="4.04" speedRelative="0.97" departed="0" arrived="0" entered="266" left="250" laneChangedFrom="91" laneChangedTo="75" flow="186.87"/>
+        </edge>
+        <edge id="1472066136#2">
+            <lane id="1472066136#2_1" sampledSeconds="1614.71" traveltime="2.31" overlapTraveltime="3.56" density="44.23" overlapDensity="54.28" laneDensity="44.23" occupancy="22.72" waitingTime="30.00" timeLoss="288.88" speed="3.18" speedRelative="0.23" departed="0" arrived="0" entered="568" left="569" laneChangedFrom="3" laneChangedTo="4" flow="359.07"/>
+            <lane id="1472066136#2_2" sampledSeconds="199.97" traveltime="0.50" overlapTraveltime="0.87" density="4.02" overlapDensity="6.72" laneDensity="4.02" occupancy="1.47" waitingTime="0.00" timeLoss="37.25" speed="10.62" speedRelative="0.76" departed="0" arrived="0" entered="238" left="237" laneChangedFrom="4" laneChangedTo="3" flow="150.07"/>
+        </edge>
+        <edge id="1472066136#20">
+            <lane id="1472066136#20_1" sampledSeconds="3822.73" traveltime="6.85" overlapTraveltime="7.74" density="26.92" overlapDensity="30.45" laneDensity="26.92" occupancy="9.89" waitingTime="25.00" timeLoss="1020.29" speed="3.35" speedRelative="0.80" departed="0" arrived="0" entered="537" left="505" laneChangedFrom="125" laneChangedTo="93" flow="311.80"/>
+            <lane id="1472066136#20_2" sampledSeconds="2027.32" traveltime="5.73" overlapTraveltime="6.53" density="14.34" overlapDensity="16.15" laneDensity="14.34" occupancy="5.25" waitingTime="0.00" timeLoss="507.51" speed="3.95" speedRelative="0.95" departed="0" arrived="0" entered="271" left="303" laneChangedFrom="93" laneChangedTo="125" flow="198.61"/>
+        </edge>
+        <edge id="1472066136#22">
+            <lane id="1472066136#22_1" sampledSeconds="8680.35" traveltime="15.27" overlapTraveltime="15.64" density="10.01" overlapDensity="10.15" laneDensity="10.01" occupancy="4.19" waitingTime="28.30" timeLoss="1019.29" speed="9.86" speedRelative="0.71" departed="0" arrived="617" entered="485" left="0" laneChangedFrom="42" laneChangedTo="176" flow="354.04"/>
+            <lane id="1472066136#22_2" sampledSeconds="3595.55" traveltime="14.09" overlapTraveltime="14.70" density="4.07" overlapDensity="4.21" laneDensity="4.07" occupancy="1.45" waitingTime="0.00" timeLoss="659.58" speed="10.45" speedRelative="0.75" departed="0" arrived="60" entered="323" left="128" laneChangedFrom="176" laneChangedTo="42" flow="155.77"/>
+        </edge>
+        <edge id="1472066136#3">
+            <lane id="1472066136#3_1" sampledSeconds="662.06" traveltime="0.77" overlapTraveltime="1.16" density="9.89" overlapDensity="14.52" laneDensity="9.89" occupancy="3.77" waitingTime="0.00" timeLoss="113.30" speed="10.49" speedRelative="0.76" departed="0" arrived="0" entered="576" left="602" laneChangedFrom="7" laneChangedTo="33" flow="370.67"/>
+            <lane id="1472066136#3_2" sampledSeconds="211.66" traveltime="0.68" overlapTraveltime="1.01" density="3.27" overlapDensity="4.64" laneDensity="3.27" occupancy="1.22" waitingTime="0.00" timeLoss="21.28" speed="11.89" speedRelative="0.86" departed="0" arrived="0" entered="230" left="204" laneChangedFrom="33" laneChangedTo="7" flow="138.47"/>
+        </edge>
+        <edge id="1472066136#4">
+            <lane id="1472066136#4_1" sampledSeconds="537.67" traveltime="0.50" overlapTraveltime="0.87" density="10.29" overlapDensity="17.34" laneDensity="10.29" occupancy="3.85" waitingTime="0.00" timeLoss="67.86" speed="10.93" speedRelative="0.79" departed="0" arrived="0" entered="630" left="645" laneChangedFrom="0" laneChangedTo="15" flow="401.86"/>
+            <lane id="1472066136#4_2" sampledSeconds="125.08" traveltime="0.45" overlapTraveltime="0.78" density="2.44" overlapDensity="4.03" laneDensity="2.44" occupancy="0.92" waitingTime="0.00" timeLoss="9.71" speed="12.30" speedRelative="0.89" departed="0" arrived="0" entered="176" left="161" laneChangedFrom="15" laneChangedTo="0" flow="107.28"/>
+        </edge>
+        <edge id="1472066136#6">
+            <lane id="1472066136#6_1" sampledSeconds="609.04" traveltime="0.58" overlapTraveltime="0.92" density="10.43" overlapDensity="16.14" laneDensity="10.43" occupancy="3.81" waitingTime="0.00" timeLoss="60.07" speed="11.47" speedRelative="0.83" departed="0" arrived="0" entered="671" left="673" laneChangedFrom="4" laneChangedTo="7" flow="425.30"/>
+            <lane id="1472066136#6_2" sampledSeconds="119.79" traveltime="0.53" overlapTraveltime="0.88" density="1.98" overlapDensity="3.18" laneDensity="1.98" occupancy="0.80" waitingTime="0.00" timeLoss="8.31" speed="12.39" speedRelative="0.89" departed="0" arrived="0" entered="142" left="139" laneChangedFrom="7" laneChangedTo="4" flow="88.23"/>
+        </edge>
+        <edge id="1472066136#7">
+            <lane id="1472066136#7_1" sampledSeconds="1362.77" traveltime="1.69" overlapTraveltime="2.01" density="10.33" overlapDensity="12.26" laneDensity="10.33" occupancy="3.78" waitingTime="0.00" timeLoss="120.37" speed="11.59" speedRelative="0.83" departed="0" arrived="0" entered="678" left="680" laneChangedFrom="13" laneChangedTo="15" flow="429.28"/>
+            <lane id="1472066136#7_2" sampledSeconds="253.09" traveltime="1.58" overlapTraveltime="1.91" density="1.88" overlapDensity="2.28" laneDensity="1.88" occupancy="0.77" waitingTime="0.00" timeLoss="17.64" speed="12.38" speedRelative="0.89" departed="0" arrived="0" entered="134" left="132" laneChangedFrom="15" laneChangedTo="13" flow="83.65"/>
+        </edge>
+        <edge id="1472066136#9">
+            <lane id="1472066136#9_1" sampledSeconds="2372.38" traveltime="3.14" overlapTraveltime="3.47" density="10.54" overlapDensity="11.64" laneDensity="10.54" occupancy="3.85" waitingTime="0.00" timeLoss="249.61" speed="11.38" speedRelative="0.82" departed="0" arrived="0" entered="685" left="675" laneChangedFrom="30" laneChangedTo="20" flow="432.64"/>
+            <lane id="1472066136#9_2" sampledSeconds="438.80" traveltime="3.02" overlapTraveltime="3.42" density="1.89" overlapDensity="2.15" laneDensity="1.89" occupancy="0.81" waitingTime="0.00" timeLoss="52.21" speed="11.70" speedRelative="0.84" departed="0" arrived="0" entered="127" left="137" laneChangedFrom="20" laneChangedTo="30" flow="80.29"/>
+        </edge>
+        <edge id="1472066137">
+            <lane id="1472066137_0" sampledSeconds="202.97" traveltime="10.45" overlapTraveltime="11.18" density="0.84" overlapDensity="0.86" laneDensity="0.84" occupancy="0.24" waitingTime="0.00" timeLoss="31.43" speed="3.98" speedRelative="0.80" departed="0" arrived="19" entered="19" left="0" laneChangedFrom="0" laneChangedTo="0" flow="12.00"/>
+        </edge>
+        <edge id="1472074760">
+            <lane id="1472074760_0" sampledSeconds="154.60" traveltime="25.66" overlapTraveltime="26.00" density="0.13" overlapDensity="0.13" laneDensity="0.13" occupancy="0.03" waitingTime="0.00" timeLoss="21.91" speed="8.04" speedRelative="0.80" departed="0" arrived="6" entered="6" left="0" laneChangedFrom="0" laneChangedTo="0" flow="3.79"/>
+        </edge>
+        <edge id="1472074761">
+            <lane id="1472074761_0" sampledSeconds="3.71" traveltime="0.05" overlapTraveltime="0.67" density="0.25" overlapDensity="3.26" laneDensity="0.25" occupancy="0.06" waitingTime="0.00" timeLoss="1.42" speed="4.91" speedRelative="0.88" departed="0" arrived="0" entered="6" left="6" laneChangedFrom="0" laneChangedTo="0" flow="3.79"/>
+        </edge>
+        <edge id="1472074765">
+            <lane id="1472074765_0" sampledSeconds="80.16" traveltime="5.16" overlapTraveltime="5.43" density="0.28" overlapDensity="0.29" laneDensity="0.28" occupancy="0.08" waitingTime="0.00" timeLoss="18.20" speed="9.44" speedRelative="0.68" departed="0" arrived="15" entered="15" left="0" laneChangedFrom="0" laneChangedTo="0" flow="9.48"/>
+        </edge>
+        <edge id="1472074768">
+            <lane id="1472074768_0" sampledSeconds="132.12" traveltime="8.53" overlapTraveltime="9.34" density="0.65" overlapDensity="0.67" laneDensity="0.65" occupancy="0.21" waitingTime="0.00" timeLoss="20.56" speed="4.04" speedRelative="0.81" departed="0" arrived="15" entered="15" left="0" laneChangedFrom="0" laneChangedTo="0" flow="9.47"/>
+        </edge>
+        <edge id="1519100542">
+            <lane id="1519100542_1" sampledSeconds="4603.56" traveltime="5.10" overlapTraveltime="5.41" density="13.31" overlapDensity="14.18" laneDensity="13.31" occupancy="4.80" waitingTime="0.00" timeLoss="515.71" speed="11.20" speedRelative="0.81" departed="3" arrived="0" entered="736" left="915" laneChangedFrom="30" laneChangedTo="206" flow="535.35"/>
+            <lane id="1519100542_2" sampledSeconds="2120.58" traveltime="5.25" overlapTraveltime="5.56" density="6.24" overlapDensity="6.53" laneDensity="6.24" occupancy="2.14" waitingTime="127.00" timeLoss="348.18" speed="10.87" speedRelative="0.78" departed="0" arrived="0" entered="494" left="318" laneChangedFrom="206" laneChangedTo="30" flow="243.37"/>
+        </edge>
+        <edge id="32744073">
+            <lane id="32744073_1" sampledSeconds="3121.78" traveltime="5.07" overlapTraveltime="5.42" density="10.19" overlapDensity="10.89" laneDensity="10.19" occupancy="3.26" waitingTime="14.00" timeLoss="620.44" speed="9.89" speedRelative="0.71" departed="0" arrived="0" entered="547" left="583" laneChangedFrom="224" laneChangedTo="260" flow="364.03"/>
+            <lane id="32744073_2" sampledSeconds="1148.48" traveltime="4.59" overlapTraveltime="4.91" density="3.76" overlapDensity="4.01" laneDensity="3.76" occupancy="1.45" waitingTime="0.00" timeLoss="170.75" speed="11.05" speedRelative="0.80" departed="0" arrived="0" entered="264" left="228" laneChangedFrom="260" laneChangedTo="224" flow="148.27"/>
+        </edge>
+        <edge id="34131203#3">
+            <lane id="34131203#3_0" sampledSeconds="215.11" traveltime="10.77" overlapTraveltime="11.65" density="0.72" overlapDensity="0.78" laneDensity="0.72" occupancy="0.29" waitingTime="48.00" timeLoss="130.48" speed="4.46" speedRelative="0.32" departed="20" arrived="0" entered="0" left="20" laneChangedFrom="0" laneChangedTo="0" flow="11.66"/>
+        </edge>
+        <edge id="34233959#4">
+            <lane id="34233959#4_0" sampledSeconds="209.03" traveltime="9.78" overlapTraveltime="10.48" density="0.99" overlapDensity="1.08" laneDensity="0.99" occupancy="0.35" waitingTime="4.00" timeLoss="65.94" speed="3.58" speedRelative="0.72" departed="22" arrived="0" entered="0" left="22" laneChangedFrom="0" laneChangedTo="0" flow="12.44"/>
+        </edge>
+        <edge id="360118124">
+            <lane id="360118124_0" sampledSeconds="5057.22" traveltime="42.94" overlapTraveltime="43.95" density="6.84" overlapDensity="7.00" laneDensity="6.84" occupancy="2.17" waitingTime="1100.50" timeLoss="2050.76" speed="2.96" speedRelative="0.59" departed="0" arrived="0" entered="115" left="115" laneChangedFrom="0" laneChangedTo="0" flow="72.64"/>
+        </edge>
+        <edge id="363679482#0">
+            <lane id="363679482#0_1" sampledSeconds="3026.87" traveltime="4.83" overlapTraveltime="5.12" density="9.03" overlapDensity="9.58" laneDensity="9.03" occupancy="3.00" waitingTime="0.00" timeLoss="242.55" speed="11.49" speedRelative="0.83" departed="0" arrived="0" entered="523" left="603" laneChangedFrom="23" laneChangedTo="103" flow="372.99"/>
+            <lane id="363679482#0_2" sampledSeconds="491.75" traveltime="4.38" overlapTraveltime="4.70" density="1.46" overlapDensity="1.56" laneDensity="1.46" occupancy="0.58" waitingTime="0.00" timeLoss="27.34" speed="12.67" speedRelative="0.91" departed="0" arrived="0" entered="173" left="93" laneChangedFrom="103" laneChangedTo="23" flow="66.66"/>
+        </edge>
+        <edge id="363679482#1">
+            <lane id="363679482#1_1" sampledSeconds="323.66" traveltime="0.25" overlapTraveltime="0.56" density="9.23" overlapDensity="20.00" laneDensity="9.23" occupancy="3.06" waitingTime="0.00" timeLoss="23.60" speed="11.64" speedRelative="0.84" departed="0" arrived="0" entered="606" left="604" laneChangedFrom="2" laneChangedTo="0" flow="382.44"/>
+            <lane id="363679482#1_2" sampledSeconds="50.45" traveltime="0.23" overlapTraveltime="0.57" density="1.28" overlapDensity="3.12" laneDensity="1.28" occupancy="0.52" waitingTime="0.00" timeLoss="2.87" speed="12.65" speedRelative="0.91" departed="0" arrived="0" entered="91" left="93" laneChangedFrom="0" laneChangedTo="2" flow="57.85"/>
+        </edge>
+        <edge id="363679482#10">
+            <lane id="363679482#10_1" sampledSeconds="1479.73" traveltime="2.15" overlapTraveltime="2.93" density="25.89" overlapDensity="35.04" laneDensity="25.89" occupancy="8.17" waitingTime="0.00" timeLoss="491.42" speed="3.72" speedRelative="0.89" departed="0" arrived="0" entered="514" left="510" laneChangedFrom="9" laneChangedTo="5" flow="321.89"/>
+            <lane id="363679482#10_2" sampledSeconds="259.43" traveltime="1.95" overlapTraveltime="2.87" density="4.30" overlapDensity="6.14" laneDensity="4.30" occupancy="1.64" waitingTime="0.00" timeLoss="88.96" speed="4.05" speedRelative="0.97" departed="0" arrived="0" entered="89" left="93" laneChangedFrom="5" laneChangedTo="9" flow="59.02"/>
+        </edge>
+        <edge id="363679482#11">
+            <lane id="363679482#11_1" sampledSeconds="23982.89" traveltime="45.51" overlapTraveltime="46.22" density="26.72" overlapDensity="27.19" laneDensity="26.72" occupancy="8.86" waitingTime="0.00" timeLoss="4402.99" speed="3.42" speedRelative="0.82" departed="0" arrived="0" entered="490" left="545" laneChangedFrom="177" laneChangedTo="236" flow="327.24"/>
+            <lane id="363679482#11_2" sampledSeconds="3471.85" traveltime="40.85" overlapTraveltime="41.77" density="3.89" overlapDensity="3.94" laneDensity="3.89" occupancy="1.57" waitingTime="0.00" timeLoss="500.37" speed="3.80" speedRelative="0.91" departed="0" arrived="0" entered="113" left="54" laneChangedFrom="236" laneChangedTo="177" flow="53.01"/>
+        </edge>
+        <edge id="363679482#12">
+            <lane id="363679482#12_1" sampledSeconds="1025.45" traveltime="1.46" overlapTraveltime="1.85" density="11.14" overlapDensity="13.93" laneDensity="11.14" occupancy="3.84" waitingTime="0.50" timeLoss="273.16" speed="8.97" speedRelative="0.65" departed="0" arrived="0" entered="555" left="564" laneChangedFrom="1" laneChangedTo="10" flow="354.33"/>
+            <lane id="363679482#12_2" sampledSeconds="68.40" traveltime="1.45" overlapTraveltime="1.87" density="0.75" overlapDensity="0.93" laneDensity="0.75" occupancy="0.29" waitingTime="0.00" timeLoss="21.37" speed="9.28" speedRelative="0.67" departed="0" arrived="0" entered="44" left="35" laneChangedFrom="10" laneChangedTo="1" flow="24.05"/>
+        </edge>
+        <edge id="363679482#13">
+            <lane id="363679482#13_1" sampledSeconds="26318.26" traveltime="52.53" overlapTraveltime="52.82" density="7.52" overlapDensity="7.55" laneDensity="7.52" occupancy="2.55" waitingTime="0.00" timeLoss="1852.28" speed="11.65" speedRelative="0.84" departed="0" arrived="501" entered="499" left="0" laneChangedFrom="80" laneChangedTo="90" flow="315.33"/>
+            <lane id="363679482#13_2" sampledSeconds="1163.76" traveltime="48.09" overlapTraveltime="48.40" density="0.33" overlapDensity="0.33" laneDensity="0.33" occupancy="0.14" waitingTime="0.00" timeLoss="64.10" speed="12.72" speedRelative="0.92" departed="0" arrived="18" entered="29" left="0" laneChangedFrom="90" laneChangedTo="80" flow="15.25"/>
+        </edge>
+        <edge id="363679482#2">
+            <lane id="363679482#2_1" sampledSeconds="1839.20" traveltime="2.79" overlapTraveltime="3.23" density="9.80" overlapDensity="11.19" laneDensity="9.80" occupancy="3.32" waitingTime="0.00" timeLoss="364.25" speed="9.99" speedRelative="0.72" departed="0" arrived="0" entered="607" left="536" laneChangedFrom="79" laneChangedTo="8" flow="364.84"/>
+            <lane id="363679482#2_2" sampledSeconds="435.86" traveltime="2.88" overlapTraveltime="3.52" density="2.09" overlapDensity="2.65" laneDensity="2.09" occupancy="0.95" waitingTime="0.00" timeLoss="130.55" speed="9.40" speedRelative="0.68" departed="0" arrived="0" entered="90" left="161" laneChangedFrom="8" laneChangedTo="79" flow="75.45"/>
+        </edge>
+        <edge id="363679482#3">
+            <lane id="363679482#3_1" sampledSeconds="11917.65" traveltime="21.15" overlapTraveltime="21.91" density="28.43" overlapDensity="29.61" laneDensity="28.43" occupancy="9.40" waitingTime="120.00" timeLoss="2748.18" speed="3.37" speedRelative="0.81" departed="0" arrived="0" entered="487" left="589" laneChangedFrom="111" laneChangedTo="214" flow="341.75"/>
+            <lane id="363679482#3_2" sampledSeconds="2960.19" traveltime="18.58" overlapTraveltime="19.47" density="7.13" overlapDensity="7.36" laneDensity="7.13" occupancy="2.69" waitingTime="10.00" timeLoss="515.12" speed="3.83" speedRelative="0.92" departed="0" arrived="0" entered="209" left="106" laneChangedFrom="214" laneChangedTo="111" flow="97.60"/>
+        </edge>
+        <edge id="363679482#4">
+            <lane id="363679482#4_1" sampledSeconds="1056.72" traveltime="1.13" overlapTraveltime="1.98" density="28.11" overlapDensity="46.82" laneDensity="28.11" occupancy="8.49" waitingTime="0.00" timeLoss="434.12" speed="3.81" speedRelative="0.92" departed="0" arrived="0" entered="571" left="553" laneChangedFrom="25" laneChangedTo="7" flow="355.63"/>
+            <lane id="363679482#4_2" sampledSeconds="258.92" traveltime="1.03" overlapTraveltime="1.96" density="6.00" overlapDensity="11.47" laneDensity="6.00" occupancy="2.28" waitingTime="0.00" timeLoss="108.43" speed="4.13" speedRelative="0.99" departed="0" arrived="0" entered="124" left="142" laneChangedFrom="7" laneChangedTo="25" flow="83.40"/>
+        </edge>
+        <edge id="363679482#5">
+            <lane id="363679482#5_1" sampledSeconds="6556.57" traveltime="11.05" overlapTraveltime="11.81" density="27.95" overlapDensity="30.02" laneDensity="27.95" occupancy="9.21" waitingTime="1.00" timeLoss="1452.14" speed="3.53" speedRelative="0.85" departed="0" arrived="0" entered="520" left="581" laneChangedFrom="46" laneChangedTo="107" flow="348.89"/>
+            <lane id="363679482#5_2" sampledSeconds="1576.73" traveltime="10.23" overlapTraveltime="11.28" density="6.69" overlapDensity="7.22" laneDensity="6.69" occupancy="2.50" waitingTime="25.00" timeLoss="307.05" speed="3.74" speedRelative="0.90" departed="0" arrived="0" entered="175" left="114" laneChangedFrom="107" laneChangedTo="46" flow="90.14"/>
+        </edge>
+        <edge id="363679482#6">
+            <lane id="363679482#6_1" sampledSeconds="10144.76" traveltime="17.34" overlapTraveltime="18.04" density="28.45" overlapDensity="29.76" laneDensity="28.45" occupancy="9.35" waitingTime="0.00" timeLoss="2089.26" speed="3.50" speedRelative="0.84" departed="0" arrived="0" entered="566" left="601" laneChangedFrom="123" laneChangedTo="160" flow="353.33"/>
+            <lane id="363679482#6_2" sampledSeconds="1922.46" traveltime="15.78" overlapTraveltime="16.68" density="5.46" overlapDensity="5.64" laneDensity="5.46" occupancy="2.13" waitingTime="0.00" timeLoss="317.39" speed="3.83" speedRelative="0.92" departed="0" arrived="0" entered="112" left="75" laneChangedFrom="160" laneChangedTo="123" flow="74.49"/>
+        </edge>
+        <edge id="363679482#9">
+            <lane id="363679482#9_1" sampledSeconds="10460.63" traveltime="18.12" overlapTraveltime="18.92" density="29.37" overlapDensity="30.79" laneDensity="29.37" occupancy="9.78" waitingTime="155.50" timeLoss="2517.85" speed="3.33" speedRelative="0.80" departed="0" arrived="0" entered="510" left="585" laneChangedFrom="99" laneChangedTo="178" flow="347.81"/>
+            <lane id="363679482#9_2" sampledSeconds="2020.59" traveltime="15.73" overlapTraveltime="16.65" density="5.73" overlapDensity="5.95" laneDensity="5.73" occupancy="2.25" waitingTime="7.50" timeLoss="330.09" speed="3.83" speedRelative="0.92" departed="0" arrived="0" entered="166" left="87" laneChangedFrom="178" laneChangedTo="99" flow="78.12"/>
+        </edge>
+        <edge id="38192163">
+            <lane id="38192163_0" sampledSeconds="1194.62" traveltime="12.91" overlapTraveltime="13.61" density="3.54" overlapDensity="3.60" laneDensity="3.54" occupancy="1.12" waitingTime="0.00" timeLoss="174.56" speed="4.52" speedRelative="0.81" departed="0" arrived="91" entered="91" left="0" laneChangedFrom="0" laneChangedTo="0" flow="57.48"/>
+        </edge>
+        <edge id="39819194#10">
+            <lane id="39819194#10_1" sampledSeconds="2104.74" traveltime="2.31" overlapTraveltime="3.18" density="32.57" overlapDensity="39.21" laneDensity="32.57" occupancy="19.09" waitingTime="41.00" timeLoss="370.44" speed="4.72" speedRelative="0.34" departed="0" arrived="0" entered="759" left="756" laneChangedFrom="7" laneChangedTo="6" flow="478.21"/>
+            <lane id="39819194#10_2" sampledSeconds="374.18" traveltime="1.06" overlapTraveltime="1.42" density="5.25" overlapDensity="6.97" laneDensity="5.25" occupancy="1.81" waitingTime="0.50" timeLoss="104.70" speed="9.30" speedRelative="0.67" departed="0" arrived="0" entered="264" left="265" laneChangedFrom="6" laneChangedTo="7" flow="167.59"/>
+        </edge>
+        <edge id="39819194#11">
+            <lane id="39819194#11_1" sampledSeconds="283.70" traveltime="0.02" overlapTraveltime="0.47" density="12.70" overlapDensity="248.90" laneDensity="12.70" occupancy="4.73" waitingTime="0.00" timeLoss="51.16" speed="10.47" speedRelative="0.75" departed="0" arrived="0" entered="764" left="764" laneChangedFrom="0" laneChangedTo="0" flow="482.60"/>
+            <lane id="39819194#11_2" sampledSeconds="88.87" traveltime="0.02" overlapTraveltime="0.40" density="4.04" overlapDensity="77.97" laneDensity="4.04" occupancy="1.48" waitingTime="0.00" timeLoss="10.89" speed="11.38" speedRelative="0.82" departed="0" arrived="0" entered="256" left="256" laneChangedFrom="0" laneChangedTo="0" flow="161.71"/>
+        </edge>
+        <edge id="39819194#12">
+            <lane id="39819194#12_1" sampledSeconds="3672.93" traveltime="3.83" overlapTraveltime="4.14" density="13.47" overlapDensity="14.60" laneDensity="13.47" occupancy="4.90" waitingTime="0.00" timeLoss="339.81" speed="11.55" speedRelative="0.83" departed="0" arrived="0" entered="812" left="911" laneChangedFrom="18" laneChangedTo="118" flow="558.57"/>
+            <lane id="39819194#12_2" sampledSeconds="534.23" traveltime="3.73" overlapTraveltime="4.06" density="1.99" overlapDensity="2.12" laneDensity="1.99" occupancy="0.76" waitingTime="0.00" timeLoss="55.94" speed="11.87" speedRelative="0.85" departed="0" arrived="0" entered="207" left="107" laneChangedFrom="118" laneChangedTo="18" flow="84.68"/>
+        </edge>
+        <edge id="39819194#13">
+            <lane id="39819194#13_1" sampledSeconds="2859.55" traveltime="2.79" overlapTraveltime="3.10" density="13.94" overlapDensity="15.49" laneDensity="13.94" occupancy="5.03" waitingTime="0.00" timeLoss="247.40" speed="11.64" speedRelative="0.84" departed="0" arrived="0" entered="918" left="923" laneChangedFrom="14" laneChangedTo="20" flow="582.80"/>
+            <lane id="39819194#13_2" sampledSeconds="288.34" traveltime="2.70" overlapTraveltime="3.05" density="1.39" overlapDensity="1.56" laneDensity="1.39" occupancy="0.58" waitingTime="0.00" timeLoss="27.77" speed="12.02" speedRelative="0.87" departed="0" arrived="0" entered="100" left="94" laneChangedFrom="20" laneChangedTo="14" flow="59.95"/>
+        </edge>
+        <edge id="39819194#14">
+            <lane id="39819194#14_1" sampledSeconds="1048.85" traveltime="0.83" overlapTraveltime="1.15" density="14.12" overlapDensity="19.43" laneDensity="14.12" occupancy="5.10" waitingTime="4.00" timeLoss="99.96" speed="11.53" speedRelative="0.83" departed="0" arrived="0" entered="924" left="920" laneChangedFrom="6" laneChangedTo="2" flow="581.75"/>
+            <lane id="39819194#14_2" sampledSeconds="109.72" traveltime="0.79" overlapTraveltime="1.15" density="1.41" overlapDensity="2.03" laneDensity="1.41" occupancy="0.59" waitingTime="0.00" timeLoss="10.63" speed="12.03" speedRelative="0.87" departed="0" arrived="0" entered="93" left="97" laneChangedFrom="2" laneChangedTo="6" flow="60.67"/>
+        </edge>
+        <edge id="39819194#15">
+            <lane id="39819194#15_1" sampledSeconds="960.85" traveltime="0.72" overlapTraveltime="1.06" density="14.00" overlapDensity="20.19" laneDensity="14.00" occupancy="5.07" waitingTime="2.00" timeLoss="90.30" speed="11.55" speedRelative="0.83" departed="0" arrived="0" entered="923" left="925" laneChangedFrom="4" laneChangedTo="6" flow="582.84"/>
+            <lane id="39819194#15_2" sampledSeconds="100.95" traveltime="0.72" overlapTraveltime="1.09" density="1.43" overlapDensity="2.12" laneDensity="1.43" occupancy="0.60" waitingTime="0.00" timeLoss="12.45" speed="11.70" speedRelative="0.84" departed="0" arrived="0" entered="94" left="92" laneChangedFrom="6" laneChangedTo="4" flow="59.59"/>
+        </edge>
+        <edge id="39819194#17">
+            <lane id="39819194#17_1" sampledSeconds="4558.60" traveltime="4.59" overlapTraveltime="4.90" density="14.16" overlapDensity="15.13" laneDensity="14.16" occupancy="5.08" waitingTime="0.00" timeLoss="430.77" speed="11.52" speedRelative="0.83" departed="0" arrived="0" entered="928" left="929" laneChangedFrom="26" laneChangedTo="27" flow="587.02"/>
+            <lane id="39819194#17_2" sampledSeconds="424.29" traveltime="4.48" overlapTraveltime="4.84" density="1.30" overlapDensity="1.41" laneDensity="1.30" occupancy="0.59" waitingTime="0.00" timeLoss="48.98" speed="11.86" speedRelative="0.85" departed="0" arrived="0" entered="89" left="88" laneChangedFrom="27" laneChangedTo="26" flow="55.40"/>
+        </edge>
+        <edge id="39819194#18">
+            <lane id="39819194#18_1" sampledSeconds="4354.43" traveltime="4.30" overlapTraveltime="4.61" density="14.33" overlapDensity="15.36" laneDensity="14.33" occupancy="5.15" waitingTime="0.00" timeLoss="392.50" speed="11.59" speedRelative="0.83" departed="0" arrived="0" entered="939" left="940" laneChangedFrom="27" laneChangedTo="29" flow="597.33"/>
+            <lane id="39819194#18_2" sampledSeconds="343.43" traveltime="4.02" overlapTraveltime="4.38" density="1.11" overlapDensity="1.21" laneDensity="1.11" occupancy="0.50" waitingTime="0.00" timeLoss="26.02" speed="12.39" speedRelative="0.89" departed="0" arrived="0" entered="85" left="83" laneChangedFrom="29" laneChangedTo="27" flow="49.27"/>
+        </edge>
+        <edge id="39819194#2">
+            <lane id="39819194#2_1" sampledSeconds="5054.19" traveltime="5.52" overlapTraveltime="5.90" density="13.77" overlapDensity="14.66" laneDensity="13.77" occupancy="5.05" waitingTime="5.00" timeLoss="739.16" speed="10.89" speedRelative="0.78" departed="0" arrived="0" entered="828" left="838" laneChangedFrom="101" laneChangedTo="112" flow="543.19"/>
+            <lane id="39819194#2_2" sampledSeconds="1248.98" traveltime="6.03" overlapTraveltime="6.43" density="3.37" overlapDensity="3.62" laneDensity="3.37" occupancy="1.19" waitingTime="0.00" timeLoss="286.75" speed="9.97" speedRelative="0.72" departed="0" arrived="0" entered="225" left="214" laneChangedFrom="112" laneChangedTo="101" flow="121.80"/>
+        </edge>
+        <edge id="39819194#21">
+            <lane id="39819194#21_1" sampledSeconds="2018.81" traveltime="1.83" overlapTraveltime="2.15" density="14.56" overlapDensity="17.10" laneDensity="14.56" occupancy="5.25" waitingTime="5.50" timeLoss="217.56" speed="11.36" speedRelative="0.82" departed="0" arrived="0" entered="946" left="936" laneChangedFrom="15" laneChangedTo="5" flow="594.78"/>
+            <lane id="39819194#21_2" sampledSeconds="185.68" traveltime="1.78" overlapTraveltime="2.21" density="1.25" overlapDensity="1.57" laneDensity="1.25" occupancy="0.55" waitingTime="0.00" timeLoss="29.38" speed="11.33" speedRelative="0.82" departed="0" arrived="0" entered="79" left="89" laneChangedFrom="5" laneChangedTo="15" flow="52.70"/>
+        </edge>
+        <edge id="39819194#22">
+            <lane id="39819194#22_1" sampledSeconds="3515.27" traveltime="3.51" overlapTraveltime="3.87" density="17.53" overlapDensity="19.20" laneDensity="17.53" occupancy="6.12" waitingTime="325.00" timeLoss="941.93" speed="9.22" speedRelative="0.66" departed="0" arrived="0" entered="936" left="832" laneChangedFrom="111" laneChangedTo="8" flow="577.44"/>
+            <lane id="39819194#22_2" sampledSeconds="484.65" traveltime="3.54" overlapTraveltime="4.08" density="2.14" overlapDensity="2.65" laneDensity="2.14" occupancy="0.96" waitingTime="4.00" timeLoss="161.03" speed="8.92" speedRelative="0.64" departed="0" arrived="0" entered="89" left="192" laneChangedFrom="8" laneChangedTo="111" flow="70.02"/>
+        </edge>
+        <edge id="39819194#25">
+            <lane id="39819194#25_1" sampledSeconds="2907.39" traveltime="3.66" overlapTraveltime="4.21" density="20.82" overlapDensity="22.79" laneDensity="20.82" occupancy="10.59" waitingTime="21.50" timeLoss="448.24" speed="6.52" speedRelative="0.47" departed="0" arrived="0" entered="732" left="726" laneChangedFrom="24" laneChangedTo="19" flow="458.67"/>
+            <lane id="39819194#25_2" sampledSeconds="492.86" traveltime="2.08" overlapTraveltime="2.40" density="3.36" overlapDensity="3.86" laneDensity="3.36" occupancy="1.25" waitingTime="2.50" timeLoss="80.14" speed="10.96" speedRelative="0.79" departed="0" arrived="0" entered="201" left="206" laneChangedFrom="19" laneChangedTo="24" flow="130.36"/>
+        </edge>
+        <edge id="39819194#26">
+            <lane id="39819194#26_1" sampledSeconds="2509.46" traveltime="2.77" overlapTraveltime="3.10" density="12.37" overlapDensity="13.88" laneDensity="12.37" occupancy="4.57" waitingTime="0.00" timeLoss="254.91" speed="11.44" speedRelative="0.82" departed="0" arrived="0" entered="740" left="829" laneChangedFrom="14" laneChangedTo="104" flow="510.23"/>
+            <lane id="39819194#26_2" sampledSeconds="348.96" traveltime="2.56" overlapTraveltime="2.90" density="1.75" overlapDensity="1.93" laneDensity="1.75" occupancy="0.67" waitingTime="0.00" timeLoss="24.72" speed="12.36" speedRelative="0.89" departed="0" arrived="0" entered="192" left="102" laneChangedFrom="104" laneChangedTo="14" flow="77.87"/>
+        </edge>
+        <edge id="39819194#27">
+            <lane id="39819194#27_1" sampledSeconds="960.60" traveltime="0.81" overlapTraveltime="1.20" density="14.62" overlapDensity="21.28" laneDensity="14.62" occupancy="5.32" waitingTime="54.00" timeLoss="217.65" speed="9.86" speedRelative="0.71" departed="0" arrived="0" entered="825" left="808" laneChangedFrom="23" laneChangedTo="6" flow="516.71"/>
+            <lane id="39819194#27_2" sampledSeconds="137.99" traveltime="0.78" overlapTraveltime="1.20" density="1.95" overlapDensity="3.06" laneDensity="1.95" occupancy="0.81" waitingTime="0.00" timeLoss="34.36" speed="10.00" speedRelative="0.72" departed="0" arrived="0" entered="106" left="123" laneChangedFrom="6" laneChangedTo="23" flow="71.39"/>
+        </edge>
+        <edge id="39819194#28">
+            <lane id="39819194#28_1" sampledSeconds="15667.34" traveltime="23.31" overlapTraveltime="24.09" density="59.24" overlapDensity="60.67" laneDensity="59.24" occupancy="22.03" waitingTime="10377.50" timeLoss="13091.09" speed="2.04" speedRelative="0.15" departed="0" arrived="0" entered="780" left="576" laneChangedFrom="263" laneChangedTo="59" flow="414.63"/>
+            <lane id="39819194#28_2" sampledSeconds="8299.61" traveltime="29.36" overlapTraveltime="29.54" density="31.33" overlapDensity="32.14" laneDensity="31.33" occupancy="12.13" waitingTime="5410.00" timeLoss="7229.13" speed="1.66" speedRelative="0.12" departed="0" arrived="0" entered="152" left="356" laneChangedFrom="59" laneChangedTo="263" flow="174.10"/>
+        </edge>
+        <edge id="39819194#29">
+            <lane id="39819194#29_1" sampledSeconds="2480.88" traveltime="5.55" overlapTraveltime="5.89" density="6.80" overlapDensity="7.23" laneDensity="6.80" occupancy="2.66" waitingTime="1.00" timeLoss="345.40" speed="10.89" speedRelative="0.78" departed="0" arrived="0" entered="372" left="431" laneChangedFrom="57" laneChangedTo="117" flow="265.48"/>
+            <lane id="39819194#29_2" sampledSeconds="1833.03" traveltime="5.77" overlapTraveltime="6.11" density="5.07" overlapDensity="5.34" laneDensity="5.07" occupancy="1.84" waitingTime="3.00" timeLoss="345.96" speed="10.47" speedRelative="0.75" departed="0" arrived="0" entered="350" left="290" laneChangedFrom="117" laneChangedTo="57" flow="190.25"/>
+        </edge>
+        <edge id="39819194#3">
+            <lane id="39819194#3_1" sampledSeconds="2900.07" traveltime="3.31" overlapTraveltime="4.05" density="25.76" overlapDensity="29.52" laneDensity="25.76" occupancy="13.10" waitingTime="139.50" timeLoss="716.07" speed="5.50" speedRelative="0.40" departed="0" arrived="0" entered="796" left="751" laneChangedFrom="65" laneChangedTo="20" flow="482.26"/>
+            <lane id="39819194#3_2" sampledSeconds="774.65" traveltime="2.21" overlapTraveltime="2.68" density="6.48" overlapDensity="7.88" laneDensity="6.48" occupancy="2.42" waitingTime="58.00" timeLoss="305.93" speed="7.84" speedRelative="0.56" departed="0" arrived="0" entered="256" left="301" laneChangedFrom="20" laneChangedTo="65" flow="182.28"/>
+        </edge>
+        <edge id="39819194#30">
+            <lane id="39819194#30_1" sampledSeconds="453.52" traveltime="0.69" overlapTraveltime="1.06" density="6.78" overlapDensity="10.18" laneDensity="6.78" occupancy="2.64" waitingTime="0.00" timeLoss="47.42" speed="11.32" speedRelative="0.82" departed="0" arrived="0" entered="433" left="440" laneChangedFrom="5" laneChangedTo="12" flow="275.27"/>
+            <lane id="39819194#30_2" sampledSeconds="307.22" traveltime="0.74" overlapTraveltime="1.10" density="4.71" overlapDensity="6.89" laneDensity="4.71" occupancy="1.72" waitingTime="0.00" timeLoss="56.86" speed="10.57" speedRelative="0.76" departed="0" arrived="0" entered="288" left="281" laneChangedFrom="12" laneChangedTo="5" flow="180.18"/>
+        </edge>
+        <edge id="39819194#32">
+            <lane id="39819194#32_1" sampledSeconds="868.03" traveltime="1.55" overlapTraveltime="1.90" density="7.28" overlapDensity="8.88" laneDensity="7.28" occupancy="2.80" waitingTime="1.50" timeLoss="103.33" speed="11.15" speedRelative="0.80" departed="0" arrived="0" entered="460" left="457" laneChangedFrom="21" laneChangedTo="18" flow="290.87"/>
+            <lane id="39819194#32_2" sampledSeconds="587.72" traveltime="1.80" overlapTraveltime="2.27" density="4.80" overlapDensity="6.01" laneDensity="4.80" occupancy="1.86" waitingTime="10.00" timeLoss="166.23" speed="9.28" speedRelative="0.67" departed="0" arrived="0" entered="261" left="264" laneChangedFrom="18" laneChangedTo="21" flow="164.57"/>
+        </edge>
+        <edge id="39819194#33">
+            <lane id="39819194#33_1" sampledSeconds="572.40" traveltime="0.84" overlapTraveltime="1.25" density="7.51" overlapDensity="10.92" laneDensity="7.51" occupancy="2.93" waitingTime="6.50" timeLoss="90.93" speed="10.65" speedRelative="0.77" departed="0" arrived="0" entered="462" left="471" laneChangedFrom="8" laneChangedTo="17" flow="294.74"/>
+            <lane id="39819194#33_2" sampledSeconds="396.70" traveltime="1.11" overlapTraveltime="1.62" density="5.38" overlapDensity="7.57" laneDensity="5.38" occupancy="2.20" waitingTime="17.00" timeLoss="143.41" speed="8.30" speedRelative="0.60" departed="0" arrived="0" entered="259" left="250" laneChangedFrom="17" laneChangedTo="8" flow="160.71"/>
+        </edge>
+        <edge id="39819194#34">
+            <lane id="39819194#34_1" sampledSeconds="1042.18" traveltime="1.79" overlapTraveltime="2.23" density="12.98" overlapDensity="16.06" laneDensity="12.98" occupancy="4.92" waitingTime="273.00" timeLoss="456.78" speed="6.90" speedRelative="0.50" departed="0" arrived="0" entered="471" left="474" laneChangedFrom="12" laneChangedTo="15" flow="297.71"/>
+            <lane id="39819194#34_2" sampledSeconds="602.32" traveltime="2.01" overlapTraveltime="2.43" density="7.72" overlapDensity="9.28" laneDensity="7.72" occupancy="2.77" waitingTime="147.50" timeLoss="312.51" speed="6.26" speedRelative="0.45" departed="0" arrived="0" entered="250" left="247" laneChangedFrom="15" laneChangedTo="12" flow="157.74"/>
+        </edge>
+        <edge id="39819194#35">
+            <lane id="39819194#35_1" sampledSeconds="3123.24" traveltime="7.10" overlapTraveltime="7.56" density="9.10" overlapDensity="9.62" laneDensity="9.10" occupancy="3.26" waitingTime="405.00" timeLoss="1124.23" speed="8.01" speedRelative="0.58" departed="0" arrived="0" entered="427" left="383" laneChangedFrom="118" laneChangedTo="75" flow="262.88"/>
+            <lane id="39819194#35_2" sampledSeconds="2123.03" traveltime="7.89" overlapTraveltime="8.57" density="6.00" overlapDensity="6.54" laneDensity="6.00" occupancy="2.43" waitingTime="359.50" timeLoss="958.11" speed="7.12" speedRelative="0.51" departed="0" arrived="0" entered="236" left="278" laneChangedFrom="75" laneChangedTo="118" flow="155.91"/>
+        </edge>
+        <edge id="39819194#36">
+            <lane id="39819194#36_1" sampledSeconds="2695.40" traveltime="6.63" overlapTraveltime="7.08" density="26.72" overlapDensity="28.47" laneDensity="26.72" occupancy="8.70" waitingTime="1432.00" timeLoss="2092.24" speed="2.81" speedRelative="0.20" departed="0" arrived="0" entered="379" left="365" laneChangedFrom="53" laneChangedTo="42" flow="240.88"/>
+            <lane id="39819194#36_2" sampledSeconds="1852.55" traveltime="6.11" overlapTraveltime="6.66" density="17.97" overlapDensity="19.57" laneDensity="17.97" occupancy="6.72" waitingTime="913.49" timeLoss="1411.25" speed="3.08" speedRelative="0.22" departed="0" arrived="0" entered="282" left="291" laneChangedFrom="42" laneChangedTo="53" flow="175.95"/>
+        </edge>
+        <edge id="39819194#4">
+            <lane id="39819194#4_1" sampledSeconds="3008.52" traveltime="3.16" overlapTraveltime="3.56" density="15.78" overlapDensity="17.99" laneDensity="15.78" occupancy="5.49" waitingTime="416.50" timeLoss="823.35" speed="9.23" speedRelative="0.66" departed="0" arrived="0" entered="756" left="893" laneChangedFrom="15" laneChangedTo="152" flow="527.00"/>
+            <lane id="39819194#4_2" sampledSeconds="864.16" traveltime="3.55" overlapTraveltime="4.10" density="4.62" overlapDensity="5.17" laneDensity="4.62" occupancy="1.68" waitingTime="206.50" timeLoss="328.69" speed="8.07" speedRelative="0.58" departed="0" arrived="0" entered="296" left="159" laneChangedFrom="152" laneChangedTo="15" flow="137.54"/>
+        </edge>
+        <edge id="39819194#6">
+            <lane id="39819194#6_1" sampledSeconds="384.73" traveltime="0.12" overlapTraveltime="0.47" density="13.64" overlapDensity="50.38" laneDensity="13.64" occupancy="4.93" waitingTime="0.00" timeLoss="31.03" speed="11.74" speedRelative="0.85" departed="0" arrived="0" entered="898" left="898" laneChangedFrom="1" laneChangedTo="1" flow="567.15"/>
+            <lane id="39819194#6_2" sampledSeconds="61.35" traveltime="0.12" overlapTraveltime="0.48" density="2.15" overlapDensity="8.03" laneDensity="2.15" occupancy="0.79" waitingTime="0.00" timeLoss="7.21" speed="11.60" speedRelative="0.84" departed="0" arrived="0" entered="140" left="140" laneChangedFrom="1" laneChangedTo="1" flow="88.54"/>
+        </edge>
+        <edge id="39819194#7">
+            <lane id="39819194#7_1" sampledSeconds="1780.34" traveltime="1.66" overlapTraveltime="1.98" density="13.70" overlapDensity="16.28" laneDensity="13.70" occupancy="4.96" waitingTime="0.00" timeLoss="159.09" speed="11.61" speedRelative="0.84" departed="0" arrived="0" entered="902" left="901" laneChangedFrom="12" laneChangedTo="11" flow="571.09"/>
+            <lane id="39819194#7_2" sampledSeconds="274.23" traveltime="1.70" overlapTraveltime="2.04" density="2.08" overlapDensity="2.51" laneDensity="2.08" occupancy="0.79" waitingTime="0.00" timeLoss="38.84" speed="11.29" speedRelative="0.81" departed="0" arrived="0" entered="136" left="137" laneChangedFrom="11" laneChangedTo="12" flow="84.61"/>
+        </edge>
+        <edge id="39819194#8">
+            <lane id="39819194#8_1" sampledSeconds="1939.32" traveltime="1.82" overlapTraveltime="2.14" density="14.18" overlapDensity="16.69" laneDensity="14.18" occupancy="5.08" waitingTime="0.00" timeLoss="226.78" speed="11.24" speedRelative="0.81" departed="0" arrived="0" entered="905" left="907" laneChangedFrom="16" laneChangedTo="18" flow="572.65"/>
+            <lane id="39819194#8_2" sampledSeconds="290.79" traveltime="1.85" overlapTraveltime="2.22" density="2.09" overlapDensity="2.50" laneDensity="2.09" occupancy="0.82" waitingTime="0.00" timeLoss="49.91" speed="11.01" speedRelative="0.79" departed="0" arrived="0" entered="133" left="131" laneChangedFrom="18" laneChangedTo="16" flow="83.04"/>
+        </edge>
+        <edge id="39819194#9">
+            <lane id="39819194#9_1" sampledSeconds="2535.72" traveltime="2.52" overlapTraveltime="2.90" density="15.09" overlapDensity="17.20" laneDensity="15.09" occupancy="5.39" waitingTime="42.00" timeLoss="498.21" speed="10.19" speedRelative="0.73" departed="0" arrived="0" entered="907" left="839" laneChangedFrom="85" laneChangedTo="19" flow="557.48"/>
+            <lane id="39819194#9_2" sampledSeconds="502.96" traveltime="2.67" overlapTraveltime="3.14" density="2.80" overlapDensity="3.41" laneDensity="2.80" occupancy="1.15" waitingTime="1.50" timeLoss="141.81" speed="9.51" speedRelative="0.68" departed="0" arrived="0" entered="131" left="197" laneChangedFrom="19" laneChangedTo="85" flow="97.67"/>
+        </edge>
+        <edge id="459927081#1">
+            <lane id="459927081#1_1" sampledSeconds="11523.61" traveltime="43.70" overlapTraveltime="44.43" density="10.50" overlapDensity="10.68" laneDensity="10.50" occupancy="3.47" waitingTime="2.00" timeLoss="2427.77" speed="4.34" speedRelative="0.78" departed="264" arrived="0" entered="0" left="264" laneChangedFrom="0" laneChangedTo="0" flow="163.71"/>
+        </edge>
+        <edge id="539763083#0">
+            <lane id="539763083#0_1" sampledSeconds="6042.95" traveltime="20.09" overlapTraveltime="22.93" density="12.25" overlapDensity="13.96" laneDensity="12.25" occupancy="4.31" waitingTime="1012.00" timeLoss="2230.97" speed="3.47" speedRelative="0.62" departed="0" arrived="0" entered="264" left="263" laneChangedFrom="0" laneChangedTo="0" flow="166.72"/>
+        </edge>
+        <edge id="539763083#1">
+            <lane id="539763083#1_1" sampledSeconds="2658.08" traveltime="9.05" overlapTraveltime="10.36" density="74.22" overlapDensity="82.84" laneDensity="74.22" occupancy="22.98" waitingTime="1989.87" timeLoss="2227.75" speed="0.89" speedRelative="0.16" departed="0" arrived="0" entered="263" left="263" laneChangedFrom="0" laneChangedTo="0" flow="166.13"/>
+        </edge>
+        <edge id="539763083#2">
+            <lane id="539763083#2_1" sampledSeconds="4198.36" traveltime="15.11" overlapTraveltime="15.96" density="151.56" overlapDensity="160.15" laneDensity="151.56" occupancy="43.38" waitingTime="3547.50" timeLoss="3893.08" speed="0.50" speedRelative="0.09" departed="0" arrived="0" entered="263" left="263" laneChangedFrom="0" laneChangedTo="0" flow="166.13"/>
+        </edge>
+        <edge id="539763476#1">
+            <lane id="539763476#1_0" sampledSeconds="2021.72" traveltime="30.79" overlapTraveltime="33.36" density="6.53" overlapDensity="7.02" laneDensity="6.53" occupancy="4.58" waitingTime="157.00" timeLoss="361.95" speed="1.72" speedRelative="0.34" departed="0" arrived="3" entered="61" left="57" laneChangedFrom="0" laneChangedTo="0" flow="38.53"/>
+        </edge>
+        <edge id="539763476#2">
+            <lane id="539763476#2_1" sampledSeconds="210.94" traveltime="1.41" overlapTraveltime="3.71" density="2.43" overlapDensity="6.37" laneDensity="2.43" occupancy="1.96" waitingTime="0.00" timeLoss="26.41" speed="3.44" speedRelative="0.69" departed="0" arrived="0" entered="57" left="57" laneChangedFrom="0" laneChangedTo="0" flow="36.01"/>
+        </edge>
+        <edge id="539763476#3">
+            <lane id="539763476#3_0" sampledSeconds="2287.53" traveltime="37.22" overlapTraveltime="40.08" density="19.40" overlapDensity="20.92" laneDensity="19.40" occupancy="13.49" waitingTime="1634.00" timeLoss="1864.77" speed="0.65" speedRelative="0.22" departed="0" arrived="0" entered="57" left="57" laneChangedFrom="0" laneChangedTo="0" flow="36.01"/>
+        </edge>
+        <edge id="626932716#1">
+            <lane id="626932716#1_1" sampledSeconds="7973.07" traveltime="21.92" overlapTraveltime="22.63" density="14.20" overlapDensity="14.34" laneDensity="14.20" occupancy="4.50" waitingTime="0.00" timeLoss="1436.93" speed="4.45" speedRelative="0.80" departed="0" arrived="360" entered="360" left="0" laneChangedFrom="0" laneChangedTo="0" flow="227.40"/>
+        </edge>
+        <edge id="668588596#1">
+            <lane id="668588596#1_0" sampledSeconds="3359.70" traveltime="21.00" overlapTraveltime="21.71" density="5.65" overlapDensity="5.84" laneDensity="5.65" occupancy="1.91" waitingTime="1058.50" timeLoss="2074.09" speed="4.80" speedRelative="0.35" departed="160" arrived="0" entered="0" left="160" laneChangedFrom="0" laneChangedTo="0" flow="97.70"/>
+        </edge>
+        <edge id="93289821#0">
+            <lane id="93289821#0_0" sampledSeconds="1339.70" traveltime="74.30" overlapTraveltime="78.20" density="3.88" overlapDensity="3.88" laneDensity="3.88" occupancy="1.21" waitingTime="0.00" timeLoss="260.06" speed="0.82" speedRelative="0.82" departed="0" arrived="18" entered="18" left="0" laneChangedFrom="0" laneChangedTo="0" flow="11.37"/>
+        </edge>
+        <edge id="93289823#1">
+            <lane id="93289823#1_0" sampledSeconds="146.69" traveltime="8.96" overlapTraveltime="9.24" density="0.23" overlapDensity="0.24" laneDensity="0.23" occupancy="0.08" waitingTime="0.00" timeLoss="12.64" speed="12.12" speedRelative="0.87" departed="0" arrived="16" entered="16" left="0" laneChangedFrom="0" laneChangedTo="0" flow="10.11"/>
+        </edge>
+        <edge id="93289829">
+            <lane id="93289829_0" sampledSeconds="164.85" traveltime="11.59" overlapTraveltime="11.82" density="0.22" overlapDensity="0.23" laneDensity="0.22" occupancy="0.06" waitingTime="0.00" timeLoss="21.99" speed="10.94" speedRelative="0.79" departed="0" arrived="14" entered="14" left="0" laneChangedFrom="0" laneChangedTo="0" flow="8.84"/>
+        </edge>
+        <edge id="93289842">
+            <lane id="93289842_0" sampledSeconds="228.13" traveltime="2.28" overlapTraveltime="3.05" density="6.69" overlapDensity="8.70" laneDensity="6.69" occupancy="2.29" waitingTime="96.00" timeLoss="127.48" speed="2.64" speedRelative="0.48" departed="0" arrived="0" entered="77" left="77" laneChangedFrom="0" laneChangedTo="0" flow="48.64"/>
+        </edge>
+        <edge id="93289843">
+            <lane id="93289843_0" sampledSeconds="272.21" traveltime="1.32" overlapTraveltime="2.06" density="5.24" overlapDensity="8.15" laneDensity="5.24" occupancy="1.68" waitingTime="1.00" timeLoss="44.97" speed="4.46" speedRelative="0.80" departed="0" arrived="0" entered="133" left="133" laneChangedFrom="0" laneChangedTo="0" flow="84.01"/>
+        </edge>
+        <edge id="93415259#0">
+            <lane id="93415259#0_0" sampledSeconds="1012.46" traveltime="14.11" overlapTraveltime="14.39" density="1.08" overlapDensity="1.09" laneDensity="1.08" occupancy="0.36" waitingTime="0.00" timeLoss="116.96" speed="11.55" speedRelative="0.83" departed="0" arrived="71" entered="71" left="0" laneChangedFrom="0" laneChangedTo="0" flow="44.85"/>
+        </edge>
+        <edge id="93415267">
+            <lane id="93415267_0" sampledSeconds="1008.60" traveltime="8.83" overlapTraveltime="9.11" density="1.72" overlapDensity="1.75" laneDensity="1.72" occupancy="0.57" waitingTime="0.00" timeLoss="97.00" speed="11.45" speedRelative="0.82" departed="0" arrived="112" entered="112" left="0" laneChangedFrom="0" laneChangedTo="0" flow="70.75"/>
+        </edge>
+        <edge id="95910733#0">
+            <lane id="95910733#0_0" sampledSeconds="754.54" traveltime="10.83" overlapTraveltime="11.53" density="2.62" overlapDensity="2.68" laneDensity="2.62" occupancy="0.85" waitingTime="0.00" timeLoss="106.79" speed="4.57" speedRelative="0.82" departed="0" arrived="68" entered="68" left="0" laneChangedFrom="0" laneChangedTo="0" flow="42.95"/>
+        </edge>
+        <edge id="95910737#0">
+            <lane id="95910737#0_0" sampledSeconds="201.75" traveltime="11.60" overlapTraveltime="12.39" density="0.73" overlapDensity="0.75" laneDensity="0.73" occupancy="0.24" waitingTime="0.00" timeLoss="30.13" speed="4.08" speedRelative="0.82" departed="0" arrived="17" entered="17" left="0" laneChangedFrom="0" laneChangedTo="0" flow="10.74"/>
+        </edge>
+        <edge id="959692369#0">
+            <lane id="959692369#0_0" sampledSeconds="33.57" traveltime="1.97" overlapTraveltime="2.30" density="0.33" overlapDensity="0.36" laneDensity="0.33" occupancy="0.09" waitingTime="0.00" timeLoss="11.57" speed="8.52" speedRelative="0.61" departed="0" arrived="16" entered="16" left="0" laneChangedFrom="0" laneChangedTo="0" flow="10.11"/>
+        </edge>
+    </interval>
+</meandata>
