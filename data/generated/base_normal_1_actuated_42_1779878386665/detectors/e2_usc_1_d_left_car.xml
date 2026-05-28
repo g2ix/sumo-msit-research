@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-05-27T18:40:33.259678+08:00 by Eclipse SUMO GUI 1.26.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="D:\sumo-msit-research\data\generated\../../sumo_assets/map.net.xml"/>
+        <route-files value="D:\sumo-msit-research\data\generated\base_normal_1_actuated_42_1779878386665.rou.xml,D:\sumo-msit-research\data\generated\base_normal_1_actuated_42_1779878386665_demand_supplement.rou.xml"/>
+        <additional-files value="D:\sumo-msit-research\data\generated\bus_stop.add.xml,D:\sumo-msit-research\data\generated\vss.add.xml,D:\sumo-msit-research\data\generated\base_normal_1_actuated_42_1779878386665/detector_run.add.xml,D:\sumo-msit-research\data\generated\../../sumo_assets/taz_gate.add.xml,D:\sumo-msit-research\data\generated\../../sumo_assets/vtypes.add.xml"/>
+    </input>
+
+    <output>
+        <summary-output value="D:\sumo-msit-research\data\generated\base_normal_1_actuated_42_1779878386665/summary.xml"/>
+        <tripinfo-output value="D:\sumo-msit-research\data\generated\base_normal_1_actuated_42_1779878386665/tripinfo.xml"/>
+        <edgedata-output value="D:\sumo-msit-research\data\generated\base_normal_1_actuated_42_1779878386665/e1_output.xml"/>
+        <lanedata-output value="D:\sumo-msit-research\data\generated\base_normal_1_actuated_42_1779878386665/e2_output.xml"/>
+    </output>
+
+    <time>
+        <begin value="17701.0"/>
+        <end value="23400.0"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <processing>
+        <extrapolate-departpos value="true"/>
+        <lateral-resolution value="0.8"/>
+        <lanechange.overtake-right value="true"/>
+        <pedestrian.model value="striping"/>
+        <pedestrian.timegap-crossing value="5"/>
+    </processing>
+
+    <report>
+        <log value="D:\sumo-msit-research\data\generated\base_normal_1_actuated_42_1779878386665.sumo.log"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <traci_server>
+        <remote-port value="8813"/>
+    </traci_server>
+
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+
+    <gui_only>
+        <gui-settings-file value="D:\sumo-msit-research\data\generated\../../sumo_assets/map.view.xml"/>
+        <start value="true"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<detector xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/det_e2_file.xsd">
+   <interval begin="17701.00" end="18001.00" id="e2_usc_1_d_left_car" sampledSeconds="335.48" nVehEntered="14" nVehLeft="14" nVehSeen="14" meanSpeed="1.37" meanTimeLoss="21.44" meanOccupancy="12.20" maxOccupancy="56.25" meanMaxJamLengthInVehicles="0.72" meanMaxJamLengthInMeters="4.55" maxJamLengthInVehicles="5" maxJamLengthInMeters="33.12" jamLengthInVehiclesSum="433" jamLengthInMetersSum="2727.22" meanHaltingDuration="27.44" maxHaltingDuration="51.50" haltingDurationSum="219.50" meanIntervalHaltingDuration="27.44" maxIntervalHaltingDuration="51.50" intervalHaltingDurationSum="219.50" startedHalts="10.00" meanVehicleNumber="1.14" maxVehicleNumber="5" />
+   <interval begin="18001.00" end="18301.00" id="e2_usc_1_d_left_car" sampledSeconds="477.70" nVehEntered="18" nVehLeft="18" nVehSeen="18" meanSpeed="1.56" meanTimeLoss="23.35" meanOccupancy="16.25" maxOccupancy="49.98" meanMaxJamLengthInVehicles="1.12" meanMaxJamLengthInMeters="8.59" maxJamLengthInVehicles="5" maxJamLengthInMeters="39.53" jamLengthInVehiclesSum="674" jamLengthInMetersSum="5160.72" meanHaltingDuration="29.04" maxHaltingDuration="73.50" haltingDurationSum="348.50" meanIntervalHaltingDuration="29.04" maxIntervalHaltingDuration="73.50" intervalHaltingDurationSum="348.50" startedHalts="12.00" meanVehicleNumber="1.62" maxVehicleNumber="5" />
+   <interval begin="18301.00" end="18601.00" id="e2_usc_1_d_left_car" sampledSeconds="18.04" nVehEntered="8" nVehLeft="8" nVehSeen="8" meanSpeed="11.56" meanTimeLoss="0.36" meanOccupancy="0.54" maxOccupancy="11.25" meanMaxJamLengthInVehicles="0.00" meanMaxJamLengthInMeters="0.00" maxJamLengthInVehicles="0" maxJamLengthInMeters="0.00" jamLengthInVehiclesSum="0" jamLengthInMetersSum="0.00" meanHaltingDuration="0.50" maxHaltingDuration="0.50" haltingDurationSum="0.50" meanIntervalHaltingDuration="0.50" maxIntervalHaltingDuration="0.50" intervalHaltingDurationSum="0.50" startedHalts="1.00" meanVehicleNumber="0.07" maxVehicleNumber="1" />
+   <interval begin="18601.00" end="18901.00" id="e2_usc_1_d_left_car" sampledSeconds="13.49" nVehEntered="7" nVehLeft="7" nVehSeen="7" meanSpeed="11.14" meanTimeLoss="0.25" meanOccupancy="0.43" maxOccupancy="11.25" meanMaxJamLengthInVehicles="0.00" meanMaxJamLengthInMeters="0.00" maxJamLengthInVehicles="0" maxJamLengthInMeters="0.00" jamLengthInVehiclesSum="0" jamLengthInMetersSum="0.00" meanHaltingDuration="0.00" maxHaltingDuration="0.00" haltingDurationSum="0.00" meanIntervalHaltingDuration="0.00" maxIntervalHaltingDuration="0.00" intervalHaltingDurationSum="0.00" startedHalts="0.00" meanVehicleNumber="0.05" maxVehicleNumber="1" />
+   <interval begin="18901.00" end="19201.00" id="e2_usc_1_d_left_car" sampledSeconds="24.12" nVehEntered="11" nVehLeft="11" nVehSeen="11" meanSpeed="11.40" meanTimeLoss="0.29" meanOccupancy="0.73" maxOccupancy="22.50" meanMaxJamLengthInVehicles="0.00" meanMaxJamLengthInMeters="0.00" maxJamLengthInVehicles="0" maxJamLengthInMeters="0.00" jamLengthInVehiclesSum="0" jamLengthInMetersSum="0.00" meanHaltingDuration="0.00" maxHaltingDuration="0.00" haltingDurationSum="0.00" meanIntervalHaltingDuration="0.00" maxIntervalHaltingDuration="0.00" intervalHaltingDurationSum="0.00" startedHalts="0.00" meanVehicleNumber="0.09" maxVehicleNumber="2" />
+   <interval begin="19201.00" end="19501.00" id="e2_usc_1_d_left_car" sampledSeconds="16.07" nVehEntered="9" nVehLeft="9" nVehSeen="9" meanSpeed="12.80" meanTimeLoss="0.05" meanOccupancy="0.48" maxOccupancy="11.25" meanMaxJamLengthInVehicles="0.00" meanMaxJamLengthInMeters="0.00" maxJamLengthInVehicles="0" maxJamLengthInMeters="0.00" jamLengthInVehiclesSum="0" jamLengthInMetersSum="0.00" meanHaltingDuration="0.00" maxHaltingDuration="0.00" haltingDurationSum="0.00" meanIntervalHaltingDuration="0.00" maxIntervalHaltingDuration="0.00" intervalHaltingDurationSum="0.00" startedHalts="0.00" meanVehicleNumber="0.06" maxVehicleNumber="1" />
+   <interval begin="19501.00" end="19801.00" id="e2_usc_1_d_left_car" sampledSeconds="17.92" nVehEntered="9" nVehLeft="9" nVehSeen="9" meanSpeed="11.57" meanTimeLoss="0.22" meanOccupancy="0.54" maxOccupancy="11.25" meanMaxJamLengthInVehicles="0.00" meanMaxJamLengthInMeters="0.00" maxJamLengthInVehicles="0" maxJamLengthInMeters="0.00" jamLengthInVehiclesSum="0" jamLengthInMetersSum="0.00" meanHaltingDuration="0.00" maxHaltingDuration="0.00" haltingDurationSum="0.00" meanIntervalHaltingDuration="0.00" maxIntervalHaltingDuration="0.00" intervalHaltingDurationSum="0.00" startedHalts="0.00" meanVehicleNumber="0.07" maxVehicleNumber="1" />
+   <interval begin="19801.00" end="20101.00" id="e2_usc_1_d_left_car" sampledSeconds="21.50" nVehEntered="8" nVehLeft="8" nVehSeen="8" meanSpeed="9.30" meanTimeLoss="0.77" meanOccupancy="0.65" maxOccupancy="22.50" meanMaxJamLengthInVehicles="0.00" meanMaxJamLengthInMeters="0.01" maxJamLengthInVehicles="1" maxJamLengthInMeters="4.50" jamLengthInVehiclesSum="2" jamLengthInMetersSum="8.55" meanHaltingDuration="2.00" maxHaltingDuration="2.00" haltingDurationSum="2.00" meanIntervalHaltingDuration="2.00" maxIntervalHaltingDuration="2.00" intervalHaltingDurationSum="2.00" startedHalts="1.00" meanVehicleNumber="0.08" maxVehicleNumber="2" />
+   <interval begin="20101.00" end="20401.00" id="e2_usc_1_d_left_car" sampledSeconds="11.02" nVehEntered="6" nVehLeft="6" nVehSeen="6" meanSpeed="12.71" meanTimeLoss="0.06" meanOccupancy="0.32" maxOccupancy="11.25" meanMaxJamLengthInVehicles="0.00" meanMaxJamLengthInMeters="0.00" maxJamLengthInVehicles="0" maxJamLengthInMeters="0.00" jamLengthInVehiclesSum="0" jamLengthInMetersSum="0.00" meanHaltingDuration="0.00" maxHaltingDuration="0.00" haltingDurationSum="0.00" meanIntervalHaltingDuration="0.00" maxIntervalHaltingDuration="0.00" intervalHaltingDurationSum="0.00" startedHalts="0.00" meanVehicleNumber="0.04" maxVehicleNumber="1" />
+   <interval begin="20401.00" end="20701.00" id="e2_usc_1_d_left_car" sampledSeconds="24.48" nVehEntered="13" nVehLeft="13" nVehSeen="13" meanSpeed="11.86" meanTimeLoss="0.17" meanOccupancy="0.71" maxOccupancy="11.25" meanMaxJamLengthInVehicles="0.00" meanMaxJamLengthInMeters="0.00" maxJamLengthInVehicles="0" maxJamLengthInMeters="0.00" jamLengthInVehiclesSum="0" jamLengthInMetersSum="0.00" meanHaltingDuration="0.00" maxHaltingDuration="0.00" haltingDurationSum="0.00" meanIntervalHaltingDuration="0.00" maxIntervalHaltingDuration="0.00" intervalHaltingDurationSum="0.00" startedHalts="0.00" meanVehicleNumber="0.10" maxVehicleNumber="2" />
+   <interval begin="20701.00" end="21001.00" id="e2_usc_1_d_left_car" sampledSeconds="17.96" nVehEntered="8" nVehLeft="8" nVehSeen="8" meanSpeed="13.40" meanTimeLoss="0.07" meanOccupancy="0.56" maxOccupancy="11.25" meanMaxJamLengthInVehicles="0.00" meanMaxJamLengthInMeters="0.00" maxJamLengthInVehicles="0" maxJamLengthInMeters="0.00" jamLengthInVehiclesSum="0" jamLengthInMetersSum="0.00" meanHaltingDuration="0.00" maxHaltingDuration="0.00" haltingDurationSum="0.00" meanIntervalHaltingDuration="0.00" maxIntervalHaltingDuration="0.00" intervalHaltingDurationSum="0.00" startedHalts="0.00" meanVehicleNumber="0.07" maxVehicleNumber="2" />
+   <interval begin="21001.00" end="21301.00" id="e2_usc_1_d_left_car" sampledSeconds="14.26" nVehEntered="6" nVehLeft="6" nVehSeen="6" meanSpeed="11.52" meanTimeLoss="0.13" meanOccupancy="0.44" maxOccupancy="11.25" meanMaxJamLengthInVehicles="0.00" meanMaxJamLengthInMeters="0.00" maxJamLengthInVehicles="0" maxJamLengthInMeters="0.00" jamLengthInVehiclesSum="0" jamLengthInMetersSum="0.00" meanHaltingDuration="0.00" maxHaltingDuration="0.00" haltingDurationSum="0.00" meanIntervalHaltingDuration="0.00" maxIntervalHaltingDuration="0.00" intervalHaltingDurationSum="0.00" startedHalts="0.00" meanVehicleNumber="0.06" maxVehicleNumber="1" />
+   <interval begin="21301.00" end="21601.00" id="e2_usc_1_d_left_car" sampledSeconds="11.68" nVehEntered="6" nVehLeft="6" nVehSeen="6" meanSpeed="12.06" meanTimeLoss="0.12" meanOccupancy="0.34" maxOccupancy="11.25" meanMaxJamLengthInVehicles="0.00" meanMaxJamLengthInMeters="0.00" maxJamLengthInVehicles="0" maxJamLengthInMeters="0.00" jamLengthInVehiclesSum="0" jamLengthInMetersSum="0.00" meanHaltingDuration="0.00" maxHaltingDuration="0.00" haltingDurationSum="0.00" meanIntervalHaltingDuration="0.00" maxIntervalHaltingDuration="0.00" intervalHaltingDurationSum="0.00" startedHalts="0.00" meanVehicleNumber="0.05" maxVehicleNumber="1" />
+   <interval begin="21601.00" end="21901.00" id="e2_usc_1_d_left_car" sampledSeconds="13.95" nVehEntered="6" nVehLeft="6" nVehSeen="6" meanSpeed="12.80" meanTimeLoss="0.12" meanOccupancy="0.43" maxOccupancy="11.25" meanMaxJamLengthInVehicles="0.00" meanMaxJamLengthInMeters="0.00" maxJamLengthInVehicles="0" maxJamLengthInMeters="0.00" jamLengthInVehiclesSum="0" jamLengthInMetersSum="0.00" meanHaltingDuration="0.00" maxHaltingDuration="0.00" haltingDurationSum="0.00" meanIntervalHaltingDuration="0.00" maxIntervalHaltingDuration="0.00" intervalHaltingDurationSum="0.00" startedHalts="0.00" meanVehicleNumber="0.05" maxVehicleNumber="1" />
+   <interval begin="21901.00" end="22201.00" id="e2_usc_1_d_left_car" sampledSeconds="15.92" nVehEntered="9" nVehLeft="9" nVehSeen="9" meanSpeed="11.40" meanTimeLoss="0.09" meanOccupancy="0.45" maxOccupancy="22.50" meanMaxJamLengthInVehicles="0.00" meanMaxJamLengthInMeters="0.00" maxJamLengthInVehicles="0" maxJamLengthInMeters="0.00" jamLengthInVehiclesSum="0" jamLengthInMetersSum="0.00" meanHaltingDuration="0.00" maxHaltingDuration="0.00" haltingDurationSum="0.00" meanIntervalHaltingDuration="0.00" maxIntervalHaltingDuration="0.00" intervalHaltingDurationSum="0.00" startedHalts="0.00" meanVehicleNumber="0.06" maxVehicleNumber="2" />
+   <interval begin="22201.00" end="22501.00" id="e2_usc_1_d_left_car" sampledSeconds="26.91" nVehEntered="7" nVehLeft="7" nVehSeen="7" meanSpeed="5.74" meanTimeLoss="2.05" meanOccupancy="0.87" maxOccupancy="22.50" meanMaxJamLengthInVehicles="0.02" meanMaxJamLengthInMeters="0.08" maxJamLengthInVehicles="2" maxJamLengthInMeters="11.83" jamLengthInVehiclesSum="10" jamLengthInMetersSum="47.83" meanHaltingDuration="3.50" maxHaltingDuration="4.50" haltingDurationSum="7.00" meanIntervalHaltingDuration="3.50" maxIntervalHaltingDuration="4.50" intervalHaltingDurationSum="7.00" startedHalts="2.00" meanVehicleNumber="0.10" maxVehicleNumber="2" />
+   <interval begin="22501.00" end="22801.00" id="e2_usc_1_d_left_car" sampledSeconds="18.82" nVehEntered="8" nVehLeft="8" nVehSeen="8" meanSpeed="11.14" meanTimeLoss="0.37" meanOccupancy="0.58" maxOccupancy="11.25" meanMaxJamLengthInVehicles="0.00" meanMaxJamLengthInMeters="0.00" maxJamLengthInVehicles="0" maxJamLengthInMeters="0.00" jamLengthInVehiclesSum="0" jamLengthInMetersSum="0.00" meanHaltingDuration="0.00" maxHaltingDuration="0.00" haltingDurationSum="0.00" meanIntervalHaltingDuration="0.00" maxIntervalHaltingDuration="0.00" intervalHaltingDurationSum="0.00" startedHalts="0.00" meanVehicleNumber="0.07" maxVehicleNumber="1" />
+   <interval begin="22801.00" end="23101.00" id="e2_usc_1_d_left_car" sampledSeconds="10.35" nVehEntered="5" nVehLeft="5" nVehSeen="5" meanSpeed="12.59" meanTimeLoss="0.05" meanOccupancy="0.31" maxOccupancy="11.25" meanMaxJamLengthInVehicles="0.00" meanMaxJamLengthInMeters="0.00" maxJamLengthInVehicles="0" maxJamLengthInMeters="0.00" jamLengthInVehiclesSum="0" jamLengthInMetersSum="0.00" meanHaltingDuration="0.00" maxHaltingDuration="0.00" haltingDurationSum="0.00" meanIntervalHaltingDuration="0.00" maxIntervalHaltingDuration="0.00" intervalHaltingDurationSum="0.00" startedHalts="0.00" meanVehicleNumber="0.04" maxVehicleNumber="1" />
+   <interval begin="23101.00" end="23400.00" id="e2_usc_1_d_left_car" sampledSeconds="9.23" nVehEntered="7" nVehLeft="7" nVehSeen="7" meanSpeed="10.90" meanTimeLoss="0.05" meanOccupancy="0.24" maxOccupancy="11.25" meanMaxJamLengthInVehicles="0.00" meanMaxJamLengthInMeters="0.00" maxJamLengthInVehicles="0" maxJamLengthInMeters="0.00" jamLengthInVehiclesSum="0" jamLengthInMetersSum="0.00" meanHaltingDuration="0.00" maxHaltingDuration="0.00" haltingDurationSum="0.00" meanIntervalHaltingDuration="0.00" maxIntervalHaltingDuration="0.00" intervalHaltingDurationSum="0.00" startedHalts="0.00" meanVehicleNumber="0.04" maxVehicleNumber="1" />
+</detector>

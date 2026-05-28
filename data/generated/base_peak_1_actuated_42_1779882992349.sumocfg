@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+  <input>
+    <net-file value="../../sumo_assets/map.net.xml" />
+    <route-files value="base_peak_1_actuated_42_1779882992349.rou.xml,base_peak_1_actuated_42_1779882992349_demand_supplement.rou.xml" />
+    <additional-files value="bus_stop.add.xml,vss.add.xml,base_peak_1_actuated_42_1779882992349/detector_run.add.xml,../../sumo_assets/taz_gate.add.xml,../../sumo_assets/vtypes.add.xml" />
+  </input>
+  <time>
+    <begin value="23101.0" />
+    <end value="30600.0" />
+    <step-length value="0.1" />
+  </time>
+  <processing>
+    <lateral-resolution value="0.8" />
+    <lanechange.overtake-right value="true" />
+    <pedestrian.model value="striping" />
+    <pedestrian.timegap-crossing value="5" />
+    <extrapolate-departpos value="true" />
+  </processing>
+  <output>
+    <tripinfo-output value="base_peak_1_actuated_42_1779882992349/tripinfo.xml" />
+    <summary-output value="base_peak_1_actuated_42_1779882992349/summary.xml" />
+    <edgedata-output value="base_peak_1_actuated_42_1779882992349/e1_output.xml" />
+    <lanedata-output value="base_peak_1_actuated_42_1779882992349/e2_output.xml" />
+  </output>
+  <random_number>
+    <seed value="42" />
+  </random_number>
+  <gui_only>
+    <gui-settings-file value="../../sumo_assets/map.view.xml" />
+    <start value="false" />
+  </gui_only>
+</sumoConfiguration>
