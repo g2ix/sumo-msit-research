@@ -537,6 +537,57 @@ def _total_puv_frequency_band(cp: ConfigParser, band_id: str) -> float:
     return total
 
 
+def _collect_puv_boarding_stop_ids(cp: ConfigParser) -> list[str]:
+    """Bus stops used on active PUV routes (plus school boarding stops)."""
+    ids: set[str] = set()
+    for route_id in cp.get_active_puv_route_ids():
+        for band_id in ORDERED_BAND_IDS:
+            try:
+                ids.update(cp.get_stops_for_band(route_id, band_id))
+            except ValueError:
+                continue
+    pd_raw = cp.get_person_demand()
+    pd_dict = pd_raw.model_dump() if hasattr(pd_raw, "model_dump") else {}
+    school = pd_dict.get("school_person_demand")
+    if isinstance(school, dict):
+        for key in ("boarding_stop_school_hours", "boarding_stop_offhours"):
+            sid = school.get(key)
+            if sid:
+                ids.add(str(sid))
+    return sorted(ids)
+
+
+def _bus_stop_boarding_settings(
+    ped: dict[str, Any],
+    cp: ConfigParser,
+) -> tuple[bool, float, tuple[float, float], list[str]]:
+    """
+    Resolve bus-stop boarding layer-4 settings.
+
+    Precedence: ``pedestrians`` demand JSON overrides ``person_demand.bus_stop_boarding``.
+    """
+    bsb = cp.get_bus_stop_boarding_config()
+    enabled = bool(ped.get("boarding_enabled", bsb.get("enabled", False)))
+    try:
+        frac = float(ped.get("boarding_fraction", bsb.get("boarding_fraction", 1.0)))
+    except (TypeError, ValueError):
+        frac = 1.0
+    frac = max(0.0, min(1.0, frac))
+
+    wait = ped.get("wait_duration_seconds", bsb.get("wait_duration_seconds", [45, 180]))
+    if isinstance(wait, (list, tuple)) and len(wait) >= 2:
+        wait_range = (float(wait[0]), float(wait[1]))
+    else:
+        wait_range = (45.0, 180.0)
+
+    override = ped.get("eligible_stop_ids", bsb.get("eligible_stop_ids"))
+    if isinstance(override, list) and override:
+        stop_ids = [str(x) for x in override]
+    else:
+        stop_ids = _collect_puv_boarding_stop_ids(cp)
+    return enabled, frac, wait_range, stop_ids
+
+
 def _stochastic_round_to_int(
     value: float,
     rng: np.random.Generator,
@@ -1404,6 +1455,14 @@ class DemandParser:
             )
 
         jitter_frac = float(ped.get("depart_jitter_fraction", 0.15))
+        boarding_enabled, boarding_frac, wait_range, boarding_stop_ids = _bus_stop_boarding_settings(
+            ped,
+            self._cp,
+        )
+        n_boarding = int(round(n_persons * boarding_frac)) if boarding_enabled else 0
+        n_boarding = min(n_boarding, n_persons)
+        n_walk = n_persons - n_boarding
+
         pd = self._cp.get_person_demand()
         tmap = pd.taz_to_stop_mapping
         if not isinstance(tmap, dict):
@@ -1525,20 +1584,67 @@ class DemandParser:
         # ``persons_total`` is honored whenever at least one valid walk exists.
         _max_random_od_tries = 80
 
-        # SUMO expects route-file actors in non-decreasing depart time; otherwise it
-        # warns and skips persons. Build then sort before appending to XML.
-        pending: list[tuple[float, list[str]]] = []
-        for i in range(n_persons):
-            # weighted band then stratified jitter within band
+        def sample_depart(i: int, total: int) -> float:
             bidx = int(rng.choice(np.arange(len(band_spans)), p=np.array(probs)))
             lo, hi, _w = band_spans[bidx]
             seg = hi - lo
-            mid = lo + (i + 0.5) / max(n_persons, 1) * (hi - lo) if seg > 0 else lo
+            mid = lo + (i + 0.5) / max(total, 1) * (hi - lo) if seg > 0 else lo
             if seg > 0:
                 jit = rng.uniform(-jitter_frac * seg / 2, jitter_frac * seg / 2)
             else:
                 jit = 0.0
-            depart = float(np.clip(mid + jit, float(flow_begin), float(flow_end)))
+            return float(np.clip(mid + jit, float(flow_begin), float(flow_end)))
+
+        # SUMO expects route-file actors in non-decreasing depart time; otherwise it
+        # warns and skips persons. Build then sort before appending to XML.
+        pending_walk: list[tuple[float, list[str]]] = []
+        pending_board: list[tuple[float, list[str], str, float]] = []
+
+        for i in range(n_boarding):
+            if not boarding_stop_ids:
+                break
+            depart = sample_depart(i, max(n_boarding, 1))
+            got_board: tuple[float, list[str], str, float] | None = None
+            for _ in range(_max_random_od_tries):
+                origin = str(rng.choice(all_taz))
+                target_stop = str(rng.choice(boarding_stop_ids))
+                o_stop = str(tmap.get(origin, "bs_0"))
+                from_edge = edge_for_stop(o_stop)
+                to_edge = edge_for_stop(target_stop)
+                if from_edge == to_edge:
+                    continue
+                chain = walk_edge_chain(from_edge, to_edge)
+                if not chain:
+                    continue
+                wait_s = float(rng.uniform(wait_range[0], wait_range[1]))
+                got_board = (depart, chain, target_stop, wait_s)
+                break
+            if got_board is None:
+                for origin in all_taz:
+                    for target_stop in boarding_stop_ids:
+                        o_stop = str(tmap.get(origin, "bs_0"))
+                        from_edge = edge_for_stop(o_stop)
+                        to_edge = edge_for_stop(target_stop)
+                        if from_edge == to_edge:
+                            continue
+                        chain = walk_edge_chain(from_edge, to_edge)
+                        if not chain:
+                            continue
+                        wait_s = float(rng.uniform(wait_range[0], wait_range[1]))
+                        got_board = (depart, chain, target_stop, wait_s)
+                        break
+                    if got_board is not None:
+                        break
+            if got_board is not None:
+                pending_board.append(got_board)
+            else:
+                warnings.warn(
+                    f"layer4 boarding person {i + 1}/{n_boarding}: no pedestrian path to stop; skipped",
+                    stacklevel=1,
+                )
+
+        for i in range(n_walk):
+            depart = sample_depart(i, max(n_walk, 1))
 
             got: tuple[float, list[str]] | None = None
             for _ in range(_max_random_od_tries):
@@ -1560,35 +1666,50 @@ class DemandParser:
                         break
 
             if got is not None:
-                pending.append(got)
+                pending_walk.append(got)
             else:
                 warnings.warn(
-                    f"layer4 persons: could not place person {i + 1}/{n_persons} "
-                    f"(no pedestrian path for this departure time); "
+                    f"layer4 walk person {i + 1}/{n_walk}: no pedestrian path; "
                     "check TAZ→stop mapping and pedestrian connectivity.",
                     stacklevel=1,
                 )
 
+        pending: list[tuple[float, list[str], str | None, float | None]] = [
+            (d, chain, None, None) for d, chain in pending_walk
+        ] + [
+            (d, chain, stop_id, wait_s) for d, chain, stop_id, wait_s in pending_board
+        ]
         pending.sort(key=lambda t: (t[0], t[1][0] if t[1] else ""))
         # Strictly increasing *file* departs. If ``random-depart-offset`` > 0 in sumocfg,
         # SUMO adds uniform [0, offset] per person; keep planned departs > offset apart or
         # use offset 0 (SumoCfgBuilder default) to avoid parser warnings with mixed actors.
         last_d = -1.0
         step = 91.0
-        monotonic: list[tuple[float, list[str]]] = []
-        for depart, chain in pending:
+        monotonic: list[tuple[float, list[str], str | None, float | None]] = []
+        for depart, chain, bus_stop_id, wait_s in pending:
             d = float(depart)
             if d <= last_d:
                 d = last_d + step
-            monotonic.append((d, chain))
+            monotonic.append((d, chain, bus_stop_id, wait_s))
             last_d = d
         pending = monotonic
 
-        for idx, (depart, chain) in enumerate(pending):
+        n_board_emitted = 0
+        for idx, (depart, chain, bus_stop_id, wait_s) in enumerate(pending):
             d_str = f"{depart:.2f}".rstrip("0").rstrip(".")
             pid = _sanitize_xml_id(f"dp_person_{idx}_{run_seed}")
             person_el = ET.SubElement(root_el, "person", {"id": pid, "depart": d_str})
             ET.SubElement(person_el, "walk", {"edges": " ".join(chain)})
+            if bus_stop_id and wait_s is not None:
+                ET.SubElement(
+                    person_el,
+                    "stop",
+                    {
+                        "busStop": bus_stop_id,
+                        "duration": f"{wait_s:.2f}".rstrip("0").rstrip("."),
+                    },
+                )
+                n_board_emitted += 1
 
         emitted = len(pending)
 
@@ -1597,7 +1718,11 @@ class DemandParser:
             root_el,
             encoding="unicode",
         )
-        return xml_str, {"persons": emitted}
+        return xml_str, {
+            "persons": emitted,
+            "persons_boarding": n_board_emitted,
+            "persons_walk_only": emitted - n_board_emitted,
+        }
 
 
 def _cli() -> int:

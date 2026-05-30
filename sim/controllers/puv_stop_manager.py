@@ -96,6 +96,12 @@ class PuvStopManager:
         self._last_busstop_departure: dict[str, float] = {}
         self._stop_event_log: list[dict[str, Any]] = []
         self._vehicle_midblock_stop_count: dict[str, int] = {}
+        self._vehicles_at_bus_stop: set[str] = set()
+        # After a failed setStop, suppress retries for this vehicle (avoids TraCI stderr spam).
+        self._stop_retry_after: dict[str, float] = {}
+        self._stop_retry_cooldown_s: float = float(
+            self._cfg.get("stop_retry_cooldown_seconds", 45.0)
+        )
 
     @staticmethod
     def _vclass_may_use_lane(
@@ -160,6 +166,36 @@ class PuvStopManager:
 
         return new_events
 
+    def observe_bus_stop_departures(self, sim_time: float) -> None:
+        """
+        Detect vehicles leaving an official ``busStop`` stop and reset stochastic cooldown.
+
+        Call once per simulation step after ``simulationStep`` (alongside ``step``).
+        """
+        try:
+            vehicle_ids = list(self._traci.vehicle.getIDList())
+        except Exception as e:
+            logger.debug("TraCI vehicle.getIDList (bus-stop observe): %s", e)
+            return
+
+        currently_at_bus: set[str] = set()
+        for vid in vehicle_ids:
+            try:
+                stops = self._traci.vehicle.getStops(vid)
+            except Exception:
+                continue
+            if not stops:
+                continue
+            for st in stops:
+                bus_id = getattr(st, "busStop", "") or ""
+                if bus_id and bool(getattr(st, "stopped", False)):
+                    currently_at_bus.add(str(vid))
+                    break
+
+        for vid in self._vehicles_at_bus_stop - currently_at_bus:
+            self.on_vehicle_depart_busstop(vid, sim_time)
+        self._vehicles_at_bus_stop = currently_at_bus
+
     def _try_stochastic_stop_for_vehicle(
         self,
         vid: str,
@@ -177,6 +213,10 @@ class PuvStopManager:
         if vtype in _PUV_BUS_EXCLUSION or vtype in self._excluded:
             return None
         if vtype not in self._eligible:
+            return None
+
+        retry_after = self._stop_retry_after.get(vid)
+        if retry_after is not None and sim_time < retry_after:
             return None
 
         try:
@@ -208,6 +248,7 @@ class PuvStopManager:
 
         try:
             lane_id = str(self._traci.vehicle.getLaneID(vid))
+            lane_index = int(self._traci.vehicle.getLaneIndex(vid))
             lane_pos = float(self._traci.vehicle.getLanePosition(vid))
             lane_len = float(self._traci.lane.getLength(lane_id))
         except Exception as e:
@@ -267,13 +308,22 @@ class PuvStopManager:
                 vid,
                 road_id,
                 stop_pos,
-                0,
+                lane_index,
                 duration,
             )
         except Exception as e:
-            logger.debug("TraCI vehicle.setStop(%r, edge=%r, pos=%s): %s", vid, road_id, stop_pos, e)
+            logger.debug(
+                "TraCI vehicle.setStop(%r, edge=%r, laneIndex=%s, pos=%s): %s",
+                vid,
+                road_id,
+                lane_index,
+                stop_pos,
+                e,
+            )
+            self._stop_retry_after[vid] = sim_time + self._stop_retry_cooldown_s
             return None
 
+        self._stop_retry_after.pop(vid, None)
         self._last_stop_position[vid] = (road_id, stop_pos)
         self._vehicle_midblock_stop_count[vid] = self._vehicle_midblock_stop_count.get(vid, 0) + 1
 

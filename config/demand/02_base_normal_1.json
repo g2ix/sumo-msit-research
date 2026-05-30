@@ -184,5 +184,12 @@
     "persons_total": 1800,
     "depart_distribution": "stratified",
     "depart_jitter_fraction": 0.15
+  },
+  "pedestrians_template": {
+    "persons_total": 1800,
+    "depart_distribution": "stratified",
+    "depart_jitter_fraction": 0.15,
+    "boarding_enabled": true,
+    "boarding_fraction": 0.5
   }
 }

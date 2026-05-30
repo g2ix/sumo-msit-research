@@ -1,6 +1,6 @@
 {
   "_notes": "PuvStopManager — mid-block unofficial PUV stops via TraCI. Many SUMO lanes allow driving but reject arbitrary setStop (SUMO prints Error to stderr). Set enabled=true only if your network/lanes allow ad-hoc stops for the PUV vClass, or use official busStop-based stops instead.",
-  "enabled": false,
+  "enabled": true,
   "mechanism": "traci_insert_stop",
   "min_stop_ahead_m": 8.0,
   "check_interval_steps": 10,

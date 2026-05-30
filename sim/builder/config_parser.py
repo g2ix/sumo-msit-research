@@ -505,6 +505,13 @@ class ConfigParser:
     def get_stochastic_stop_config(self) -> dict[str, Any]:
         return dict(self._ensure_stochastic())
 
+    def get_bus_stop_boarding_config(self) -> dict[str, Any]:
+        """``person_demand.bus_stop_boarding`` from corridor_config (empty if absent)."""
+        pd = self._ensure_loaded().person_demand
+        raw = pd.model_dump() if hasattr(pd, "model_dump") else {}
+        bsb = raw.get("bus_stop_boarding")
+        return dict(bsb) if isinstance(bsb, dict) else {}
+
     def get_current_band(self, sim_time: float) -> str:
         for band_id in ORDERED_BAND_IDS:
             tb = self.get_time_band(band_id)

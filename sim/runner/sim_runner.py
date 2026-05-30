@@ -514,6 +514,7 @@ class SimRunner:
                 time.sleep(2.0)
 
             controller: BaseController | None = None
+            puv_stop_manager: PuvStopManager | None = None
             try:
                 if self._algorithm == "fixed":
                     controller = FixedTimeController(traci, config_parser)
@@ -601,6 +602,7 @@ class SimRunner:
 
                     if puv_stop_manager is not None:
                         try:
+                            puv_stop_manager.observe_bus_stop_departures(sim_time)
                             puv_stop_manager.step(sim_time, current_band)
                         except Exception as e:
                             logger.warning("PuvStopManager.step at t=%s: %s", sim_time, e)
@@ -654,6 +656,10 @@ class SimRunner:
                         time.sleep(gui_step_sleep if gui_step_sleep is not None else 0.02)
 
                 summary["completed"] = summary.get("traci_fatal") is not True
+                if puv_stop_manager is not None:
+                    summary["stochastic_puv_stop_events"] = len(
+                        puv_stop_manager.get_stop_log(),
+                    )
             finally:
                 if controller is not None:
                     try:

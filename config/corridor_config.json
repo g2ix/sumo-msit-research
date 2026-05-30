@@ -2511,6 +2511,13 @@
       "pedestrian_phase_managed_by": "all_controllers",
       "notes": "All three algorithms include pedestrian phase in signal cycle. Walking areas w0-w2 may jam at high demand. Monitor via traci.junction.getWaitingTime."
     },
+    "bus_stop_boarding": {
+      "_notes": "When enabled, a share of layer-4 persons walk to a PUV busStop and wait; SUMO boards them when a stopping PUV has free personCapacity. Override per demand JSON via pedestrians.boarding_enabled / boarding_fraction.",
+      "enabled": true,
+      "boarding_fraction": 1.0,
+      "wait_duration_seconds": [45, 180],
+      "eligible_stop_ids": null
+    },
     "person_sources": {
       "macro_zones": [
         "talamban",
