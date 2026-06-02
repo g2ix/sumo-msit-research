@@ -522,21 +522,6 @@ def _get_taz_micro_split(cp: ConfigParser) -> tuple[float, float]:
         return (0.526, 0.474)
 
 
-def _total_puv_frequency_band(cp: ConfigParser, band_id: str) -> float:
-    total = 0.0
-    for rid in cp.get_active_puv_route_ids():
-        pr = cp.get_puv_route(rid)
-        row = pr.frequency_per_hour.get(band_id, {})
-        if not isinstance(row, dict):
-            continue
-        for _vt, n in row.items():
-            try:
-                total += float(n or 0)
-            except (TypeError, ValueError):
-                continue
-    return total
-
-
 def _collect_puv_boarding_stop_ids(cp: ConfigParser) -> list[str]:
     """Bus stops used on active PUV routes (plus school boarding stops)."""
     ids: set[str] = set()
@@ -586,6 +571,85 @@ def _bus_stop_boarding_settings(
     else:
         stop_ids = _collect_puv_boarding_stop_ids(cp)
     return enabled, frac, wait_range, stop_ids
+
+
+def _spread_person_departs(
+    n_persons: int,
+    flow_begin: float,
+    flow_end: float,
+    rng: np.random.Generator,
+    jitter_frac: float,
+    *,
+    min_gap_sec: float = 0.01,
+) -> list[float]:
+    """
+    Evenly spread person depart times across ``[flow_begin, flow_end]``, strictly increasing.
+
+    Uses one slot per person (~``window / n`` seconds apart). Collisions after jitter are
+    resolved with ``min_gap_sec`` (typically 0.01 s), not large fixed steps that would push
+    most actors past ``flow_end``.
+    """
+    n = int(n_persons)
+    if n <= 0:
+        return []
+    lo = float(flow_begin)
+    hi = float(flow_end)
+    window = hi - lo
+    if window <= 0:
+        return [lo] * n
+
+    slot = window / n
+    jit_half = max(0.0, float(jitter_frac) * slot / 2.0)
+    departs: list[float] = []
+    for i in range(n):
+        center = lo + (i + 0.5) * slot
+        if jit_half > 0:
+            center += float(rng.uniform(-jit_half, jit_half))
+        departs.append(float(np.clip(center, lo, hi)))
+
+    departs.sort()
+    gap = min(max(min_gap_sec, 1e-3), window / max(n, 1))
+    for i in range(1, n):
+        if departs[i] <= departs[i - 1]:
+            departs[i] = min(hi, departs[i - 1] + gap)
+
+    overflow = departs[-1] - hi
+    if overflow > 0 and n > 1 and departs[-1] > departs[0]:
+        span = departs[-1] - departs[0]
+        usable = max(window - gap, gap)
+        scale = usable / span if span > 0 else 1.0
+        departs = [lo + (d - departs[0]) * scale for d in departs]
+        for i in range(1, n):
+            if departs[i] <= departs[i - 1]:
+                departs[i] = min(hi, departs[i - 1] + gap)
+
+    return departs
+
+
+def _enforce_increasing_person_departs(
+    pending: list[tuple[float, list[str], str | None, float | None]],
+    flow_end: float,
+    *,
+    min_gap_sec: float = 0.01,
+) -> list[tuple[float, list[str], str | None, float | None]]:
+    """Final pass: strictly increasing departs with a small gap, clamped to ``flow_end``."""
+    if not pending:
+        return pending
+    hi = float(flow_end)
+    gap = max(min_gap_sec, 1e-3)
+    out: list[tuple[float, list[str], str | None, float | None]] = []
+    last = -1.0
+    for depart, chain, bus_stop_id, wait_s in pending:
+        d = float(depart)
+        if d <= last:
+            d = last + gap
+        if d > hi:
+            d = hi
+        if out and d <= last:
+            d = min(hi, last + gap)
+        out.append((d, chain, bus_stop_id, wait_s))
+        last = d
+    return out
 
 
 def _stochastic_round_to_int(
@@ -1490,23 +1554,6 @@ class DemandParser:
             },
         )
 
-        # PUV-frequency weights by intersecting bands with [flow_begin, flow_end)
-        band_spans: list[tuple[float, float, float]] = []
-        for bid in ORDERED_BAND_IDS:
-            tb = self._cp.get_time_band(bid)
-            lo = max(float(flow_begin), float(tb.begin))
-            hi = min(float(flow_end), float(tb.end))
-            if hi <= lo:
-                continue
-            w = _total_puv_frequency_band(self._cp, bid) * (hi - lo)
-            if w > 0:
-                band_spans.append((lo, hi, w))
-        wsum = sum(w for _, _, w in band_spans)
-        if wsum <= 0:
-            band_spans = [(float(flow_begin), float(flow_end), 1.0)]
-            wsum = 1.0
-
-        probs = [w / wsum for _, _, w in band_spans]
         school_taz = frozenset({"taz_3", "taz_4", "taz_5"})
         all_taz = [f"taz_{i}" for i in range(17)]
 
@@ -1584,26 +1631,21 @@ class DemandParser:
         # ``persons_total`` is honored whenever at least one valid walk exists.
         _max_random_od_tries = 80
 
-        def sample_depart(i: int, total: int) -> float:
-            bidx = int(rng.choice(np.arange(len(band_spans)), p=np.array(probs)))
-            lo, hi, _w = band_spans[bidx]
-            seg = hi - lo
-            mid = lo + (i + 0.5) / max(total, 1) * (hi - lo) if seg > 0 else lo
-            if seg > 0:
-                jit = rng.uniform(-jitter_frac * seg / 2, jitter_frac * seg / 2)
-            else:
-                jit = 0.0
-            return float(np.clip(mid + jit, float(flow_begin), float(flow_end)))
+        person_departs = _spread_person_departs(
+            n_persons,
+            float(flow_begin),
+            float(flow_end),
+            rng,
+            jitter_frac,
+        )
 
-        # SUMO expects route-file actors in non-decreasing depart time; otherwise it
-        # warns and skips persons. Build then sort before appending to XML.
         pending_walk: list[tuple[float, list[str]]] = []
         pending_board: list[tuple[float, list[str], str, float]] = []
 
         for i in range(n_boarding):
             if not boarding_stop_ids:
                 break
-            depart = sample_depart(i, max(n_boarding, 1))
+            depart = person_departs[i] if i < len(person_departs) else float(flow_begin)
             got_board: tuple[float, list[str], str, float] | None = None
             for _ in range(_max_random_od_tries):
                 origin = str(rng.choice(all_taz))
@@ -1644,7 +1686,8 @@ class DemandParser:
                 )
 
         for i in range(n_walk):
-            depart = sample_depart(i, max(n_walk, 1))
+            idx = n_boarding + i
+            depart = person_departs[idx] if idx < len(person_departs) else float(flow_end)
 
             got: tuple[float, list[str]] | None = None
             for _ in range(_max_random_od_tries):
@@ -1680,19 +1723,7 @@ class DemandParser:
             (d, chain, stop_id, wait_s) for d, chain, stop_id, wait_s in pending_board
         ]
         pending.sort(key=lambda t: (t[0], t[1][0] if t[1] else ""))
-        # Strictly increasing *file* departs. If ``random-depart-offset`` > 0 in sumocfg,
-        # SUMO adds uniform [0, offset] per person; keep planned departs > offset apart or
-        # use offset 0 (SumoCfgBuilder default) to avoid parser warnings with mixed actors.
-        last_d = -1.0
-        step = 91.0
-        monotonic: list[tuple[float, list[str], str | None, float | None]] = []
-        for depart, chain, bus_stop_id, wait_s in pending:
-            d = float(depart)
-            if d <= last_d:
-                d = last_d + step
-            monotonic.append((d, chain, bus_stop_id, wait_s))
-            last_d = d
-        pending = monotonic
+        pending = _enforce_increasing_person_departs(pending, float(flow_end))
 
         n_board_emitted = 0
         for idx, (depart, chain, bus_stop_id, wait_s) in enumerate(pending):

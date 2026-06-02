@@ -225,17 +225,60 @@ class PrivateCorridorRoute(BaseModel):
         return self
 
 
+class GapOutDetectorGroup(BaseModel):
+    """E2 ids for opposing approach bundles at one TLS (E1 via e2→e1 prefix)."""
+
+    model_config = ConfigDict(extra="allow")
+
+    group_a_e2: list[str] = Field(default_factory=list)
+    group_b_e2: list[str] = Field(default_factory=list)
+
+
+class ActuatedTlsOverrides(BaseModel):
+    """Per-TLS actuated tuning (optional; defaults match global controller_config)."""
+
+    model_config = ConfigDict(extra="allow")
+
+    max_green: float | None = None
+    min_green: float | None = None
+    per_group_gap_out: bool = False
+    queue_priority_mode: str = Field(
+        default="legacy_4phase",
+        description=(
+            "legacy_4phase: NS/EW skip on 4-phase TLS; "
+            "gate2_main_b: USC Gate 2 main-road B priority; "
+            "off: disable queue-priority phase skips."
+        ),
+    )
+
+
+class TlsDetectorGroup(BaseModel):
+    """Detector roles for one study TLS (see docs/ACTUATED_FIXED_BASELINE_SPEC.md)."""
+
+    model_config = ConfigDict(extra="allow")
+
+    label: str = ""
+    gap_out: GapOutDetectorGroup = Field(default_factory=GapOutDetectorGroup)
+    actuated: ActuatedTlsOverrides = Field(default_factory=ActuatedTlsOverrides)
+    kpi_only_e1: list[str] = Field(default_factory=list)
+    kpi_only: list[str] = Field(default_factory=list)
+    kpi_upstream: list[str] = Field(default_factory=list)
+    campus_entry: list[str] = Field(default_factory=list)
+    overflow_reroute: list[str] = Field(default_factory=list)
+
+
 class SignalControlConfig(BaseModel):
-    """TLS / junction ids for adaptive control (algorithms 2 and 3)."""
+    """TLS / junction ids and detector grouping for algorithms 1–3."""
 
     model_config = ConfigDict(extra="allow")
 
     adaptive_tls_junction_ids: list[str] = Field(
         default_factory=list,
-        description=(
-            "Traffic-light ids to union into ActuatedGapOut / future PPO. "
-            "Algorithm 1 excludes these except bottleneck_junction.id."
-        ),
+        description="Traffic-light ids for ActuatedGapOut / future PPO union discovery.",
+    )
+    detector_groups: dict[str, TlsDetectorGroup] = Field(
+        default_factory=dict,
+        description="Study TLS ids → gap-out and KPI detector roles (authoritative for alg. 1/2).",
     )
 
 
@@ -486,21 +529,26 @@ class ConfigParser:
         """Reserved for PPO (algorithm 3); currently identical to get_adaptive_tls_junction_ids()."""
         return list(self.get_adaptive_tls_junction_ids())
 
+    def get_detector_groups(self) -> dict[str, TlsDetectorGroup]:
+        """Study TLS → detector roles from signal_control.detector_groups."""
+        sc = self._ensure_loaded().signal_control
+        if sc is None or not sc.detector_groups:
+            raise ValueError(
+                "corridor_config.json signal_control.detector_groups is missing or empty.",
+            )
+        return dict(sc.detector_groups)
+
+    def get_study_tls_junction_ids(self) -> list[str]:
+        """Sorted TLS ids for the four-junction fixed/actuated baseline comparison."""
+        return sorted(self.get_detector_groups().keys())
+
     def get_fixed_time_tls_exclusions(self) -> list[str]:
         """
-        Algorithm 1 must not run fixed programs on these TLS ids.
+        Legacy: Algorithm 1 no longer excludes adaptive TLS (net-only timing on all study TLS).
 
-        Excludes every adaptive id except the pedestrian bottleneck (always baseline-managed).
+        Returns an empty list; kept for callers that still invoke this accessor.
         """
-        root = self._ensure_loaded()
-        adaptive = set(self.get_adaptive_tls_junction_ids())
-        if not adaptive:
-            return []
-        try:
-            bj_id = str(root.person_demand.bottleneck_junction["id"])
-        except Exception:
-            bj_id = ""
-        return sorted(adaptive - {bj_id})
+        return []
 
     def get_stochastic_stop_config(self) -> dict[str, Any]:
         return dict(self._ensure_stochastic())

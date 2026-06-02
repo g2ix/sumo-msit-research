@@ -11,36 +11,20 @@ from typing import Any
 import traci.constants as tc_const
 
 from sim.algorithms.base_controller import BaseController, ControllerResult
-from sim.algorithms.tls_constants import TLS_IDS_USE_NET_PROGRAM
-from sim.builder.config_parser import ConfigParser, TrafficControl
+from sim.builder.config_parser import ConfigParser, TrafficControl, TlsDetectorGroup
 
 logger = logging.getLogger(__name__)
-
-# Aggregate E2 ids only (no per-vtype splits) per monitored area.
-MONITORED_E2_BY_AREA: dict[str, list[str]] = {
-    "usc_gate": [
-        "e2_usc_1_a_left",
-        "e2_usc_1_a_right",
-        "e2_usc_1_d_left",
-        "e2_usc_1_d_right",
-    ],
-    "cabangcalan": [
-        "e2_cab_a_left",
-        "e2_cab_a_right",
-        "e2_cab_b_left",
-        "e2_cab_b_right",
-    ],
-    "talamban_entry": [
-        "e2_cab_c_left",
-        "e2_cab_c_right",
-    ],
-}
 
 # E2 induction-loop id for campus entry counting (taz_4 arrivals proxy).
 CAMPUS_ENTRY_E1 = "e1_usc_1_e"
 
 # SUMO link-state chars that grant vehicle right-of-way (see SUMO signal docs).
 _VEHICLE_GREEN_CHARS = frozenset("gGsSuU")
+
+# Queue-priority modes (see ActuatedTlsOverrides.queue_priority_mode in corridor_config).
+QUEUE_PRIORITY_LEGACY = "legacy_4phase"
+QUEUE_PRIORITY_GATE2_MAIN_B = "gate2_main_b"
+QUEUE_PRIORITY_OFF = "off"
 
 
 def _e2_to_e1(det_id: str) -> str:
@@ -81,9 +65,16 @@ class _SiteRuntime:
     last_gap_eval_time: float = -1.0
     gap_out_enabled: bool = True
     num_phases: int = 4
+    min_green: float = 10.0
+    max_green: float = 60.0
+    per_group_gap_out: bool = False
+    queue_priority_mode: str = QUEUE_PRIORITY_LEGACY
     green_phase_indices: frozenset[int] = field(default_factory=frozenset)
     gap_e2_by_phase: dict[int, list[str]] = field(default_factory=dict)
     gap_e1_by_phase: dict[int, list[str]] = field(default_factory=dict)
+    gap_e2_by_phase_group: dict[int, dict[int, list[str]]] = field(default_factory=dict)
+    gap_e1_by_phase_group: dict[int, dict[int, list[str]]] = field(default_factory=dict)
+    gap_empty_since_by_group: dict[int, float | None] = field(default_factory=dict)
 
 
 @dataclass
@@ -97,8 +88,8 @@ class ActuatedGapOutController(BaseController):
     """
     Gap-out actuation on aggregate E2 + E1 detectors, plus scheduled TraCI corridor rules.
 
-    Monitored TLS are discovered from ``detector.add.xml`` lanes for the fixed aggregate E2 sets.
-    Per-vtype E2 detectors are never used for gap-out.
+    Monitored TLS and gap-out groups come from ``signal_control.detector_groups`` in
+    corridor_config.json. Per-vtype E2 detectors are never used for gap-out.
 
     Gap-out uses E2/E1 on lanes that actually have green in the current signal phase
     (not a fixed phase-index → approach-group mapping).
@@ -128,6 +119,10 @@ class ActuatedGapOutController(BaseController):
         self._amber_duration = float(cfg.get("amber_duration", 5.0))
         self._overflow_threshold = int(cfg.get("overflow_threshold", 3))
         self._overflow_check_interval = float(cfg.get("overflow_check_interval", 30.0))
+        self._corridor_overflow_halting = int(cfg.get("corridor_overflow_halting", 8))
+        self._corridor_overflow_check_interval = float(
+            cfg.get("corridor_overflow_check_interval", 30.0),
+        )
 
         self._extra_junction_filter = set(self.get_junction_ids())
         self._sites: dict[str, _SiteRuntime] = {}
@@ -135,6 +130,9 @@ class ActuatedGapOutController(BaseController):
         self._junction_e1_lists: dict[str, list[str]] = {}
         self._junction_e2_lists: dict[str, list[str]] = {}
         self._last_interval_vehicle_sum: dict[str, int] = {}
+        self._overflow_e2_ids: list[str] = []
+        self._overflow_e2_lanes: set[str] = set()
+        self._last_corridor_overflow_check: float = -1.0
 
         self._scheduled: list[_ScheduledEvent] = []
         self._lane_snapshots: dict[str, tuple[list[str], list[str]]] = {}
@@ -153,7 +151,7 @@ class ActuatedGapOutController(BaseController):
 
     def on_start(self) -> None:
         try:
-            explicit_tls, detector_lanes, det_kind = self._parse_detector_add_xml(self._detector_add_path)
+            _, detector_lanes, det_kind = self._parse_detector_add_xml(self._detector_add_path)
             self._detector_lane_map = detector_lanes
         except Exception as e:
             raise RuntimeError(
@@ -162,13 +160,9 @@ class ActuatedGapOutController(BaseController):
 
         root = self._config_parser.load()
         try:
-            bj = root.person_demand.bottleneck_junction
-            bottleneck_tls = str(bj["id"])
-        except Exception as e:
-            raise RuntimeError(
-                "Failed to read person_demand.bottleneck_junction.id from corridor_config: "
-                f"{e}",
-            ) from e
+            detector_groups = self._config_parser.get_detector_groups()
+        except ValueError as e:
+            raise RuntimeError(f"ActuatedGapOutController.on_start: {e}") from e
 
         # School / bus-stop windows from config (authoritative).
         try:
@@ -181,41 +175,20 @@ class ActuatedGapOutController(BaseController):
         if bs8 is not None and bs8.overflow_threshold is not None:
             self._overflow_threshold = int(bs8.overflow_threshold)
 
-        area_tls: dict[str, str] = {}
-        for area, e2_list in MONITORED_E2_BY_AREA.items():
-            lanes: set[str] = set()
-            for e2 in e2_list:
-                lanes |= set(detector_lanes.get(e2, set()))
-            if not lanes:
-                logger.warning("No lanes in detector map for area=%s; skipping TLS resolve", area)
-                continue
-            tls_id = self._resolve_tls_for_lanes(lanes)
-            if tls_id is None:
-                logger.warning("No TLS covers all lanes for area=%s lanes=%s", area, sorted(lanes))
-                continue
-            area_tls[area] = tls_id
-
-        tls_to_areas: dict[str, list[str]] = {}
-        for area, tls_id in area_tls.items():
-            tls_to_areas.setdefault(tls_id, []).append(area)
-
-        monitored_tls = set(tls_to_areas.keys())
-        monitored_tls |= explicit_tls & set(self._traci.trafficlight.getIDList())
-        monitored_tls.add(bottleneck_tls)
-        monitored_tls |= self._extra_junction_filter
         all_tls = set(self._traci.trafficlight.getIDList())
-        monitored = monitored_tls & all_tls
-        unknown = monitored_tls - all_tls
-        if unknown:
+        study_ids = sorted(detector_groups.keys())
+        monitored = sorted((set(study_ids) | self._extra_junction_filter) & all_tls)
+        missing = (set(study_ids) | self._extra_junction_filter) - all_tls
+        if missing:
             logger.warning(
                 "Skipping TLS ids not present in the loaded network: %s",
-                sorted(unknown),
+                sorted(missing),
             )
 
         self._junction_ids.clear()
-        self._junction_ids.extend(sorted(monitored))
+        self._junction_ids.extend(monitored)
         if not self._junction_ids:
-            raise RuntimeError("ActuatedGapOutController.on_start: no TLS after discovery.")
+            raise RuntimeError("ActuatedGapOutController.on_start: no study TLS in network.")
 
         self._junction_e1_lists = {j: [] for j in self._junction_ids}
         self._junction_e2_lists = {j: [] for j in self._junction_ids}
@@ -245,91 +218,62 @@ class ActuatedGapOutController(BaseController):
                     else:
                         self._junction_e2_lists[jid].append(det_id)
 
-        self._sites.clear()
-        for tls_id, areas in sorted(tls_to_areas.items(), key=lambda x: x[0]):
-            g_a_e2: list[str] = []
-            g_b_e2: list[str] = []
-            for a in areas:
-                e2s = MONITORED_E2_BY_AREA[a]
-                half = len(e2s) // 2
-                if half == 0:
-                    g_a_e2.extend(e2s[:1])
-                    g_b_e2.extend(e2s[1:])
-                else:
-                    g_a_e2.extend(e2s[:half])
-                    g_b_e2.extend(e2s[half:])
-            g_a = _ApproachGroup(
-                e2_ids=g_a_e2,
-                e1_ids=[_e2_to_e1(x) for x in g_a_e2],
-            )
-            g_b = _ApproachGroup(
-                e2_ids=g_b_e2,
-                e1_ids=[_e2_to_e1(x) for x in g_b_e2],
-            )
-            try:
-                ph = int(self._traci.trafficlight.getPhase(tls_id))
-            except Exception as e:
-                raise RuntimeError(f"trafficlight.getPhase failed for {tls_id!r}: {e}") from e
-            use_net = tls_id in TLS_IDS_USE_NET_PROGRAM
-            self._sites[tls_id] = _SiteRuntime(
-                tls_id=tls_id,
-                area_keys=areas,
-                group_a=g_a,
-                group_b=g_b,
-                prev_phase=ph,
-                phase_enter_sim_time=0.0,
-                gap_out_enabled=not use_net,
-            )
-            if not use_net:
-                self._install_actuated_program(tls_id)
+        self._overflow_e2_ids.clear()
+        self._overflow_e2_lanes.clear()
+        for group in detector_groups.values():
+            for det_id in group.overflow_reroute:
+                if det_id.startswith("e2_"):
+                    self._overflow_e2_ids.append(det_id)
+                    self._overflow_e2_lanes |= detector_lanes.get(det_id, set())
+        self._overflow_e2_ids = list(dict.fromkeys(self._overflow_e2_ids))
 
         try:
             t0 = float(self._traci.simulation.getTime())
         except Exception:
             t0 = 0.0
-        for site in self._sites.values():
-            try:
-                ph = int(self._traci.trafficlight.getPhase(site.tls_id))
-            except Exception as e:
-                raise RuntimeError(
-                    f"trafficlight.getPhase failed for {site.tls_id!r}: {e}",
-                ) from e
-            site.prev_phase = ph
-            site.phase_enter_sim_time = t0
 
-        for site in self._sites.values():
-            if site.gap_out_enabled:
-                self._build_phase_gap_detector_maps(site)
-
-        # TLS in the adaptive list (or bottleneck) but not covered by MONITORED_E2_BY_AREA: still
-        # install the 4-phase actuated program; skip detector gap-out until E2 grouping exists.
-        for jid in self._junction_ids:
-            if jid in self._sites:
+        self._sites.clear()
+        for tls_id in self._junction_ids:
+            group_cfg = detector_groups.get(tls_id)
+            if group_cfg is None:
+                logger.warning(
+                    "No detector_groups entry for tls=%r; skipping gap-out site",
+                    tls_id,
+                )
                 continue
-            use_net = jid in TLS_IDS_USE_NET_PROGRAM
-            if not use_net:
-                try:
-                    self._install_actuated_program(jid)
-                except RuntimeError as e:
-                    # Some TLS programs in the net may have fewer than 4 phases (e.g., 3-phase
-                    # static programs). Gap-out requires the 4-phase template; skip instead of
-                    # failing the whole run.
-                    logger.warning("Skipping actuated template install for tls=%r: %s", jid, e)
+            g_a, g_b = self._approach_groups_from_config(group_cfg)
             try:
-                ph = int(self._traci.trafficlight.getPhase(jid))
+                ph = int(self._traci.trafficlight.getPhase(tls_id))
             except Exception as e:
-                raise RuntimeError(f"trafficlight.getPhase failed for {jid!r}: {e}") from e
-            empty_a = _ApproachGroup([], [])
-            empty_b = _ApproachGroup([], [])
-            self._sites[jid] = _SiteRuntime(
-                tls_id=jid,
-                area_keys=[],
-                group_a=empty_a,
-                group_b=empty_b,
+                raise RuntimeError(f"trafficlight.getPhase failed for {tls_id!r}: {e}") from e
+            actuated = group_cfg.actuated
+            site_min = (
+                float(actuated.min_green)
+                if actuated.min_green is not None
+                else self._min_green
+            )
+            site_max = (
+                float(actuated.max_green)
+                if actuated.max_green is not None
+                else self._max_green
+            )
+            self._install_actuated_program(tls_id, min_green=site_min, max_green=site_max)
+            self._sites[tls_id] = _SiteRuntime(
+                tls_id=tls_id,
+                area_keys=[group_cfg.label or tls_id],
+                group_a=g_a,
+                group_b=g_b,
                 prev_phase=ph,
                 phase_enter_sim_time=t0,
-                gap_out_enabled=False,
+                gap_out_enabled=True,
+                min_green=site_min,
+                max_green=site_max,
+                per_group_gap_out=bool(actuated.per_group_gap_out),
+                queue_priority_mode=str(actuated.queue_priority_mode or QUEUE_PRIORITY_LEGACY),
             )
+
+        for site in self._sites.values():
+            self._build_phase_gap_detector_maps(site)
 
         self._build_schedules()
         self._snapshot_traffic_control_lanes()
@@ -338,18 +282,24 @@ class ActuatedGapOutController(BaseController):
         self._e1_campus_prev_interval = None
         self._campus_entry_count = 0
         self._campus_balance_logged = False
+        self._last_corridor_overflow_check = -1.0
 
         self._stats.update(
             {
                 "monitored_junctions": list(self._junction_ids),
                 "actuated_sites": list(self._sites.keys()),
+                "gap_out_enabled_sites": [
+                    s.tls_id for s in self._sites.values() if s.gap_out_enabled
+                ],
                 "max_gap": self._max_gap,
                 "queue_threshold": self._queue_threshold,
                 "min_green": self._min_green,
                 "max_green": self._max_green,
                 "check_interval": self._check_interval,
+                "corridor_overflow_halting": self._corridor_overflow_halting,
                 "phase_changes": 0,
                 "gap_outs": 0,
+                "corridor_reroutes": 0,
             },
         )
 
@@ -364,6 +314,7 @@ class ActuatedGapOutController(BaseController):
             self._run_gap_out_and_priority(sim_time)
         self._maybe_count_campus_entries(sim_time)
         self._maybe_bus_overflow(sim_time)
+        self._maybe_corridor_overflow_reroute(sim_time)
 
         results: list[ControllerResult] = []
         for jid in self._junction_ids:
@@ -384,89 +335,27 @@ class ActuatedGapOutController(BaseController):
             phase_changed = site is not None and phase != site.prev_phase
             if phase_changed:
                 prev = site.prev_phase
-                new_phase = phase
-                if jid in TLS_IDS_USE_NET_PROGRAM:
-                    phase = new_phase
-                    logger.info(
-                        "REASON=PHASE_CHANGE sim_time=%s junction_id=%s prev_phase=%s new_phase=%s",
-                        sim_time,
-                        jid,
-                        prev,
-                        phase,
-                    )
-                    site.prev_phase = phase
-                    site.phase_enter_sim_time = sim_time
-                    site.gap_empty_since = None
-                    self._stats["phase_changes"] = int(self._stats.get("phase_changes", 0)) + 1
-                    try:
-                        phase = int(self._traci.trafficlight.getPhase(jid))
-                        phase_duration = float(self._traci.trafficlight.getPhaseDuration(jid))
-                    except Exception as e:
-                        raise RuntimeError(
-                            f"trafficlight phase re-read failed for junction_id={jid!r}: {e}",
-                        ) from e
-                else:
-                    # Queue-priority "skip-to-other-green" is only valid for the legacy 4-phase
-                    # actuated template (0 green, 1 amber, 2 green, 3 amber). On multi-phase
-                    # network programs (e.g., 7-phase at 1087778564), forcing setPhase(0/2)
-                    # can skip protected turns and scramble the intended sequence.
-                    if site.num_phases == 4:
-                        if prev == 3 and new_phase == 0 and site.priority_group == 1:
-                            try:
-                                self._traci.trafficlight.setPhase(jid, 2)
-                                new_phase = 2
-                            except Exception as e:
-                                logger.warning(
-                                    "REASON=QUEUE_PRIORITY_APPLY_FAIL junction_id=%r err=%s",
-                                    jid,
-                                    e,
-                                )
-                            else:
-                                logger.info(
-                                    "REASON=QUEUE_PRIORITY_APPLY junction_id=%s "
-                                    "skipped_NS_green served_EW_first",
-                                    jid,
-                                )
-                                site.priority_group = None
-                        elif prev == 1 and new_phase == 2 and site.priority_group == 0:
-                            try:
-                                self._traci.trafficlight.setPhase(jid, 0)
-                                new_phase = 0
-                            except Exception as e:
-                                logger.warning(
-                                    "REASON=QUEUE_PRIORITY_APPLY_FAIL junction_id=%r err=%s",
-                                    jid,
-                                    e,
-                                )
-                            else:
-                                logger.info(
-                                    "REASON=QUEUE_PRIORITY_APPLY junction_id=%s "
-                                    "skipped_EW_green served_NS_first",
-                                    jid,
-                                )
-                                site.priority_group = None
-                    else:
-                        # Do not attempt phase jumps on multi-phase programs.
-                        site.priority_group = None
-                    phase = new_phase
-                    logger.info(
-                        "REASON=PHASE_CHANGE sim_time=%s junction_id=%s prev_phase=%s new_phase=%s",
-                        sim_time,
-                        jid,
-                        prev,
-                        phase,
-                    )
-                    site.prev_phase = phase
-                    site.phase_enter_sim_time = sim_time
-                    site.gap_empty_since = None
-                    self._stats["phase_changes"] = int(self._stats.get("phase_changes", 0)) + 1
-                    try:
-                        phase = int(self._traci.trafficlight.getPhase(jid))
-                        phase_duration = float(self._traci.trafficlight.getPhaseDuration(jid))
-                    except Exception as e:
-                        raise RuntimeError(
-                            f"trafficlight phase re-read failed for junction_id={jid!r}: {e}",
-                        ) from e
+                new_phase = self._apply_queue_priority_phase_skip(jid, site, prev, phase)
+                phase = new_phase
+                logger.info(
+                    "REASON=PHASE_CHANGE sim_time=%s junction_id=%s prev_phase=%s new_phase=%s",
+                    sim_time,
+                    jid,
+                    prev,
+                    phase,
+                )
+                site.prev_phase = phase
+                site.phase_enter_sim_time = sim_time
+                site.gap_empty_since = None
+                site.gap_empty_since_by_group.clear()
+                self._stats["phase_changes"] = int(self._stats.get("phase_changes", 0)) + 1
+                try:
+                    phase = int(self._traci.trafficlight.getPhase(jid))
+                    phase_duration = float(self._traci.trafficlight.getPhaseDuration(jid))
+                except Exception as e:
+                    raise RuntimeError(
+                        f"trafficlight phase re-read failed for junction_id={jid!r}: {e}",
+                    ) from e
 
             vpa = self._vehicles_per_approach(jid)
             ql = self._queue_lengths(jid)
@@ -529,8 +418,22 @@ class ActuatedGapOutController(BaseController):
         return queue, present
 
     def _monitor_e2_pool(self, site: _SiteRuntime) -> list[str]:
-        """Aggregate E2 ids from both approach groups (MONITORED_E2_BY_AREA only)."""
+        """Aggregate E2 ids from both approach groups for phase-aware gap-out."""
         return list(dict.fromkeys(site.group_a.e2_ids + site.group_b.e2_ids))
+
+    @staticmethod
+    def _approach_groups_from_config(group_cfg: TlsDetectorGroup) -> tuple[_ApproachGroup, _ApproachGroup]:
+        g_a_e2 = list(group_cfg.gap_out.group_a_e2)
+        g_b_e2 = list(group_cfg.gap_out.group_b_e2)
+        g_a = _ApproachGroup(
+            e2_ids=g_a_e2,
+            e1_ids=[_e2_to_e1(x) for x in g_a_e2],
+        )
+        g_b = _ApproachGroup(
+            e2_ids=g_b_e2,
+            e1_ids=[_e2_to_e1(x) for x in g_b_e2],
+        )
+        return g_a, g_b
 
     def _green_lanes_for_phase_state(self, tls_id: str, state: str) -> set[str]:
         """Incoming lanes with green in this phase (link index aligns with state string)."""
@@ -573,6 +476,8 @@ class ActuatedGapOutController(BaseController):
 
         gap_e2: dict[int, list[str]] = {}
         gap_e1: dict[int, list[str]] = {}
+        gap_e2_group: dict[int, dict[int, list[str]]] = {}
+        gap_e1_group: dict[int, dict[int, list[str]]] = {}
         green_indices: set[int] = set()
 
         for pidx, ph in enumerate(logic.phases):
@@ -580,6 +485,8 @@ class ActuatedGapOutController(BaseController):
             if not _is_green_phase_state(state):
                 gap_e2[pidx] = []
                 gap_e1[pidx] = []
+                gap_e2_group[pidx] = {0: [], 1: []}
+                gap_e1_group[pidx] = {0: [], 1: []}
                 continue
 
             green_indices.add(pidx)
@@ -601,18 +508,41 @@ class ActuatedGapOutController(BaseController):
 
             gap_e2[pidx] = phase_e2
             gap_e1[pidx] = phase_e1
+            gap_e2_group[pidx] = {0: [], 1: []}
+            gap_e1_group[pidx] = {0: [], 1: []}
+            for gidx, group in enumerate((site.group_a, site.group_b)):
+                group_e2 = [
+                    did
+                    for did in group.e2_ids
+                    if self._detector_lane_map.get(did, set()) & green_lanes
+                ]
+                group_e1: list[str] = []
+                group_seen: set[str] = set()
+                for did in group.e1_ids:
+                    if did in group_seen:
+                        continue
+                    if self._detector_lane_map.get(did, set()) & green_lanes:
+                        group_e1.append(did)
+                        group_seen.add(did)
+                gap_e2_group[pidx][gidx] = group_e2
+                gap_e1_group[pidx][gidx] = group_e1
             logger.info(
-                "REASON=GAP_DETECTOR_MAP tls=%s phase=%s green_lanes=%s e2=%s e1=%s",
+                "REASON=GAP_DETECTOR_MAP tls=%s phase=%s green_lanes=%s e2=%s e1=%s "
+                "e2_group_a=%s e2_group_b=%s",
                 site.tls_id,
                 pidx,
                 sorted(green_lanes),
                 phase_e2,
                 phase_e1,
+                gap_e2_group[pidx][0],
+                gap_e2_group[pidx][1],
             )
 
         site.num_phases = len(logic.phases)
         site.gap_e2_by_phase = gap_e2
         site.gap_e1_by_phase = gap_e1
+        site.gap_e2_by_phase_group = gap_e2_group
+        site.gap_e1_by_phase_group = gap_e1_group
         site.green_phase_indices = frozenset(green_indices)
 
     def _presence_and_queue_for_detectors(
@@ -648,6 +578,112 @@ class ActuatedGapOutController(BaseController):
         n = max(site.num_phases, 1)
         nxt = phase + 1
         return 0 if nxt >= n else nxt
+
+    def _active_gap_groups(self, site: _SiteRuntime, phase: int) -> list[int]:
+        """Approach group indices with gap-out detectors mapped to green in this phase."""
+        out: list[int] = []
+        by_group_e2 = site.gap_e2_by_phase_group.get(phase, {})
+        by_group_e1 = site.gap_e1_by_phase_group.get(phase, {})
+        for gidx in (0, 1):
+            if by_group_e2.get(gidx) or by_group_e1.get(gidx):
+                out.append(gidx)
+        return out
+
+    def _group_has_presence(self, site: _SiteRuntime, phase: int, gidx: int) -> bool:
+        e2_ids = site.gap_e2_by_phase_group.get(phase, {}).get(gidx, [])
+        e1_ids = site.gap_e1_by_phase_group.get(phase, {}).get(gidx, [])
+        _, present = self._presence_and_queue_for_detectors(e2_ids, e1_ids)
+        return present
+
+    def _apply_queue_priority_phase_skip(
+        self,
+        jid: str,
+        site: _SiteRuntime,
+        prev: int,
+        new_phase: int,
+    ) -> int:
+        """
+        Optional cycle-boundary phase skip when one approach queue exceeds threshold.
+
+        USC Gate 2 uses gate2_main_b: phase 0 serves both main approaches (A and B);
+        phase 2 serves A only. Never skip phase 0 when B is queued; prefer phase 0 over 2.
+        """
+        mode = site.queue_priority_mode
+        if site.num_phases != 4 or mode == QUEUE_PRIORITY_OFF:
+            site.priority_group = None
+            return new_phase
+
+        q_a, _ = self._group_queue_and_presence(site, 0)
+        q_b, _ = self._group_queue_and_presence(site, 1)
+
+        if mode == QUEUE_PRIORITY_GATE2_MAIN_B:
+            if prev == 1 and new_phase == 2 and (
+                site.priority_group is not None
+                or q_a >= float(self._queue_threshold)
+                or q_b >= float(self._queue_threshold)
+            ):
+                try:
+                    self._traci.trafficlight.setPhase(jid, 0)
+                except Exception as e:
+                    logger.warning(
+                        "REASON=QUEUE_PRIORITY_APPLY_FAIL junction_id=%r err=%s",
+                        jid,
+                        e,
+                    )
+                else:
+                    logger.info(
+                        "REASON=QUEUE_PRIORITY_APPLY junction_id=%s mode=gate2_main_b "
+                        "skipped_phase_2 served_phase_0 queue_a=%s queue_b=%s",
+                        jid,
+                        q_a,
+                        q_b,
+                    )
+                    site.priority_group = None
+                    return 0
+            site.priority_group = None
+            return new_phase
+
+        if mode == QUEUE_PRIORITY_LEGACY:
+            if prev == 3 and new_phase == 0 and site.priority_group == 1:
+                try:
+                    self._traci.trafficlight.setPhase(jid, 2)
+                    new_phase = 2
+                except Exception as e:
+                    logger.warning(
+                        "REASON=QUEUE_PRIORITY_APPLY_FAIL junction_id=%r err=%s",
+                        jid,
+                        e,
+                    )
+                else:
+                    logger.info(
+                        "REASON=QUEUE_PRIORITY_APPLY junction_id=%s "
+                        "skipped_NS_green served_EW_first",
+                        jid,
+                    )
+                    site.priority_group = None
+            elif prev == 1 and new_phase == 2 and site.priority_group == 0:
+                try:
+                    self._traci.trafficlight.setPhase(jid, 0)
+                    new_phase = 0
+                except Exception as e:
+                    logger.warning(
+                        "REASON=QUEUE_PRIORITY_APPLY_FAIL junction_id=%r err=%s",
+                        jid,
+                        e,
+                    )
+                else:
+                    logger.info(
+                        "REASON=QUEUE_PRIORITY_APPLY junction_id=%s "
+                        "skipped_EW_green served_NS_first",
+                        jid,
+                    )
+                    site.priority_group = None
+            else:
+                site.priority_group = None
+            return new_phase
+
+        site.priority_group = None
+        return new_phase
 
     def _run_gap_out_and_priority(self, sim_time: float) -> None:
         for site in self._sites.values():
@@ -686,8 +722,11 @@ class ActuatedGapOutController(BaseController):
             if not gap_e2 and not gap_e1:
                 continue
 
+            min_green = site.min_green
+            max_green = site.max_green
+
             green_t = sim_time - site.phase_enter_sim_time
-            if green_t < self._min_green:
+            if green_t < min_green:
                 logger.debug(
                     "REASON=MIN_GREEN_HOLD tls=%s phase=%s elapsed=%.2f",
                     site.tls_id,
@@ -695,9 +734,10 @@ class ActuatedGapOutController(BaseController):
                     green_t,
                 )
                 site.gap_empty_since = None
+                site.gap_empty_since_by_group.clear()
                 continue
 
-            if green_t >= self._max_green:
+            if green_t >= max_green:
                 next_phase = self._next_phase_after_green(site, phase)
                 try:
                     self._traci.trafficlight.setPhase(site.tls_id, next_phase)
@@ -712,6 +752,47 @@ class ActuatedGapOutController(BaseController):
                     next_phase,
                 )
                 site.gap_empty_since = None
+                site.gap_empty_since_by_group.clear()
+                continue
+
+            if site.per_group_gap_out:
+                active = self._active_gap_groups(site, phase)
+                if not active:
+                    continue
+                any_present = False
+                for gidx in active:
+                    if self._group_has_presence(site, phase, gidx):
+                        site.gap_empty_since_by_group[gidx] = None
+                        any_present = True
+                if any_present:
+                    site.gap_empty_since = None
+                    continue
+                all_gapped = True
+                for gidx in active:
+                    since = site.gap_empty_since_by_group.get(gidx)
+                    if since is None:
+                        site.gap_empty_since_by_group[gidx] = sim_time
+                        all_gapped = False
+                    elif sim_time - since < self._max_gap:
+                        all_gapped = False
+                if not all_gapped:
+                    continue
+                next_phase = self._next_phase_after_green(site, phase)
+                try:
+                    self._traci.trafficlight.setPhase(site.tls_id, next_phase)
+                except Exception as e:
+                    logger.warning("REASON=GAP_OUT_PHASE_FAIL tls=%r err=%s", site.tls_id, e)
+                    continue
+                logger.info(
+                    "REASON=GAP_OUT tls=%s phase=%s mode=per_group empty_for=%.2f -> phase=%s",
+                    site.tls_id,
+                    phase,
+                    self._max_gap,
+                    next_phase,
+                )
+                site.gap_empty_since = None
+                site.gap_empty_since_by_group.clear()
+                self._stats["gap_outs"] = int(self._stats.get("gap_outs", 0)) + 1
                 continue
 
             _, present = self._presence_and_queue_for_detectors(gap_e2, gap_e1)
@@ -801,6 +882,58 @@ class ActuatedGapOutController(BaseController):
                 sim_time,
                 moved,
             )
+
+    def _maybe_corridor_overflow_reroute(self, sim_time: float) -> None:
+        """When e2_usc_3_d corridor storage is full, reroute vehicles on those lanes."""
+        if not self._overflow_e2_ids:
+            return
+        if self._last_corridor_overflow_check < 0:
+            self._last_corridor_overflow_check = sim_time
+        if sim_time - self._last_corridor_overflow_check < self._corridor_overflow_check_interval:
+            return
+        self._last_corridor_overflow_check = sim_time
+
+        max_halting = 0.0
+        for e2 in self._overflow_e2_ids:
+            try:
+                max_halting = max(
+                    max_halting,
+                    float(self._traci.lanearea.getLastStepHaltingNumber(e2)),
+                )
+            except Exception as e:
+                logger.warning("REASON=CORRIDOR_E2_FAIL detector=%r err=%s", e2, e)
+        if max_halting < float(self._corridor_overflow_halting):
+            return
+        try:
+            if self._traci.simulation.getMinExpectedNumber() <= 0:
+                return
+            vids = list(self._traci.vehicle.getIDList())
+        except Exception as e:
+            logger.warning("REASON=CORRIDOR_VEH_LIST_FAIL err=%s", e)
+            return
+        rerouted = 0
+        for vid in vids:
+            try:
+                lane = str(self._traci.vehicle.getLaneID(vid))
+            except Exception:
+                continue
+            if lane not in self._overflow_e2_lanes:
+                continue
+            try:
+                self._traci.vehicle.rerouteTraveltime(str(vid))
+            except Exception as e:
+                logger.warning("REASON=CORRIDOR_REROUTE_FAIL vid=%r err=%s", vid, e)
+                continue
+            rerouted += 1
+        if rerouted:
+            logger.info(
+                "REASON=USC3_CORRIDOR_OVERFLOW sim_time=%s halting=%s rerouted=%s e2=%s",
+                sim_time,
+                max_halting,
+                rerouted,
+                self._overflow_e2_ids,
+            )
+            self._stats["corridor_reroutes"] = int(self._stats.get("corridor_reroutes", 0)) + rerouted
 
     def _redirect_vehicle_stop_to_bs14(self, vid: str) -> bool:
         try:
@@ -1117,7 +1250,13 @@ class ActuatedGapOutController(BaseController):
                 best = tls_id
         return best
 
-    def _install_actuated_program(self, junction_id: str) -> None:
+    def _install_actuated_program(
+        self,
+        junction_id: str,
+        *,
+        min_green: float | None = None,
+        max_green: float | None = None,
+    ) -> None:
         tr = self._traci
         try:
             prog_id = tr.trafficlight.getProgram(junction_id)
@@ -1135,8 +1274,8 @@ class ActuatedGapOutController(BaseController):
                 "need at least 2.",
             )
 
-        min_g = int(max(1, round(self._min_green)))
-        max_g = int(max(min_g, round(self._max_green)))
+        min_g = int(max(1, round(min_green if min_green is not None else self._min_green)))
+        max_g = int(max(min_g, round(max_green if max_green is not None else self._max_green)))
         amber = int(max(1, round(self._amber_duration)))
         new_phases: list[Any] = []
         for op in old_phases:

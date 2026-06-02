@@ -1,4 +1,4 @@
-"""Traffic-light ids with programs defined fully in the network XML (no TraCI template)."""
+"""Traffic-light constants shared by signal controllers."""
 
-# Bottleneck cluster: three main greens (120 s) + short yellows; see tlLogic in map.net.xml / map2.net.xml.
-TLS_IDS_USE_NET_PROGRAM: frozenset[str] = frozenset({"cluster_1111307407_323632095"})
+# Deprecated: all study TLS now use actuated overlay in Algorithm 2; fixed uses net-only.
+TLS_IDS_USE_NET_PROGRAM: frozenset[str] = frozenset()

@@ -1,0 +1,311 @@
+***Starting server on port 8813 ***
+Loading net-file from 'D:\sumo-msit-research\data\generated\../../sumo_assets/map.net.xml' ... done (160ms).
+Loading additional-files from 'D:\sumo-msit-research\data\generated\bus_stop.add.xml' ... done (25ms).
+Loading additional-files from 'D:\sumo-msit-research\data\generated\vss.add.xml' ... done (31ms).
+Loading additional-files from 'D:\sumo-msit-research\data\generated\base_offpeak_2_fixed_100_1780362266938/detector_run.add.xml' ...
+Warning: The given end position (=100) for detector 'e2_cab_a_left' does not lie on the given lane '-32744073_2' with length 50.52 (adjusting to new position 50.52
+Warning: The given end position (=100) for detector 'e2_cab_a_right' does not lie on the given lane '-32744073_1' with length 50.52 (adjusting to new position 50.52
+Warning: The given end position (=100) for detector 'e2_cab_b_left' does not lie on the given lane '-39819194#2_2' with length 60.2 (adjusting to new position 60.2
+Warning: The given end position (=100) for detector 'e2_cab_b_right' does not lie on the given lane '-39819194#2_1' with length 60.2 (adjusting to new position 60.2
+Warning: The given end position (=100) for detector 'e2_cab_c_left' does not lie on the given lane '1472049211#12_2' with length 41.85 (adjusting to new position 41.85
+Warning: The given end position (=100) for detector 'e2_cab_c_right' does not lie on the given lane '1472049211#12_1' with length 41.85 (adjusting to new position 41.85
+Warning: The given end position (=40) for detector 'e2_usc_1_e' does not lie on the given lane '-626932716#0_1' with length 5.51 (adjusting to new position 5.51
+Warning: The given end position (=40) for detector 'e2_usc_2_b_right' does not lie on the given lane '39819194#34_1' with length 11.39 (adjusting to new position 11.39
+Warning: The given end position (=40) for detector 'e2_usc_2_b_left' does not lie on the given lane '39819194#34_2' with length 11.39 (adjusting to new position 11.39
+Warning: The given end position (=40) for detector 'e2_usc_3_a' does not lie on the given lane '539763083#2_1' with length 4.6 (adjusting to new position 4.6
+Warning: The given end position (=40) for detector 'e2_usc_3_b_left' does not lie on the given lane '-1472066136#0_2' with length 22.48 (adjusting to new position 22.48
+Warning: The given end position (=40) for detector 'e2_usc_3_b_right' does not lie on the given lane '-1472066136#0_1' with length 22.48 (adjusting to new position 22.48
+Warning: The given end position (=40) for detector 'e2_usc_3_c_left' does not lie on the given lane '39819194#36_2' with length 16.61 (adjusting to new position 16.61
+Warning: The given end position (=40) for detector 'e2_usc_3_c_right' does not lie on the given lane '39819194#36_1' with length 16.61 (adjusting to new position 16.61
+Warning: The given end position (=30) for detector 'e2_usc_3_d' does not lie on the given lane '539763476#3_0' with length 19.19 (adjusting to new position 19.19
+ done (56ms).
+Loading additional-files from 'D:\sumo-msit-research\data\generated\../../sumo_assets/taz_gate.add.xml' ... done (33ms).
+Loading additional-files from 'D:\sumo-msit-research\data\generated\../../sumo_assets/vtypes.add.xml' ... done (26ms).
+Warning: Missing yellow phase in tlLogic '1087778564', program '0' for tl-index 3 when switching to phase 5.
+Warning: Unsafe green phase 2 in tlLogic '1087778564', program '0'. Lane '1380229377_1' is targeted by 2 'G'-links. (use 'g' instead)
+Warning: Unused states in tlLogic 'cluster1519100521_cluster_324580480_5222533058', program '0' in phase 0 after tl-index 13
+Warning: Missing green phase in tlLogic 'cluster1519100521_cluster_324580480_5222533058', program '0' for tl-index 4.
+Warning: Unused states in tlLogic 'cluster_1111307407_323632095', program '0' in phase 0 after tl-index 18
+Warning: Missing green phase in tlLogic 'cluster_1111307407_323632095', program '0' for tl-index 1.
+Loading route-files incrementally from 'D:\sumo-msit-research\data\generated\base_offpeak_2_fixed_100_1780362266938.rou.xml'
+Loading route-files incrementally from 'D:\sumo-msit-research\data\generated\base_offpeak_2_fixed_100_1780362266938_demand_supplement.rou.xml'
+Loading done.
+Simulation version 1.26.0 started with time: 64501.00.
+Warning: Teleporting vehicle 'dp_l2_200_veh_motorcycle_taz_6_taz_2.0'; waited too long (yield), lane='-138533723#0_0', time=64875.00.
+Warning: Vehicle 'dp_l2_200_veh_motorcycle_taz_6_taz_2.0' ends teleporting on edge '1472066136#0', time=64875.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_center_peak_2_veh_passenger.6'; waited too long (jam), lane='459927081#1_1', time=64990.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_talamban_peak_2_veh_passenger.0'; waited too long (jam), lane='539763083#1_1', time=65049.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_talamban_peak_2_veh_passenger.0' ends teleporting on edge '539763083#2', time=65049.00.
+Warning: Person 'dp_person_13_100' is jammed on edge ':cluster_1087778544_5222533060_w0', time=65053.00.
+Warning: Person 'dp_person_0_100' is jammed on edge ':cluster_1087778544_5222533060_w0', time=65053.00.
+Warning: Person 'dp_person_14_100' is jammed on edge ':cluster_1087778544_5222533060_w0', time=65058.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_peak_2_veh_passenger.0' performs emergency braking on lane ':cluster1519100521_cluster_324580480_5222533058_10_0' with decel=9.00, wished=4.50, severity=1.00, time=65113.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_center_peak_2_veh_passenger.6' ends teleporting on edge '1472066136#0', time=65148.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_talamban_peak_2_veh_passenger.8'; waited too long (jam), lane='459927081#1_1', time=65724.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_center_peak_2_veh_motorcycle.7'; waited too long (jam), lane=':5227318564_1_0', time=65756.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_peak_2_veh_motorcycle.1'; waited too long (jam), lane='539763083#1_1', time=65756.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_peak_2_veh_motorcycle.1' ends teleporting on edge '539763083#2', time=65756.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_peak_2_veh_passenger.3'; waited too long (jam), lane='539763083#1_1', time=65757.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_peak_2_veh_passenger.3' ends teleporting on edge '1472066136#0', time=65760.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_center_peak_2_veh_motorcycle.7' ends teleporting on edge '1472066136#0', time=65763.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_talamban_peak_2_veh_passenger.8' ends teleporting on edge '539763083#0', time=65776.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_center_peak_2_veh_motorcycle.11'; collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_talamban_peak_2_veh_motorcycle.7', lane='539763083#1_1', gap=-1.24, latGap=-0.70, time=65905.00, stage=move.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_center_peak_2_veh_motorcycle.11' ends teleporting on edge '539763083#2', time=65905.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_peak_2_veh_motorcycle.4'; collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_talamban_peak_2_veh_passenger.8', lane='539763083#1_1', gap=-1.17, latGap=-0.65, time=65992.00, stage=move.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_peak_2_veh_motorcycle.4' ends teleporting on edge '1472066136#0', time=65995.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_talamban_peak_2_veh_motorcycle.10'; waited too long (jam), lane=':1087778560_2_0', time=66464.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_center_peak_2_veh_motorcycle.14'; waited too long (jam), lane=':1087778560_2_0', time=66465.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_center_peak_2_veh_passenger.17'; waited too long (jam), lane=':1087778560_2_0', time=66466.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_talamban_peak_2_veh_motorcycle.10' ends teleporting on edge '-39819194#36', time=66466.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_center_peak_2_veh_motorcycle.14' ends teleporting on edge '1472066136#0', time=66467.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_center_peak_2_veh_passenger.17' ends teleporting on edge '1472066136#0', time=66468.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_talamban_peak_2_veh_passenger.15'; waited too long (jam), lane='459927081#1_1', time=66486.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_talamban_peak_2_veh_passenger.15' ends teleporting on edge '-39819194#36', time=66643.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_center_peak_2_veh_motorcycle.15'; waited too long (jam), lane=':1087778560_2_0', time=66768.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_center_peak_2_veh_motorcycle.15' ends teleporting on edge '539763083#2', time=66768.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.0'; waited too long (jam), lane='459927081#1_1', time=67113.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_talamban_peak_2_veh_passenger.12'; waited too long (jam), lane='539763083#1_1', time=67163.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_talamban_peak_2_veh_passenger.12' ends teleporting on edge '539763083#2', time=67163.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.0' ends teleporting on edge '-39819194#36', time=67270.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.0'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.0', lane=':cluster1519100521_cluster_324580480_5222533058_10_0', gap=-2.70, latGap=-0.60, time=67299.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.0' ends teleporting on edge '-39819194#36', time=67299.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.2'; waited too long (jam), lane=':1087778560_2_0', time=67696.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.2' ends teleporting on edge '1472066136#0', time=67698.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.3'; waited too long (jam), lane=':1087778560_2_0', time=67700.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.2'; waited too long (jam), lane=':1087778560_2_0', time=67701.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.3' ends teleporting on edge '1472066136#0', time=67702.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.2' ends teleporting on edge '-39819194#36', time=67703.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.0'; waited too long (jam), lane='539763083#1_1', time=67706.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.0' ends teleporting on edge '1472066136#0', time=67708.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.6'; waited too long (jam), lane='459927081#1_1', time=67722.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.6' ends teleporting on edge '1472066136#0', time=67878.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.3'; waited too long (jam), lane=':1087778560_2_0', time=68003.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.3' ends teleporting on edge '-39819194#36', time=68005.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.2'; waited too long (jam), lane=':1087778560_2_0', time=68007.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.3'; waited too long (jam), lane=':1087778560_2_0', time=68008.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.2' ends teleporting on edge '-39819194#36', time=68009.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.3' ends teleporting on edge '539763083#2', time=68009.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.4'; waited too long (jam), lane=':1087778560_2_0', time=68310.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_center_peak_2_veh_passenger.24'; waited too long (jam), lane=':1087778560_2_0', time=68311.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.4' ends teleporting on edge '539763083#2', time=68311.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_campus_campus_outbound_to_center_peak_2_veh_passenger.24' ends teleporting on edge '1472066136#0', time=68313.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.3'; waited too long (jam), lane='459927081#1_1', time=68325.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_passenger.0'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.1', lane=':cluster1519100521_cluster_324580480_5222533058_10_0', gap=-0.76, latGap=-0.35, time=68358.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_passenger.0' ends teleporting on edge '-39819194#36', time=68358.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.3' ends teleporting on edge '539763083#0', time=68379.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.3'; waited too long (jam), lane='539763083#1_1', time=68746.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.3' ends teleporting on edge '539763083#2', time=68746.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.6'; waited too long (jam), lane='459927081#1_1', time=68765.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.6' ends teleporting on edge '539763083#0', time=68767.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.6'; collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.6', lane='539763083#1_1', gap=-4.30, latGap=-0.65, time=68980.00, stage=move.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.6' ends teleporting on edge '-39819194#36', time=68983.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.12'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.13', lane=':cluster1519100521_cluster_324580480_5222533058_10_0', gap=-4.06, latGap=-0.60, time=69589.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.12' ends teleporting on edge '-39819194#36', time=69589.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_coaster.4'; waited too long (jam), lane=':1087778560_2_0', time=70066.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_coaster.4' ends teleporting on edge '539763083#2', time=70066.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.18'; waited too long (jam), lane='459927081#1_1', time=70088.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.18' ends teleporting on edge '539763083#0', time=70092.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.23'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_passenger.15', lane=':cluster1519100521_cluster_324580480_5222533058_10_0', gap=-0.81, latGap=-0.30, time=70732.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.23' ends teleporting on edge '-39819194#36', time=70732.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.26'; waited too long (jam), lane='539763083#1_1', time=71298.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.26' ends teleporting on edge '539763083#2', time=71298.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.27'; waited too long (jam), lane='539763083#1_1', time=71299.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.27' ends teleporting on edge '-39819194#36', time=71302.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.30'; waited too long (jam), lane='459927081#1_1', time=71315.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.30' ends teleporting on edge '539763083#0', time=71367.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.28'; collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.28', lane='539763083#1_1', gap=-4.75, latGap=-0.65, time=71440.00, stage=move.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.28' ends teleporting on edge '-39819194#36', time=71443.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.29'; waited too long (jam), lane=':1087778560_2_0', time=71768.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.29' ends teleporting on edge '539763083#2', time=71768.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_passenger.20'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.30', lane=':cluster1519100521_cluster_324580480_5222533058_10_0', gap=-4.48, latGap=-0.35, time=71791.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_passenger.20' ends teleporting on edge '-39819194#36', time=71791.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.37'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.39', lane=':cluster1519100521_cluster_324580480_5222533058_10_0', gap=-2.63, latGap=-0.35, time=72491.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.37' ends teleporting on edge '-39819194#36', time=72491.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_center_to_talamban_offpeak_2_veh_passenger.50' performs emergency braking on lane ':cluster_13036707241_8318269605_5_0' with decel=9.00, wished=4.50, severity=1.00, time=72525.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.40'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.40', lane=':cluster1519100521_cluster_324580480_5222533058_10_0', gap=-2.60, latGap=-0.10, time=72667.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.40' ends teleporting on edge '-39819194#36', time=72667.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.43'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.42', lane=':cluster1519100521_cluster_324580480_5222533058_10_0', gap=-1.67, latGap=-0.60, time=72843.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.43' ends teleporting on edge '-39819194#36', time=72843.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.76'; collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.45', lane='539763083#1_1', gap=-0.05, latGap=-0.65, time=72942.00, stage=move.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.76' ends teleporting on edge '1472066136#0', time=72945.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.84'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.52', lane='539763083#2_1', gap=-2.80, latGap=-0.70, time=73460.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.84' ends teleporting on edge '1472066136#0', time=73460.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_mandaue_to_talamban_offpeak_2_veh_passenger.22' performs emergency braking on lane ':cluster_13036707241_8318269605_5_0' with decel=9.00, wished=4.50, severity=1.00, time=73699.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.90'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.54', lane='539763083#2_1', gap=-4.20, latGap=-0.10, time=73724.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.90' ends teleporting on edge '1472066136#0', time=73724.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.59'; collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.56', lane='539763083#1_1', gap=-1.42, latGap=-0.65, time=73906.00, stage=move.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.59' ends teleporting on edge '-39819194#36', time=73908.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.97'; waited too long (jam), lane=':1087778560_2_0', time=74208.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.97' ends teleporting on edge '1472066136#0', time=74210.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.59'; waited too long (jam), lane='539763083#1_1', time=74213.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.59' ends teleporting on edge '-39819194#36', time=74215.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.57'; waited too long (jam), lane=':5227318564_1_0', time=74219.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.60'; waited too long (jam), lane=':1087778560_2_0', time=74222.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.98'; waited too long (jam), lane=':1087778560_2_0', time=74223.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_passenger.37'; waited too long (jam), lane=':1087778560_2_0', time=74224.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.98' ends teleporting on edge '539763083#2', time=74224.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.60' ends teleporting on edge '-39819194#36', time=74224.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_passenger.37' ends teleporting on edge '-39819194#36', time=74226.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.57' ends teleporting on edge '-39819194#36', time=74229.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_passenger.40'; waited too long (jam), lane='459927081#1_1', time=74230.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_passenger.40' ends teleporting on edge '-39819194#36', time=74365.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.67'; waited too long (jam), lane='459927081#1_1', time=74887.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.65'; waited too long (jam), lane='459927081#1_1', time=74888.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.62'; waited too long (jam), lane='539763083#1_1', time=74906.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.62' ends teleporting on edge '539763083#2', time=74906.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.107'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_coaster.21', lane='539763083#1_1', gap=-3.34, latGap=-0.30, time=74980.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.107' ends teleporting on edge '1472066136#0', time=74984.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.67' ends teleporting on edge '-39819194#36', time=75045.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.64'; collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.64', lane='539763083#1_1', gap=-4.78, latGap=-0.65, time=75046.00, stage=move.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.65' ends teleporting on edge '-39819194#36', time=75046.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.64' ends teleporting on edge '-39819194#36', time=75049.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.68'; collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_passenger.44', lane='539763083#1_1', gap=-3.53, latGap=-0.65, time=75227.00, stage=move.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.68' ends teleporting on edge '539763083#2', time=75227.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.117'; collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.70', lane='539763083#1_1', gap=-3.41, latGap=-0.65, time=75411.00, stage=move.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.117' ends teleporting on edge '1472066136#0', time=75414.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.70'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.70', lane=':cluster1519100521_cluster_324580480_5222533058_10_0', gap=-0.69, latGap=-0.50, time=75484.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.70' ends teleporting on edge '-39819194#36', time=75484.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.70'; collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.70', lane='539763083#1_1', gap=-3.14, latGap=-0.65, time=75485.00, stage=move.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.70' ends teleporting on edge '539763083#2', time=75485.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.71'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.121', lane=':cluster1519100521_cluster_324580480_5222533058_8_0', gap=-0.85, latGap=-0.50, time=75571.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.71' ends teleporting on edge '1472066136#0', time=75571.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_talamban_to_mandaue_offpeak_2_veh_passenger.38' performs emergency braking on lane ':cluster_13036707241_8318269605_13_1' with decel=9.00, wished=4.50, severity=1.00, time=76234.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.82'; waited too long (jam), lane='459927081#1_1', time=76368.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_talamban_to_center_offpeak_2_puv_32' performs emergency braking on lane ':cluster_13036707241_8318269605_13_0' with decel=9.00, wished=4.50, severity=1.00, time=76371.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.78'; waited too long (jam), lane='539763083#1_1', time=76402.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.78' ends teleporting on edge '539763083#2', time=76402.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.79'; waited too long (jam), lane='539763083#1_1', time=76403.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.79' ends teleporting on edge '1472066136#0', time=76406.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.82' ends teleporting on edge '-39819194#36', time=76527.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.133'; collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.81', lane='539763083#2_1', gap=-2.58, latGap=-0.60, time=76540.00, stage=move.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.133' ends teleporting on edge '1472066136#0', time=76541.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.141'; collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.143', lane='539763083#1_1', gap=-0.72, latGap=-0.80, time=76895.00, stage=move.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.141' ends teleporting on edge '1472066136#0', time=76897.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.144'; waited too long (jam), lane=':1087778560_2_0', time=77290.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.144' ends teleporting on edge '539763083#2', time=77290.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.88'; waited too long (jam), lane='539763083#1_1', time=77291.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.87'; waited too long (jam), lane=':1087778560_2_0', time=77291.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.87' ends teleporting on edge '-39819194#36', time=77294.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.88' ends teleporting on edge '-39819194#36', time=77294.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.90'; waited too long (jam), lane='459927081#1_1', time=77305.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.90' ends teleporting on edge '539763083#0', time=77360.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.152'; collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.91', lane='539763083#1_1', gap=-1.12, latGap=-0.65, time=77609.00, stage=move.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.152' ends teleporting on edge '1472066136#0', time=77611.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.92'; collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.92', lane='539763083#1_1', gap=-3.13, latGap=-0.65, time=77690.00, stage=move.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.92' ends teleporting on edge '-39819194#36', time=77693.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.159'; waited too long (jam), lane=':1087778560_2_0', time=78083.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.95'; waited too long (jam), lane=':1087778560_2_0', time=78084.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.93'; waited too long (jam), lane=':1087778560_2_0', time=78085.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.159' ends teleporting on edge '1472066136#0', time=78085.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.93'; waited too long (jam), lane=':1087778560_2_0', time=78086.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.95' ends teleporting on edge '-39819194#36', time=78086.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.93' ends teleporting on edge '-39819194#36', time=78087.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.93' ends teleporting on edge '-39819194#36', time=78088.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.96'; waited too long (jam), lane='459927081#1_1', time=78107.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.96' ends teleporting on edge '1472066136#0', time=78263.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.155'; waited too long (jam), lane=':1087778560_2_0', time=78390.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.96'; waited too long (jam), lane=':1087778560_2_0', time=78391.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.155' ends teleporting on edge '539763083#2', time=78391.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.156'; waited too long (jam), lane=':1087778560_2_0', time=78392.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.96' ends teleporting on edge '-39819194#36', time=78393.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.158'; waited too long (jam), lane=':1087778560_2_0', time=78394.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.156' ends teleporting on edge '1472066136#0', time=78395.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.158' ends teleporting on edge '1472066136#0', time=78397.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.163'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.162', lane=':cluster1519100521_cluster_324580480_5222533058_8_0', gap=-3.37, latGap=-0.20, time=78563.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.163' ends teleporting on edge '1472066136#0', time=78563.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.98'; waited too long (jam), lane=':5227318564_1_0', time=78869.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.98' ends teleporting on edge '539763083#2', time=78873.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.98'; waited too long (jam), lane=':1087778560_2_0', time=78877.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.98' ends teleporting on edge '-39819194#36', time=78882.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.101'; waited too long (jam), lane='459927081#1_1', time=78900.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_coaster.31'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.164', lane=':cluster1519100521_cluster_324580480_5222533058_8_0', gap=-2.77, latGap=-0.80, time=78925.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_coaster.31' ends teleporting on edge '1472066136#0', time=78925.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.101' ends teleporting on edge '539763083#0', time=78946.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.99'; collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_passenger.66', lane='539763083#1_1', gap=-0.80, latGap=-0.65, time=79018.00, stage=move.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.99' ends teleporting on edge '-39819194#36', time=79020.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_coaster.33'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.100', lane=':cluster1519100521_cluster_324580480_5222533058_8_0', gap=-1.49, latGap=-0.25, time=79181.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_coaster.33' ends teleporting on edge '1472066136#0', time=79182.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_passenger.68'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.103', lane=':cluster1519100521_cluster_324580480_5222533058_10_0', gap=-4.31, latGap=-0.35, time=79267.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_passenger.68' ends teleporting on edge '-39819194#36', time=79267.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.106'; side collision with vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.107', lane=':cluster1519100521_cluster_324580480_5222533058_10_0', gap=-3.53, latGap=-0.40, time=79619.00, stage=laneChange.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.106' ends teleporting on edge '-39819194#36', time=79619.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.187'; waited too long (jam), lane='459927081#1_1', time=80063.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.112'; waited too long (jam), lane='459927081#1_1', time=80064.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.109'; waited too long (jam), lane='539763083#1_1', time=80098.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.109' ends teleporting on edge '539763083#2', time=80098.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.187' ends teleporting on edge '539763083#0', time=80114.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.112' ends teleporting on edge '-39819194#36', time=80221.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.189'; waited too long (jam), lane=':1087778560_2_0', time=80716.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.189' ends teleporting on edge '1472066136#0', time=80718.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.115'; waited too long (jam), lane='539763083#1_1', time=80724.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.114'; waited too long (jam), lane=':1087778560_2_0', time=80724.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.190'; waited too long (jam), lane=':1087778560_2_0', time=80725.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.115'; waited too long (jam), lane=':1087778560_2_0', time=80726.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.114' ends teleporting on edge '-39819194#36', time=80726.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.115' ends teleporting on edge '-39819194#36', time=80726.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.114'; waited too long (jam), lane=':1087778560_2_0', time=80727.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.190' ends teleporting on edge '1472066136#0', time=80727.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.115' ends teleporting on edge '-39819194#36', time=80728.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.114' ends teleporting on edge '-39819194#36', time=80729.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.191'; waited too long (jam), lane=':1087778560_2_0', time=81032.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_passenger.76'; waited too long (jam), lane=':1087778560_2_0', time=81033.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.114'; waited too long (jam), lane=':1087778560_2_0', time=81034.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_passenger.76' ends teleporting on edge '539763083#2', time=81034.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.191' ends teleporting on edge '1472066136#0', time=81034.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.114' ends teleporting on edge '-39819194#36', time=81036.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.114'; waited too long (jam), lane=':1087778560_2_0', time=81339.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.115'; waited too long (jam), lane=':1087778560_2_0', time=81340.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.114' ends teleporting on edge '539763083#2', time=81340.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.115' ends teleporting on edge '-39819194#36', time=81343.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.118'; waited too long (jam), lane='459927081#1_1', time=81357.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.118' ends teleporting on edge '1472066136#0', time=81515.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_center_to_taz_4_offpeak_2_veh_passenger.14' performs emergency braking on lane '-1472066136#0_1' with decel=9.00, wished=4.50, severity=1.00, time=81659.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.120'; waited too long (jam), lane=':1087778560_2_0', time=81948.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.120' ends teleporting on edge '1519100542', time=81951.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.200'; waited too long (jam), lane=':1087778560_2_0', time=81957.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.119'; waited too long (jam), lane='539763083#1_1', time=81958.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.120'; waited too long (jam), lane=':1087778560_2_0', time=81958.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.198'; waited too long (jam), lane=':1087778560_2_0', time=81959.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.200' ends teleporting on edge '1472066136#0', time=81959.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.119'; waited too long (jam), lane=':1087778560_2_0', time=81960.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.119' ends teleporting on edge '1472066136#0', time=81960.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.120' ends teleporting on edge '-39819194#36', time=81960.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.198' ends teleporting on edge '1472066136#0', time=81961.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.119' ends teleporting on edge '-39819194#36', time=81962.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.119'; waited too long (jam), lane=':1087778560_2_0', time=82264.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.120'; waited too long (jam), lane='539763083#1_1', time=82265.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.199'; waited too long (jam), lane=':1087778560_2_0', time=82265.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.119'; waited too long (jam), lane=':1087778560_2_0', time=82266.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.119' ends teleporting on edge '539763083#2', time=82266.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.119' ends teleporting on edge '-39819194#36', time=82266.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_motorcycle.199' ends teleporting on edge '1472066136#0', time=82267.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_passenger.120' ends teleporting on edge '-39819194#36', time=82267.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_center_to_talamban_offpeak_2_puv_48' performs emergency braking on lane ':cluster_13036707241_8318269605_5_0' with decel=9.00, wished=4.50, severity=1.00, time=82470.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.121'; waited too long (jam), lane=':1087778560_2_0', time=82573.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_talamban_offpeak_2_veh_motorcycle.121' ends teleporting on edge '-39819194#36', time=82575.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.121'; waited too long (jam), lane='539763083#1_1', time=82582.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_mandaue_offpeak_2_veh_motorcycle.121' ends teleporting on edge '-39819194#36', time=82584.00.
+Warning: Teleporting vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.123'; waited too long (jam), lane='459927081#1_1', time=82594.00.
+Warning: Vehicle 'base_offpeak_2_fixed_100_1780362266938_priv_taz5_to_center_offpeak_2_veh_passenger.123' ends teleporting on edge '1472066136#0', time=82752.00.
+Simulation ended at time: 82800.00.
+Reason: TraCI requested termination.
+Performance:
+ Duration: 629.40s
+ TraCI-Duration: 512.37s
+ Real time factor: 29.0735
+ UPS: 2484.259712
+ UPS-Persons: 786.297831
+Vehicles:
+ Inserted: 2535 (Loaded: 2671)
+ Running: 70
+ Waiting: 136
+ Teleports: 123 (Collisions: 33, Jam: 89, Yield: 1)
+ Emergency Braking: 7
+Persons:
+ Inserted: 813
+ Running: 24
+ Jammed: 3
+DijkstraRouter answered 25653 queries and explored 5.67 edges on average.
+DijkstraRouter spent 0.13s answering queries (0.01ms on average).
+DijkstraRouter answered 14311 queries and explored 211.46 edges on average.
+DijkstraRouter spent 3.33s answering queries (0.23ms on average).

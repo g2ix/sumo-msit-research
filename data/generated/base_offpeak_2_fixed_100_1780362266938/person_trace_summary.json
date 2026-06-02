@@ -1,0 +1,54 @@
+{
+  "planned_persons_route": 813,
+  "cumulative": {
+    "persons_departed": 0,
+    "persons_arrived": 0,
+    "persons_boarded": 0,
+    "persons_alighted": 0
+  },
+  "peak_concurrent": {
+    "persons_running": 33,
+    "persons_jammed": 4,
+    "persons_on_bottleneck_walk_edges": 7
+  },
+  "sample_interval_sec": 60.0,
+  "sample_count": 305,
+  "jam_speed_mps": 0.05,
+  "jam_edge_markers": [
+    "cluster_1111307407_323632095",
+    "cluster_1081513963_1081513964",
+    "11779840321"
+  ],
+  "first_sample_t": 64560.0,
+  "last_sample_t": 82800.0,
+  "last_sample": {
+    "t": 82800.0,
+    "persons_running": 24,
+    "vehicles_running": 70,
+    "min_expected": 233,
+    "by_stage": {
+      "waiting_for_depart": 0,
+      "waiting": 3,
+      "walking": 21,
+      "driving": 0,
+      "access": 0,
+      "other": 0
+    },
+    "persons_jammed": 0,
+    "persons_on_bottleneck_walk_edges": 0,
+    "cumulative": {
+      "persons_departed": 0,
+      "persons_arrived": 0,
+      "persons_boarded": 0,
+      "persons_alighted": 0
+    }
+  },
+  "run": {
+    "run_id": "base_offpeak_2_fixed_100_1780362266938",
+    "scenario_id": "base_offpeak_2",
+    "algorithm": "fixed",
+    "seed": 100,
+    "sumo_begin": 64501.0,
+    "sumo_end": 82800.0
+  }
+}

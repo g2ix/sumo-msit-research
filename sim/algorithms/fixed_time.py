@@ -8,7 +8,6 @@ from pathlib import Path
 from typing import Any
 
 from sim.algorithms.base_controller import BaseController, ControllerResult
-from sim.algorithms.tls_constants import TLS_IDS_USE_NET_PROGRAM
 from sim.builder.config_parser import ConfigParser
 
 logger = logging.getLogger(__name__)
@@ -16,14 +15,16 @@ logger = logging.getLogger(__name__)
 
 class FixedTimeController(BaseController):
     """
-    FixedTimeController is the Algorithm 1 baseline. It runs a fixed pre-timed cycle
-    on monitored junctions (detector-discovered TLS, explicit tls attrs, optional extras)
-    minus signal_control.adaptive_tls_junction_ids except person_demand.bottleneck_junction.id.
-    It does NOT:
-    - Switch bs_8/bs_14 stops at runtime (uses static XML stop definitions only)
-    - Adjust timing based on detector readings
+    FixedTimeController is the Algorithm 1 baseline.
+
+    All study TLS in ``signal_control.detector_groups`` run **only** the static
+    ``tlLogic`` programs from ``map.net.xml``. This controller never calls
+    ``trafficlight.setProgramLogic`` or ``setPhase`` for timing.
+
+    It monitors E1/E2 detectors for KPI collection only. It does NOT:
+    - Switch bs_8/bs_14 stops at runtime
+    - Adjust timing from detector readings
     - Respond to pedestrian crossings dynamically
-    This is intentional — it represents current fixed-signal operation for comparison.
     """
 
     def __init__(
@@ -41,10 +42,6 @@ class FixedTimeController(BaseController):
         self._detector_add_path = detector_add_path or (
             self._project_root / "sumo_assets" / "detector.add.xml"
         )
-        cfg = dict(controller_config or {})
-        self._cycle_ns_green = float(cfg.get("cycle_ns_green", 40))
-        self._cycle_ew_green = float(cfg.get("cycle_ew_green", 40))
-        self._cycle_amber = float(cfg.get("cycle_amber", 5))
 
         self._prev_phase: dict[str, int] = {}
         self._phase_start_sim_time: dict[str, float] = {}
@@ -54,43 +51,30 @@ class FixedTimeController(BaseController):
 
     def on_start(self) -> None:
         try:
-            explicit_tls, detector_lanes, det_kind = self._parse_detector_add_xml(self._detector_add_path)
+            _, detector_lanes, det_kind = self._parse_detector_add_xml(self._detector_add_path)
         except Exception as e:
             raise RuntimeError(
                 f"Failed to parse detector additional file {self._detector_add_path}: {e}",
             ) from e
 
-        try:
-            root = self._config_parser.load()
-            bj = root.person_demand.bottleneck_junction
-            bottleneck_tls = str(bj["id"])
-        except Exception as e:
-            raise RuntimeError(
-                "Failed to read person_demand.bottleneck_junction.id from corridor_config: "
-                f"{e}",
-            ) from e
-
-        tls_from_detectors = self._tls_ids_covering_detector_lanes(detector_lanes)
+        study_tls = self._config_parser.get_study_tls_junction_ids()
         all_tls = set(self._traci.trafficlight.getIDList())
         extra = set(self.get_junction_ids())
-        monitored = (explicit_tls | tls_from_detectors | {bottleneck_tls} | extra) & all_tls
-        # Algorithm 1: do not apply fixed-time programs to USC extension signals (algorithms 2/3 only).
-        for ex in self._config_parser.get_fixed_time_tls_exclusions():
-            monitored.discard(ex)
-        unknown = ({bottleneck_tls} | explicit_tls | tls_from_detectors | extra) - all_tls
-        if unknown:
+        monitored = sorted((set(study_tls) | extra) & all_tls)
+        missing = (set(study_tls) | extra) - all_tls
+        if missing:
             logger.warning(
                 "Skipping TLS ids not present in the loaded network: %s",
-                sorted(unknown),
+                sorted(missing),
             )
 
         self._junction_ids.clear()
-        self._junction_ids.extend(sorted(monitored))
+        self._junction_ids.extend(monitored)
         self._last_interval_vehicle_sum.clear()
 
         if not self._junction_ids:
             raise RuntimeError(
-                "FixedTimeController.on_start: no monitored traffic lights after discovery.",
+                "FixedTimeController.on_start: no study traffic lights in the loaded network.",
             )
 
         self._junction_e1 = {j: [] for j in self._junction_ids}
@@ -111,11 +95,6 @@ class FixedTimeController(BaseController):
                         self._junction_e2[jid].append(det_id)
 
         for jid in self._junction_ids:
-            if jid in TLS_IDS_USE_NET_PROGRAM:
-                continue
-            self._install_four_phase_program(jid)
-
-        for jid in self._junction_ids:
             try:
                 ph = int(self._traci.trafficlight.getPhase(jid))
             except Exception as e:
@@ -126,9 +105,7 @@ class FixedTimeController(BaseController):
             self._phase_start_sim_time[jid] = 0.0
 
         self._stats["monitored_junctions"] = list(self._junction_ids)
-        self._stats["cycle_ns_green"] = self._cycle_ns_green
-        self._stats["cycle_ew_green"] = self._cycle_ew_green
-        self._stats["cycle_amber"] = self._cycle_amber
+        self._stats["net_program_only"] = True
         self._stats["phase_changes"] = 0
 
     def on_end(self) -> None:
@@ -166,21 +143,16 @@ class FixedTimeController(BaseController):
                 self._phase_start_sim_time[jid] = sim_time
                 self._stats["phase_changes"] = int(self._stats.get("phase_changes", 0)) + 1
 
-            vpa = self._vehicles_per_approach(jid)
-            ql = self._queue_lengths(jid)
-            wt = self._waiting_times_controlled(jid)
-            tput = self._throughput_delta(jid)
-
             results.append(
                 ControllerResult(
                     sim_time=sim_time,
                     junction_id=jid,
                     current_phase=phase,
                     phase_duration=phase_duration,
-                    vehicles_per_approach=vpa,
-                    queue_lengths=ql,
-                    waiting_times=wt,
-                    throughput_delta=tput,
+                    vehicles_per_approach=self._vehicles_per_approach(jid),
+                    queue_lengths=self._queue_lengths(jid),
+                    waiting_times=self._waiting_times_controlled(jid),
+                    throughput_delta=self._throughput_delta(jid),
                 ),
             )
         return results
@@ -226,81 +198,6 @@ class FixedTimeController(BaseController):
                     det_kind[did] = "e2"
 
         return explicit_tls, detector_lanes, det_kind
-
-    def _tls_ids_covering_detector_lanes(
-        self,
-        detector_lanes: dict[str, set[str]],
-    ) -> set[str]:
-        out: set[str] = set()
-        all_lane_union: set[str] = set()
-        for ls in detector_lanes.values():
-            all_lane_union |= ls
-        for tls_id in self._traci.trafficlight.getIDList():
-            try:
-                controlled = set(self._traci.trafficlight.getControlledLanes(tls_id))
-            except Exception as e:
-                raise RuntimeError(
-                    f"trafficlight.getControlledLanes failed for junction_id={tls_id!r}: {e}",
-                ) from e
-            if controlled & all_lane_union:
-                out.add(tls_id)
-        return out
-
-    def _install_four_phase_program(self, junction_id: str) -> None:
-        """Replace TLS program with four phases (NS green, amber, EW green, amber). Writes TraCI."""
-        tr = self._traci
-
-        try:
-            prog_id = tr.trafficlight.getProgram(junction_id)
-            logics = tr.trafficlight.getAllProgramLogics(junction_id)
-        except Exception as e:
-            raise RuntimeError(
-                f"Failed to read traffic light programs for junction_id={junction_id!r}: {e}",
-            ) from e
-
-        current = next((lg for lg in logics if lg.programID == prog_id), logics[0])
-        old_phases = list(current.phases)
-        if len(old_phases) < 4:
-            raise RuntimeError(
-                f"junction_id={junction_id!r}: default program has {len(old_phases)} phases; "
-                "need at least 4 for fixed NS/amber/EW/amber template.",
-            )
-
-        durations = [
-            self._cycle_ns_green,
-            self._cycle_amber,
-            self._cycle_ew_green,
-            self._cycle_amber,
-        ]
-        new_phases: list[Any] = []
-        for i in range(4):
-            op = old_phases[i]
-            dur = int(durations[i])
-            new_phases.append(
-                tr.trafficlight.Phase(
-                    dur,
-                    op.state,
-                    minDur=dur,
-                    maxDur=dur,
-                    next=op.next,
-                    name=getattr(op, "name", "") or "",
-                    earlyTarget=getattr(op, "earlyTarget", "") or "",
-                ),
-            )
-
-        new_logic = tr.trafficlight.Logic(
-            current.programID,
-            current.type,
-            0,
-            new_phases,
-            subParameter=current.subParameter,
-        )
-        try:
-            tr.trafficlight.setProgramLogic(junction_id, new_logic)
-        except Exception as e:
-            raise RuntimeError(
-                f"trafficlight.setProgramLogic failed for junction_id={junction_id!r}: {e}",
-            ) from e
 
     def _vehicles_per_approach(self, junction_id: str) -> dict[str, int]:
         out: dict[str, int] = {}

@@ -15,7 +15,6 @@ import time
 from pathlib import Path
 from typing import Any
 
-import traci.constants as tc_const
 from dotenv import load_dotenv
 from traci.exceptions import FatalTraCIError
 
@@ -27,6 +26,12 @@ from sim.builder.demand_parser import DemandParser, DemandResult, build_corridor
 from sim.builder.route_builder import RouteBuilder, _merge_supplement_into_main_route_file
 from sim.builder.sumocfg_builder import SumoCfgBuilder
 from sim.controllers.puv_stop_manager import PuvStopManager
+from sim.runner.person_trace import (
+    PersonTraceCollector,
+    person_trace_enabled,
+    person_trace_interval_sec,
+    person_trace_jam_speed_mps,
+)
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
@@ -225,15 +230,26 @@ def validate_environment() -> bool:
         ("SUMO binary (SUMO_HOME/bin or PATH via SUMO_BINARY)", ok_sumo, sumo_detail),
     )
 
+    # map2.net.xml is optional: actuated runs prefer it, but fall back to map.net.xml.
     for label, rel in [
         ("sumo_assets/map.net.xml", "sumo_assets/map.net.xml"),
-        ("sumo_assets/map2.net.xml (actuated runs)", "sumo_assets/map2.net.xml"),
+        ("sumo_assets/map2.net.xml (optional; actuated prefers it)", "sumo_assets/map2.net.xml"),
         ("sumo_assets/bus_stop.add.xml", "sumo_assets/bus_stop.add.xml"),
         ("sumo_assets/detector.add.xml", "sumo_assets/detector.add.xml"),
         ("sumo_assets/taz_gate.add.xml", "sumo_assets/taz_gate.add.xml"),
         ("sumo_assets/vtypes.add.xml", "sumo_assets/vtypes.add.xml"),
     ]:
         passed, detail = _file_exists(rel)
+        if rel == "sumo_assets/map2.net.xml" and not passed:
+            # Optional: report as PASS so validation doesn't block users.
+            rows.append(
+                (
+                    label,
+                    True,
+                    f"Optional missing: {_PROJECT_ROOT / rel} (actuated will use map.net.xml)",
+                ),
+            )
+            continue
         rows.append((label, passed, detail))
 
     for label, rel in [
@@ -451,6 +467,11 @@ class SimRunner:
                 str(sumocfg_path),
                 "--no-step-log",
                 "true",
+                # TraCI runs may change lane access (turn restrictions) at runtime.
+                # This can invalidate precomputed routes for some vehicles; keep SUMO alive
+                # so the Python controller can continue and logs can be inspected.
+                "--ignore-route-errors",
+                "true",
             ]
             # Keep non-GUI runs self-terminating. In GUI + no-TraCI mode, use sumocfg autostart
             # and let the user inspect/pan/zoom without TraCI coupling.
@@ -536,10 +557,38 @@ class SimRunner:
                 except Exception as e:
                     raise RuntimeError(f"controller.on_start failed: {e}") from e
 
-                person_prev_stage_type: dict[str, int] = {}
                 last_progress_sec = -1
                 last_sim_time = float(traci.simulation.getTime())
                 gui_step_sleep = _env_float("SUMO_GUI_TRACI_YIELD_SEC") if self._gui else None
+
+                person_trace: PersonTraceCollector | None = None
+                if person_trace_enabled():
+                    trace_dir = self._output_dir / self._run_id
+                    planned_persons: int | None = None
+                    try:
+                        rou_text = rou_path.read_text(encoding="utf-8")
+                        planned_persons = rou_text.count('<person id="dp_person_')
+                        if planned_persons <= 0:
+                            planned_persons = None
+                    except OSError:
+                        layer4 = (demand_result.summary or {}).get("layer4_pedestrians") or {}
+                        try:
+                            planned_persons = int(layer4.get("persons", 0)) or None
+                        except (TypeError, ValueError):
+                            planned_persons = None
+                    person_trace = PersonTraceCollector(
+                        traci,
+                        trace_dir,
+                        sample_interval_sec=person_trace_interval_sec(),
+                        jam_speed_mps=person_trace_jam_speed_mps(),
+                    )
+                    summary["person_trace_dir"] = str(trace_dir)
+                    summary["person_trace_planned_route"] = planned_persons
+                    logger.info(
+                        "Person trace enabled: samples every %.0fs -> %s",
+                        person_trace.sample_interval_sec,
+                        trace_dir,
+                    )
 
                 # Do not use only getMinExpectedNumber(): routes may list departures past sumo_end.
                 # At sumocfg <end>, SUMO stops and (--quit-on-end) closes TraCI while min expected > 0.
@@ -607,34 +656,11 @@ class SimRunner:
                         except Exception as e:
                             logger.warning("PuvStopManager.step at t=%s: %s", sim_time, e)
 
-                    try:
-                        if traci.simulation.getMinExpectedNumber() > 0:
-                            for person_id in traci.person.getIDList():
-                                pid = str(person_id)
-                                try:
-                                    stage = traci.person.getStage(person_id)
-                                    cur_type = int(stage.type)
-                                except Exception:
-                                    continue
-                                prev_t = person_prev_stage_type.get(pid)
-                                if prev_t is not None and prev_t != cur_type:
-                                    if cur_type == tc_const.STAGE_DRIVING:
-                                        logger.info(
-                                            "REASON=PERSON_BOARDING person=%s t=%.1f stage=%s",
-                                            pid,
-                                            sim_time,
-                                            cur_type,
-                                        )
-                                    elif prev_t == tc_const.STAGE_DRIVING:
-                                        logger.info(
-                                            "REASON=PERSON_ALIGHTING person=%s t=%.1f stage=%s",
-                                            pid,
-                                            sim_time,
-                                            cur_type,
-                                        )
-                                person_prev_stage_type[pid] = cur_type
-                    except Exception as e:
-                        logger.warning("person observation: %s", e)
+                    if person_trace is not None:
+                        try:
+                            person_trace.observe_step(sim_time)
+                        except Exception as e:
+                            logger.warning("person trace at t=%.1f: %s", sim_time, e)
 
                     if sim_time >= kpi_collection_begin:
                         pass  # Phase 4: KpiCollector.collect()
@@ -646,8 +672,16 @@ class SimRunner:
                             n = traci.simulation.getMinExpectedNumber()
                         except Exception:
                             n = -1
+                        running = (
+                            person_trace.current_running_counts()
+                            if person_trace is not None
+                            else {}
+                        )
+                        n_persons = running.get("persons_running", -1)
+                        n_veh = running.get("vehicles_running", -1)
                         print(
-                            f"t={sim_time:.0f}s | band={current_band} | vehicles={n} | "
+                            f"t={sim_time:.0f}s | band={current_band} | "
+                            f"min_expected={n} | vehicles={n_veh} | persons={n_persons} | "
                             f"algo={self._algorithm}",
                             flush=True,
                         )
@@ -656,6 +690,21 @@ class SimRunner:
                         time.sleep(gui_step_sleep if gui_step_sleep is not None else 0.02)
 
                 summary["completed"] = summary.get("traci_fatal") is not True
+                if person_trace is not None:
+                    try:
+                        summary["person_trace"] = person_trace.finalize(
+                            planned_persons=summary.get("person_trace_planned_route"),
+                            meta={
+                                "run_id": self._run_id,
+                                "scenario_id": self._scenario_id,
+                                "algorithm": self._algorithm,
+                                "seed": self._seed,
+                                "sumo_begin": sumo_begin,
+                                "sumo_end": sumo_end,
+                            },
+                        )
+                    except Exception as e:
+                        logger.warning("person trace finalize: %s", e)
                 if puv_stop_manager is not None:
                     summary["stochastic_puv_stop_events"] = len(
                         puv_stop_manager.get_stop_log(),

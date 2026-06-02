@@ -33,8 +33,9 @@ The runner now passes **`--log`** to SUMO for **all TraCI runs** (headless and G
 | Cause | What you might see |
 |--------|---------------------|
 | **SUMO fatal / assertion** | Last lines in `<run_id>.sumo.log` mention error, invalid state, or XML. |
-| **TLS / program mismatch** | Actuated controller installs a **4-phase** program derived from the network’s existing logic; unusual `tlLogic` shapes (very few phases, or inconsistent `next` links) can trigger errors in some SUMO versions. |
-| **TraCI API on missing object** | Less common after startup (controllers filter TLS against `trafficlight.getIDList()`); detector calls use ids from `detector.add.xml` — if a detector is missing from the loaded additionals, SUMO or TraCI may error. |
+| **TLS / program mismatch** | Actuated installs min/max on all net phases; multi-phase TLS (4–8 phases) is supported. See `docs/ACTUATED_FIXED_BASELINE_SPEC.md`. |
+| **Missing detector_groups** | `corridor_config.json` → `signal_control.detector_groups` must list all study TLS ids. |
+| **TraCI API on missing object** | Detector ids must exist in run-scoped `detector_run.add.xml`. |
 | **Out of memory / process killed** | Abrupt disconnect with little in the log; check OS / long horizons (`scenario_combined`). |
 | **Port in use** | Rare: `traci.start` fails immediately if the TraCI port is taken (change `--port`). |
 

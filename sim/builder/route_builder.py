@@ -903,29 +903,57 @@ class RouteBuilder:
 
     @staticmethod
     def _bottleneck_corridor_vss_edges(root: CorridorConfigRoot) -> list[str]:
+        return list(RouteBuilder._bottleneck_edge_direction_map(root).keys())
+
+    @staticmethod
+    def _bottleneck_edge_direction_map(root: CorridorConfigRoot) -> dict[str, str]:
         bc = root.bottleneck_corridor_vss
         if not isinstance(bc, dict):
-            return []
+            return {}
         raw = bc.get("edges_by_direction")
         if not isinstance(raw, dict):
-            return []
-        out: list[str] = []
-        seen: set[str] = set()
-        for _dir_key, edges in raw.items():
+            return {}
+        out: dict[str, str] = {}
+        for dir_key, edges in raw.items():
             if not isinstance(edges, list):
+                continue
+            dk = str(dir_key).strip()
+            if not dk:
                 continue
             for e in edges:
                 es = str(e).strip()
-                if not es or es in seen:
-                    continue
-                seen.add(es)
-                out.append(es)
-        for _vid, vb in root.vss_bottlenecks.items():
+                if es and es not in out:
+                    out[es] = dk
+        for vb in root.vss_bottlenecks.values():
             es = str(vb.edge).strip()
-            if es and es not in seen:
-                seen.add(es)
-                out.append(es)
+            if es and es not in out:
+                for dir_key, edges in raw.items():
+                    if isinstance(edges, list) and es in [str(x).strip() for x in edges]:
+                        out[es] = str(dir_key).strip()
+                        break
+                if es not in out:
+                    out[es] = ""
         return out
+
+    @staticmethod
+    def _bottleneck_speed_kmh(
+        bc: dict[str, Any],
+        direction: str,
+        band_id: str,
+    ) -> float:
+        default_kmh = float(bc.get("default_speed_kmh", 50) or 50)
+        speed_by_band = bc.get("speed_kmh_by_band")
+        if not isinstance(speed_by_band, dict):
+            return default_kmh
+        if direction:
+            per_dir = speed_by_band.get(direction)
+            if isinstance(per_dir, dict):
+                val = per_dir.get(band_id, default_kmh)
+                return float(val) if val is not None else default_kmh
+        band_val = speed_by_band.get(band_id)
+        if isinstance(band_val, (int, float)):
+            return float(band_val)
+        return default_kmh
 
     @staticmethod
     def _kmh_to_ms(kmh: float) -> float:
@@ -996,10 +1024,7 @@ class RouteBuilder:
         bc = root.bottleneck_corridor_vss
         if not isinstance(bc, dict):
             bc = {}
-        speed_by_band = bc.get("speed_kmh_by_band")
-        if not isinstance(speed_by_band, dict):
-            speed_by_band = {}
-        default_kmh = float(bc.get("default_speed_kmh", 50) or 50)
+        edge_direction = self._bottleneck_edge_direction_map(root)
 
         for i, edge in enumerate(edges):
             vss_id = _sanitize_xml_id(f"vss_bn_{i}_{edge.replace('#', '_').replace('-', 'm')}")
@@ -1010,11 +1035,12 @@ class RouteBuilder:
                 id=vss_id,
                 lanes=" ".join(lanes),
             )
+            direction = edge_direction.get(edge, "")
             for band_id in ORDERED_BAND_IDS:
                 tb = root.time_bands.get(band_id)
                 if tb is None:
                     continue
-                kmh = float(speed_by_band.get(band_id, default_kmh))
+                kmh = self._bottleneck_speed_kmh(bc, direction, band_id)
                 spd = self._kmh_to_ms(kmh)
                 ET.SubElement(
                     vss_el,

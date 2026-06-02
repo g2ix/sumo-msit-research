@@ -370,14 +370,15 @@
       "notes": "Lane 1 = inner lane. TraCI deactivates outside active window. bs_14 is primary outside window."
     },
     "bs_9": {
-      "edge": "-39819194#36",
+      "edge": "1519100542",
       "lane": 1,
-      "position": 18.9,
+      "position": 9.6,
       "length": 10.0,
       "friendly_name": "USC Gate (Bunzel B)",
       "stop_type": "primary",
       "active_start": 0,
-      "active_end": 82800
+      "active_end": 82800,
+      "notes": "PUV stop on 1519100542 lane 1 after -39819194#36 merge. Lane 2 reserved for bs_8 drop-off."
     },
     "bs_10": {
       "edge": "1472066136#2",
@@ -563,8 +564,8 @@
   "bottleneck_corridor_vss": {
     "_notes": [
       "Baseline corridor choke: one variableSpeedSign per edge; speeds in km/h (SUMO uses m/s).",
-      "normal_1/2/3: 5 km/h; peak_1: 2 km/h; peak_2: 3 km/h; offpeak_1/offpeak_2 use default_speed_kmh.",
-      "Legacy vss_bottlenecks edges are merged so anchors stay in the same schedule.",
+      "speed_kmh_by_band: per-direction keys (to_center, to_talamban, to_mandaue) or flat band keys for one speed on all legs.",
+      "offpeak bands use default_speed_kmh. Legacy vss_bottlenecks edges use the same direction schedule as edges_by_direction.",
       "Per-scenario toggle: config/scenarios/{id}.json enable_bottleneck_corridor_vss (default true). TraCI can later override speeds at runtime."
     ],
     "edges_by_direction": {
@@ -594,11 +595,27 @@
       ]
     },
     "speed_kmh_by_band": {
-      "normal_1": 15,
-      "normal_2": 15,
-      "normal_3": 15,
-      "peak_1": 6,
-      "peak_2": 6
+      "to_talamban": {
+        "normal_1": 10,
+        "normal_2": 20,
+        "normal_3": 10,
+        "peak_1": 8,
+        "peak_2": 5
+      },
+      "to_mandaue": {
+        "normal_1": 8,
+        "normal_2": 20,
+        "normal_3": 10,
+        "peak_1": 5,
+        "peak_2": 5
+      },
+      "to_center": {
+        "normal_1": 15,
+        "normal_2": 20,
+        "normal_3": 10,
+        "peak_1": 5,
+        "peak_2": 5
+      }
     },
     "default_speed_kmh": 50
   },
@@ -655,7 +672,7 @@
       "active_start": 21600,
       "active_end": 72000,
       "active_wall_clock": "06:00-20:00",
-      "notes": "Lane 2 of 1519100542 routes to 539763476#1 for bs_8 drop-off."
+      "notes": "Lane 2 of 1519100542 routes to 539763476#1 for bs_8 drop-off. Lane 1 hosts bs_9 (USC Gate Bunzel B PUV stop)."
     }
   },
   "taz_state_machine": {
@@ -1915,22 +1932,22 @@
               "veh_coaster": 1
             },
             "normal_1": {
-              "veh_passenger": 40,
-              "veh_motorcycle": 60,
+              "veh_passenger": 25,
+              "veh_motorcycle": 35,
               "veh_coaster": 2
             },
             "peak_1": {
-              "veh_passenger": 80,
-              "veh_motorcycle": 80,
+              "veh_passenger": 50,
+              "veh_motorcycle": 50,
               "veh_coaster": 10
             },
             "normal_2": {
-              "veh_passenger": 40,
+              "veh_passenger": 20,
               "veh_motorcycle": 20,
               "veh_coaster": 20
             },
             "normal_3": {
-              "veh_passenger": 40,
+              "veh_passenger": 20,
               "veh_motorcycle": 20,
               "veh_coaster": 20
             },
@@ -2352,28 +2369,28 @@
         },
         "peak_1": {
           "vehicles": {
-            "veh_passenger": 40,
+            "veh_passenger": 25,
             "veh_coaster": 0
           },
           "notes": "Highest drop-off"
         },
         "normal_2": {
           "vehicles": {
-            "veh_passenger": 15,
+            "veh_passenger": 10,
             "veh_coaster": 0
           },
           "notes": "Residual drop-off"
         },
         "normal_3": {
           "vehicles": {
-            "veh_passenger": 15,
+            "veh_passenger": 10,
             "veh_coaster": 0
           },
           "notes": "Residual drop-off"
         },
         "peak_2": {
           "vehicles": {
-            "veh_passenger": 35,
+            "veh_passenger": 15,
             "veh_coaster": 0
           },
           "notes": "Pick-up surge"
@@ -2413,10 +2430,11 @@
   },
   "signal_control": {
     "_notes": [
-      "SUMO traffic-light ids (tlLogic id) match junction ids when signals exist. Current map.net.xml is mostly priority junctions; only bottleneck_junction may have tlsLogic until the network is upgraded.",
-      "Algorithm 1 (FixedTime): excludes adaptive_tls_junction_ids except person_demand.bottleneck_junction.id (pedestrian phase baseline).",
-      "Algorithm 2 (ActuatedGapOut): unions adaptive_tls_junction_ids; gap-out uses detectors only where MONITORED_E2_BY_AREA resolves \u2014 other ids get actuated 4-phase program without gap-out until detectors/TLS exist.",
-      "Algorithm 3 (PPO, future): use ConfigParser.get_ppo_tls_junction_ids() \u2014 same list until PPO training defines a subset."
+      "SUMO traffic-light ids (tlLogic id) match junction ids when signals exist.",
+      "Algorithm 1 (FixedTime): all detector_groups TLS use map.net.xml tlLogic only \u2014 no TraCI setProgramLogic.",
+      "Algorithm 2 (ActuatedGapOut): TraCI actuated overlay + phase-aware gap-out on every detector_groups TLS using gap_out E2/E1 pairs.",
+      "overflow_reroute detectors (e2_usc_3_d) trigger corridor reroute in actuated only \u2014 not gap-out.",
+      "Algorithm 3 (PPO, future): use ConfigParser.get_ppo_tls_junction_ids()."
     ],
     "adaptive_tls_junction_ids": [
       "cluster1519100521_cluster_324580480_5222533058",
@@ -2424,7 +2442,92 @@
       "1087778564",
       "cluster1519100669_cluster_449766650_6337096462",
       "cluster_1111307407_323632095"
-    ]
+    ],
+    "detector_groups": {
+      "cluster_1111307407_323632095": {
+        "label": "Bottleneck / Cabangcalan / Talamban",
+        "gap_out": {
+          "group_a_e2": [
+            "e2_cab_a_left",
+            "e2_cab_a_right",
+            "e2_cab_b_left",
+            "e2_cab_b_right"
+          ],
+          "group_b_e2": [
+            "e2_cab_c_left",
+            "e2_cab_c_right"
+          ]
+        }
+      },
+      "1087778564": {
+        "label": "USC Gate 1",
+        "gap_out": {
+          "group_a_e2": [
+            "e2_usc_1_a_left",
+            "e2_usc_1_a_right"
+          ],
+          "group_b_e2": [
+            "e2_usc_1_d_left",
+            "e2_usc_1_d_right"
+          ]
+        },
+        "kpi_only_e1": [
+          "e1_usc_1_b",
+          "e1_usc_1_f_left",
+          "e1_usc_1_g_right"
+        ],
+        "campus_entry": [
+          "e1_usc_1_e",
+          "e2_usc_1_e"
+        ]
+      },
+      "cluster_1087778544_5222533060": {
+        "label": "USC Gate 2",
+        "gap_out": {
+          "group_a_e2": [
+            "e2_usc_2_a_left",
+            "e2_usc_2_a_right"
+          ],
+          "group_b_e2": [
+            "e2_usc_2_b_left",
+            "e2_usc_2_b_right"
+          ]
+        },
+        "actuated": {
+          "max_green": 90,
+          "per_group_gap_out": true,
+          "queue_priority_mode": "gate2_main_b"
+        },
+        "kpi_only_e1": [
+          "e1_usc_2_c_right",
+          "e1_usc_2_d_left"
+        ]
+      },
+      "cluster1519100521_cluster_324580480_5222533058": {
+        "label": "USC Gate 3",
+        "gap_out": {
+          "group_a_e2": [
+            "e2_usc_3_b_left",
+            "e2_usc_3_b_right"
+          ],
+          "group_b_e2": [
+            "e2_usc_3_c_left",
+            "e2_usc_3_c_right"
+          ]
+        },
+        "kpi_only": [
+          "e1_usc_3_a_1"
+        ],
+        "kpi_upstream": [
+          "e2_usc_3_a",
+          "e1_usc_3_a"
+        ],
+        "overflow_reroute": [
+          "e2_usc_3_d",
+          "e1_usc_3_d"
+        ]
+      }
+    }
   },
   "person_demand": {
     "_notes": [

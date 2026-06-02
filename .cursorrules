@@ -27,15 +27,17 @@ VEHICLE RULES:
 BUS STOP RULES:
 - bus_stop.add.xml is AUTHORITATIVE for stop lane/position — config edge values are docs only
 - bs_8 (USC Gate Bunzel A): conditional, active 21600–72000, lane 539763476#1_0
+- bs_9 (USC Gate Bunzel B): primary, lane 1519100542_1 (relocated from -39819194#36_1; routes use -39819194#36 then 1519100542)
 - bs_14 (USC Gate Bunzel C): conditional_dual, primary 0–21600 and 72000–82800, overflow during school hours
 - get_stops_for_band(route_id, band_id) is single source of truth for stop lists
 - FixedTimeController uses STATIC XML stops only — no runtime stop switching (intentional baseline)
 - ActuatedGapOutController manages bs_8/bs_14 switching via TraCI
 
 DETECTOR RULES:
-- Aggregate E2 detectors (e2_usc_1_a_left, etc.) used by ActuatedGapOut for gap-out control
-- Per-vtype E2 detectors (e2_usc_1_a_left_car, _moto, _puv) are passive — read by KpiCollector only
-- All 20 E1 and 30 E2 detector IDs must match detector.add.xml exactly
+- Aggregate E2 detectors used by ActuatedGapOut for gap-out control (see signal_control.detector_groups)
+- Per-vtype E2 detectors (e2_usc_1_a_left_car, _moto, _puv) are passive — commented out in detector.add.xml
+- Study inventory: 27 E1 and 21 E2 detector IDs in sumo_assets/detector.add.xml
+- e2_usc_3_d / e1_usc_3_d: USC Gate 3 corridor overflow reroute (actuated only), not gap-out
 
 TAZ RULES:
 - taz_4 (USC entry): sink_only during peak_1, campus_balance tracks entries for exit generation
