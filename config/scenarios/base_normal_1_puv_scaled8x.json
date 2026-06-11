@@ -1,0 +1,28 @@
+{
+  "id": "base_normal_1_puv_scaled8x",
+  "label": "Base — normal 1 with 8x PUV frequency",
+  "run_mode": "isolated",
+  "time_band_id": "normal_1",
+  "demand_stem": "02_base_normal_1",
+  "sumo_begin": 17701,
+  "sumo_end": 23400,
+  "kpi_collection_begin": 18001,
+  "kpi_collection_end": 23400,
+  "warmup_duration": 300,
+  "warmup_source_band": "offpeak_1",
+  "step_length": 0.5,
+  "demand_multiplier": 1.0,
+  "puv_frequency_multiplier": 1.0,
+  "puv_frequency_multiplier_by_band": {
+    "normal_1": 8.0
+  },
+  "seed_range_start": 42,
+  "seed_count": 30,
+  "active_routes": [
+    "talamban_to_center",
+    "center_to_talamban",
+    "center_to_mandaue",
+    "mandaue_to_center"
+  ],
+  "notes": "Same private demand as base_normal_1; PUV (traditional/modern/bus) frequency scaled 8x in normal_1 via puv_frequency_multiplier_by_band."
+}
