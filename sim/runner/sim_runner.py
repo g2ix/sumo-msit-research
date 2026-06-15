@@ -25,6 +25,7 @@ from sim.builder.config_parser import ConfigParser
 from sim.builder.demand_parser import DemandParser, DemandResult, build_corridor_private_demand_volumes
 from sim.builder.route_builder import RouteBuilder, _merge_supplement_into_main_route_file
 from sim.builder.sumocfg_builder import SumoCfgBuilder
+from sim.collectors.kpi_collector import KpiCollector
 from sim.controllers.puv_stop_manager import PuvStopManager
 from sim.runner.person_trace import (
     PersonTraceCollector,
@@ -365,12 +366,14 @@ class SimRunner:
                 "sumo_end": scenario.get("sumo_end"),
                 "step_length": scenario.get("step_length"),
                 "kpi_collection_begin": scenario.get("kpi_collection_begin"),
+                "kpi_collection_end": scenario.get("kpi_collection_end"),
             }
 
             sumo_begin = float(scenario["sumo_begin"])
             sumo_end = float(scenario["sumo_end"])
             step_length = float(scenario["step_length"])
             kpi_collection_begin = float(scenario.get("kpi_collection_begin", sumo_begin))
+            kpi_collection_end = float(scenario.get("kpi_collection_end", sumo_end))
 
             net_path = sumo_net_path_for_algorithm(self._project_root, self._algorithm)
             summary["sumo_net_path"] = str(net_path)
@@ -536,6 +539,7 @@ class SimRunner:
 
             controller: BaseController | None = None
             puv_stop_manager: PuvStopManager | None = None
+            kpi_collector: KpiCollector | None = None
             try:
                 if self._algorithm == "fixed":
                     controller = FixedTimeController(traci, config_parser)
@@ -551,6 +555,15 @@ class SimRunner:
                     puv_stop_manager = PuvStopManager(traci, config_parser, stochastic)
                 else:
                     puv_stop_manager = None
+
+                detector_xml = self._project_root / "sumo_assets" / "detector.add.xml"
+                kpi_collector = KpiCollector(
+                    traci,
+                    kpi_collection_begin,
+                    kpi_collection_end,
+                    detector_xml,
+                    puv_stop_manager=puv_stop_manager,
+                )
 
                 try:
                     controller.on_start()
@@ -662,8 +675,11 @@ class SimRunner:
                         except Exception as e:
                             logger.warning("person trace at t=%.1f: %s", sim_time, e)
 
-                    if sim_time >= kpi_collection_begin:
-                        pass  # Phase 4: KpiCollector.collect()
+                    if kpi_collector is not None:
+                        try:
+                            kpi_collector.maybe_collect(sim_time, current_band)
+                        except Exception as e:
+                            logger.warning("KpiCollector.maybe_collect at t=%s: %s", sim_time, e)
 
                     sec = int(sim_time)
                     if sec > 0 and sec % 60 == 0 and sec != last_progress_sec:
@@ -690,6 +706,13 @@ class SimRunner:
                         time.sleep(gui_step_sleep if gui_step_sleep is not None else 0.02)
 
                 summary["completed"] = summary.get("traci_fatal") is not True
+                if kpi_collector is not None:
+                    tripinfo_path = self._output_dir / self._run_id / "tripinfo.xml"
+                    try:
+                        kpi_collector.finalize_from_tripinfo(tripinfo_path)
+                        summary["kpi"] = kpi_collector.get_kpi_summary()
+                    except Exception as e:
+                        logger.warning("KpiCollector finalize failed: %s", e)
                 if person_trace is not None:
                     try:
                         summary["person_trace"] = person_trace.finalize(

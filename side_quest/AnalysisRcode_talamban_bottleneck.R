@@ -130,7 +130,10 @@ for (i in seq_len(nrow(manifest))) {
   if (!is.null(tmp) && nrow(tmp) > 0) {
     tmp$scenario <- manifest$scenario[i]
     tmp$run <- manifest$run[i]
-    tmp$signal <- ifelse(grepl("_actuated_", manifest$run[i]), "actuated", "fixed")
+    tmp$signal <- ifelse(
+      grepl("_actuated_", manifest$run[i]), "actuated",
+      ifelse(grepl("_ppo_", manifest$run[i]), "ppo", "fixed")
+    )
     all_data <- bind_rows(all_data, tmp)
   }
 }

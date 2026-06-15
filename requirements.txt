@@ -7,5 +7,7 @@ numpy
 scipy
 pydantic
 python-dotenv
+# CPU-only PyTorch (Windows-safe; install with: pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu)
+torch==2.5.1+cpu
 stable-baselines3
 gymnasium

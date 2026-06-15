@@ -1,0 +1,913 @@
+scenario,run_id,detector_id,detector_class,junction_id,junction_label,functional_group,interval_index,interval_start_s,interval_end_s,e1_flow,e1_speed,e1_occupancy_pct,e2_occupancy_pct,e2_speed,veh_count
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,300.0,4.9188,110.48832775919733,,,25.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,456.0,6.9375,79.63993311036789,,,38.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,468.0,9.753055555555555,37.677558528428094,,,39.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,1032.0,6.154109589041096,57.58698996655518,,,86.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,204.0,6.153333333333333,29.60959866220736,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,348.0,10.010357142857144,8.307859531772577,,,29.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,252.0,9.5235,8.27989966555184,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,840.0,9.588709677419354,12.69665551839465,,,70.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,59,17700.0,18000.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,168.0,6.875,16.55066889632107,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,396.0,8.961428571428572,38.77016722408027,,,33.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,59,17700.0,18000.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,59,17700.0,18000.0,180.0,11.001538461538463,1.9073913043478259,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,59,17700.0,18000.0,384.0,10.261199999999999,3.325451505016723,,,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,300.0,12.0448,2.8523411371237457,,,25.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,828.0,10.89640625,6.76371237458194,,,69.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,192.0,8.424,2.2971237458193983,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,348.0,11.1876,2.7900334448160535,,,29.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,59,17700.0,18000.0,336.0,10.787407407407407,2.8302341137123745,,,28.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,59,17700.0,18000.0,228.0,12.743157894736843,2.052073578595318,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,59,17700.0,18000.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,59,17700.0,18000.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,372.0,8.833666666666666,15.248327759197325,,,31.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,624.0,8.9224,16.527090301003344,,,52.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,204.0,8.313529411764707,11.961538461538462,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,59,17700.0,18000.0,312.0,8.729565217391304,4.283913043478261,,,26.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,59,17700.0,18000.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,59,17700.0,18000.0,,,,39.91,0.94,45.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,59,17700.0,18000.0,,,,40.6,1.29,66.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,59,17700.0,18000.0,,,,23.8,1.74,40.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,59,17700.0,18000.0,,,,33.3,2.81,95.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,59,17700.0,18000.0,,,,11.25,1.71,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,59,17700.0,18000.0,,,,3.48,8.79,35.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,59,17700.0,18000.0,,,,5.39,5.56,28.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,59,17700.0,18000.0,,,,9.99,7.44,83.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,59,17700.0,18000.0,,,,10.08,1.45,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,59,17700.0,18000.0,,,,19.51,1.97,48.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,59,17700.0,18000.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,59,17700.0,18000.0,,,,2.83,11.89,33.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,59,17700.0,18000.0,,,,6.82,9.91,74.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,59,17700.0,18000.0,,,,1.88,8.5,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,59,17700.0,18000.0,,,,2.81,10.92,34.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,59,17700.0,18000.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,59,17700.0,18000.0,,,,8.66,4.24,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,59,17700.0,18000.0,,,,10.34,5.26,59.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,59,17700.0,18000.0,,,,6.87,3.26,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,59,17700.0,18000.0,,,,8.04,3.32,30.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,59,17700.0,18000.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,264.0,4.075,46.70173333333334,,,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,384.0,5.705517241379311,52.44433333333333,,,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,156.0,7.745384615384615,16.2151,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,636.0,5.654255319148936,47.24386666666667,,,53.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,240.0,6.3645000000000005,30.500866666666667,,,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,300.0,9.8508,9.616066666666667,,,25.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,120.0,7.263,11.080466666666666,,,10.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,660.0,10.985294117647058,6.737233333333333,,,55.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,60,18000.0,18300.0,168.0,4.758571428571429,4.5637,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,348.0,5.5060714285714285,44.256299999999996,,,29.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,444.0,6.755757575757576,47.334300000000006,,,37.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,60,18000.0,18300.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,60,18000.0,18300.0,60.0,8.928,0.6788000000000001,,,5.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,60,18000.0,18300.0,324.0,9.285,3.9819999999999998,,,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,240.0,11.834999999999999,2.1345666666666667,,,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,552.0,11.826666666666668,5.088166666666667,,,46.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,264.0,8.370454545454546,12.601700000000001,,,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,408.0,8.838387096774193,14.945433333333334,,,34.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,60,18000.0,18300.0,384.0,10.256551724137932,4.179133333333334,,,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,60,18000.0,18300.0,144.0,12.3075,1.4037,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,60,18000.0,18300.0,192.0,4.544,5.184566666666666,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,60,18000.0,18300.0,228.0,4.442631578947368,6.066633333333334,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,216.0,9.806666666666667,2.6588333333333334,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,504.0,11.25675,8.465366666666666,,,42.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,384.0,8.961379310344828,12.137533333333332,,,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,60,18000.0,18300.0,312.0,8.248695652173913,17.797700000000003,,,26.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,60,18000.0,18300.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,60,18000.0,18300.0,,,,20.84,0.83,25.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,60,18000.0,18300.0,,,,23.83,1.46,41.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,60,18000.0,18300.0,,,,7.45,1.63,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,60,18000.0,18300.0,,,,20.81,3.46,64.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,60,18000.0,18300.0,,,,7.92,3.3,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,60,18000.0,18300.0,,,,5.25,6.72,30.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,60,18000.0,18300.0,,,,5.9,2.27,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,60,18000.0,18300.0,,,,7.48,8.87,58.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,60,18000.0,18300.0,,,,24.96,1.37,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,60,18000.0,18300.0,,,,36.33,1.36,57.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,60,18000.0,18300.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,60,18000.0,18300.0,,,,2.32,11.27,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,60,18000.0,18300.0,,,,5.62,10.83,48.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,60,18000.0,18300.0,,,,6.28,5.03,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,60,18000.0,18300.0,,,,7.75,5.74,40.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,60,18000.0,18300.0,,,,17.86,1.37,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,60,18000.0,18300.0,,,,2.96,6.6,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,60,18000.0,18300.0,,,,5.43,10.19,47.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,60,18000.0,18300.0,,,,6.61,5.23,35.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,60,18000.0,18300.0,,,,7.62,5.25,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,60,18000.0,18300.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,60.0,8.906,14.562066666666666,,,5.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,264.0,6.454999999999999,17.097833333333334,,,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,204.0,8.286470588235295,10.284600000000001,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,408.0,6.4184375000000005,39.6556,,,34.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,192.0,7.9,8.734566666666666,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,372.0,9.899354838709677,6.2668,,,31.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,192.0,9.160625,6.2268,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,552.0,10.02139534883721,7.0511333333333335,,,46.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,61,18300.0,18600.0,204.0,4.896875,3.7293666666666665,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,192.0,6.56,7.5511333333333335,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,432.0,8.312000000000001,29.499466666666667,,,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,61,18300.0,18600.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,61,18300.0,18600.0,84.0,10.295714285714284,0.9403333333333334,,,7.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,61,18300.0,18600.0,324.0,9.9356,4.805233333333333,,,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,228.0,12.084736842105263,1.8940333333333335,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,492.0,11.765675675675675,4.177133333333334,,,41.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,144.0,11.334166666666667,1.2910000000000001,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,312.0,10.2252,4.5831,,,26.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,61,18300.0,18600.0,276.0,11.397272727272728,2.548766666666667,,,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,61,18300.0,18600.0,192.0,12.386875,1.7148333333333334,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,61,18300.0,18600.0,156.0,3.863846153846154,4.0027,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,61,18300.0,18600.0,168.0,4.277692307692307,3.3156,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,144.0,11.701818181818181,1.4335,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,552.0,11.605434782608697,5.0556,,,46.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,192.0,7.516875,3.5050666666666666,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,61,18300.0,18600.0,192.0,7.384375,5.567166666666667,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,61,18300.0,18600.0,24.0,0.915,25.5475,,,2.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,61,18300.0,18600.0,,,,2.95,1.92,9.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,61,18300.0,18600.0,,,,6.67,4.65,35.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,61,18300.0,18600.0,,,,4.17,4.29,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,61,18300.0,18600.0,,,,15.32,3.19,50.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,61,18300.0,18600.0,,,,4.4,4.34,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,61,18300.0,18600.0,,,,5.5,7.55,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,61,18300.0,18600.0,,,,8.46,1.82,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,61,18300.0,18600.0,,,,7.6,7.72,53.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,61,18300.0,18600.0,,,,9.61,1.63,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,61,18300.0,18600.0,,,,17.16,3.08,49.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,61,18300.0,18600.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,61,18300.0,18600.0,,,,2.17,11.37,25.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,61,18300.0,18600.0,,,,4.68,9.69,46.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,61,18300.0,18600.0,,,,1.34,9.69,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,61,18300.0,18600.0,,,,3.74,9.01,31.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,61,18300.0,18600.0,,,,8.63,1.94,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,61,18300.0,18600.0,,,,1.43,10.32,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,61,18300.0,18600.0,,,,4.81,11.45,48.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,61,18300.0,18600.0,,,,3.3,4.79,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,61,18300.0,18600.0,,,,5.22,4.79,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,61,18300.0,18600.0,,,,6.54,1.02,3.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,84.0,5.081428571428572,5.140666666666667,,,7.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,288.0,7.107083333333333,17.126833333333334,,,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,156.0,6.090769230769231,15.425933333333333,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,480.0,5.267837837837837,39.85156666666666,,,40.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,180.0,7.890666666666666,5.764466666666666,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,360.0,9.400344827586208,6.2233,,,30.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,84.0,8.55,13.4436,,,7.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,564.0,10.423111111111112,8.367433333333333,,,47.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,62,18600.0,18900.0,192.0,5.1033333333333335,3.1905,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,168.0,7.986428571428571,3.6027,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,372.0,8.941666666666666,14.8637,,,31.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,62,18600.0,18900.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,62,18600.0,18900.0,12.0,11.03,0.06043333333333333,,,1.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,62,18600.0,18900.0,228.0,9.991111111111111,2.6566,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,288.0,12.04625,2.2547333333333333,,,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,384.0,11.44625,3.8737000000000004,,,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,180.0,9.710666666666667,3.5638666666666667,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,252.0,10.115238095238094,11.297066666666666,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,62,18600.0,18900.0,216.0,11.04375,2.0734999999999997,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,62,18600.0,18900.0,144.0,12.715000000000002,1.0948,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,62,18600.0,18900.0,168.0,3.5992307692307692,6.244466666666667,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,62,18600.0,18900.0,168.0,4.973571428571428,3.0974333333333335,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,192.0,9.45625,9.9934,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,372.0,9.648387096774194,23.063033333333333,,,31.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,156.0,9.267692307692307,6.331266666666667,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,62,18600.0,18900.0,252.0,8.0685,14.213666666666668,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,62,18600.0,18900.0,48.0,0.6074999999999999,42.79026666666667,,,4.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,62,18600.0,18900.0,,,,2.17,1.71,11.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,62,18600.0,18900.0,,,,6.3,4.7,33.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,62,18600.0,18900.0,,,,5.0,3.11,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,62,18600.0,18900.0,,,,14.83,3.71,48.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,62,18600.0,18900.0,,,,4.99,3.81,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,62,18600.0,18900.0,,,,4.78,7.67,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,62,18600.0,18900.0,,,,7.57,1.11,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,62,18600.0,18900.0,,,,6.36,9.16,52.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,62,18600.0,18900.0,,,,7.6,2.24,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,62,18600.0,18900.0,,,,16.93,2.66,44.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,62,18600.0,18900.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,62,18600.0,18900.0,,,,2.27,11.63,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,62,18600.0,18900.0,,,,5.14,8.75,35.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,62,18600.0,18900.0,,,,1.61,7.98,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,62,18600.0,18900.0,,,,5.39,6.87,29.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,62,18600.0,18900.0,,,,8.82,1.7,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,62,18600.0,18900.0,,,,3.67,5.09,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,62,18600.0,18900.0,,,,11.45,5.23,34.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,62,18600.0,18900.0,,,,2.61,6.8,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,62,18600.0,18900.0,,,,3.99,5.91,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,62,18600.0,18900.0,,,,9.01,1.0,5.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,60.0,8.884,0.6137333333333334,,,5.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,240.0,8.4405,6.4186,,,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,204.0,6.628235294117648,13.095133333333333,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,420.0,7.0546875,20.545,,,35.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,180.0,7.098666666666667,11.904133333333332,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,360.0,9.943000000000001,5.8215,,,30.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,96.0,7.89875,4.6678999999999995,,,8.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,576.0,9.045,12.029533333333333,,,48.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,63,18900.0,19200.0,204.0,4.483333333333333,4.1098333333333334,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,180.0,8.108,15.116233333333334,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,324.0,8.40148148148148,37.709300000000006,,,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,63,18900.0,19200.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,63,18900.0,19200.0,24.0,11.075,0.2708666666666667,,,2.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,63,18900.0,19200.0,192.0,9.920666666666667,2.58,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,204.0,12.530588235294118,1.8242,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,480.0,11.103157894736842,4.560533333333334,,,40.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,192.0,12.057142857142859,1.6249333333333333,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,168.0,10.305714285714286,2.7631333333333337,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,63,18900.0,19200.0,168.0,11.045384615384616,1.6112333333333333,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,63,18900.0,19200.0,144.0,12.519166666666665,1.1892333333333334,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,63,18900.0,19200.0,192.0,3.4746666666666663,7.774166666666667,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,63,18900.0,19200.0,156.0,4.585833333333333,3.0612,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,156.0,10.494615384615384,2.799466666666667,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,408.0,11.450000000000001,4.2716666666666665,,,34.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,132.0,9.022222222222222,4.478566666666667,,,11.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,63,18900.0,19200.0,204.0,9.027857142857142,8.393866666666666,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,63,18900.0,19200.0,36.0,0.8566666666666668,34.74613333333333,,,3.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,63,18900.0,19200.0,,,,0.62,3.55,6.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,63,18900.0,19200.0,,,,4.9,5.44,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,63,18900.0,19200.0,,,,4.93,2.69,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,63,18900.0,19200.0,,,,11.95,4.65,54.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,63,18900.0,19200.0,,,,4.77,4.7,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,63,18900.0,19200.0,,,,5.44,7.6,37.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,63,18900.0,19200.0,,,,8.43,1.7,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,63,18900.0,19200.0,,,,9.41,6.14,56.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,63,18900.0,19200.0,,,,7.69,1.7,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,63,18900.0,19200.0,,,,23.25,1.88,40.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,63,18900.0,19200.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,63,18900.0,19200.0,,,,2.19,11.57,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,63,18900.0,19200.0,,,,4.85,9.93,42.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,63,18900.0,19200.0,,,,1.34,11.79,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,63,18900.0,19200.0,,,,2.14,10.6,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,63,18900.0,19200.0,,,,6.47,2.38,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,63,18900.0,19200.0,,,,1.82,9.34,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,63,18900.0,19200.0,,,,4.61,8.83,38.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,63,18900.0,19200.0,,,,3.55,3.92,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,63,18900.0,19200.0,,,,4.0,5.02,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,63,18900.0,19200.0,,,,7.27,1.05,4.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,36.0,6.243333333333333,0.7442333333333334,,,3.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,300.0,8.4872,15.342966666666667,,,25.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,180.0,6.830666666666667,6.928999999999999,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,480.0,6.148461538461539,24.360966666666666,,,40.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,240.0,5.0465,21.1744,,,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,384.0,10.0475,7.2350666666666665,,,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,132.0,7.584545454545454,2.1129666666666664,,,11.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,516.0,10.051190476190476,7.3011,,,43.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,64,19200.0,19500.0,216.0,4.881764705882353,3.769533333333333,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,204.0,7.003529411764706,13.0577,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,384.0,7.931153846153847,47.333666666666666,,,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,64,19200.0,19500.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,64,19200.0,19500.0,84.0,9.872857142857143,0.8579,,,7.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,64,19200.0,19500.0,228.0,9.418888888888889,3.4,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,180.0,12.648666666666665,1.4052,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,432.0,11.615588235294117,3.5627999999999997,,,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,180.0,9.66,8.571533333333333,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,192.0,8.618,11.037366666666667,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,64,19200.0,19500.0,144.0,11.326363636363636,1.5071999999999999,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,64,19200.0,19500.0,96.0,12.393749999999999,0.8248666666666666,,,8.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,64,19200.0,19500.0,132.0,4.168181818181818,3.660766666666667,,,11.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,64,19200.0,19500.0,180.0,4.5840000000000005,3.7532666666666668,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,144.0,10.478333333333333,9.407833333333333,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,408.0,10.902424242424242,12.887433333333334,,,34.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,180.0,8.082,9.0445,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,64,19200.0,19500.0,132.0,10.026,3.2613666666666665,,,11.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,64,19200.0,19500.0,48.0,1.2075,23.026733333333336,,,4.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,64,19200.0,19500.0,,,,1.11,1.1,6.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,64,19200.0,19500.0,,,,7.03,4.57,30.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,64,19200.0,19500.0,,,,3.41,3.79,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,64,19200.0,19500.0,,,,13.57,4.1,53.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,64,19200.0,19500.0,,,,6.8,2.9,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,64,19200.0,19500.0,,,,4.48,8.96,40.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,64,19200.0,19500.0,,,,10.32,1.35,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,64,19200.0,19500.0,,,,8.06,6.72,48.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,64,19200.0,19500.0,,,,9.07,1.64,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,64,19200.0,19500.0,,,,20.46,2.34,47.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,64,19200.0,19500.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,64,19200.0,19500.0,,,,1.71,12.1,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,64,19200.0,19500.0,,,,3.99,9.16,38.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,64,19200.0,19500.0,,,,2.93,6.02,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,64,19200.0,19500.0,,,,4.61,6.27,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,64,19200.0,19500.0,,,,7.29,1.75,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,64,19200.0,19500.0,,,,3.73,5.32,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,64,19200.0,19500.0,,,,7.47,6.16,38.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,64,19200.0,19500.0,,,,2.75,7.05,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,64,19200.0,19500.0,,,,3.3,4.9,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,64,19200.0,19500.0,,,,7.36,1.05,4.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,84.0,7.075714285714286,1.5282333333333333,,,7.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,276.0,8.158260869565218,9.879933333333334,,,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,144.0,6.973333333333334,2.849733333333333,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,612.0,7.550408163265307,23.771266666666666,,,51.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,240.0,6.9395,11.786233333333334,,,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,432.0,8.975142857142856,11.7459,,,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,120.0,7.3790000000000004,7.508133333333333,,,10.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,648.0,9.53423076923077,12.358833333333333,,,54.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,65,19500.0,19800.0,180.0,4.535333333333333,3.9467,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,372.0,7.952413793103449,47.74316666666667,,,31.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,288.0,6.809583333333333,41.498333333333335,,,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,65,19500.0,19800.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,65,19500.0,19800.0,84.0,10.59,0.8946666666666666,,,7.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,65,19500.0,19800.0,228.0,9.861052631578946,2.9192666666666667,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,300.0,12.425416666666665,2.4429333333333334,,,25.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,516.0,11.268048780487804,4.455733333333334,,,43.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,276.0,8.883181818181818,4.308033333333333,,,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,336.0,9.895714285714286,4.8507,,,28.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,65,19500.0,19800.0,288.0,11.119565217391305,2.4655666666666667,,,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,65,19500.0,19800.0,204.0,12.398823529411764,1.8898666666666668,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,65,19500.0,19800.0,192.0,3.4775,7.072433333333334,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,65,19500.0,19800.0,156.0,4.7092307692307696,2.7237333333333336,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,204.0,9.154117647058824,10.7965,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,432.0,11.219166666666666,5.3331333333333335,,,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,180.0,7.894666666666667,8.5672,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,65,19500.0,19800.0,264.0,8.510454545454545,14.4964,,,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,65,19500.0,19800.0,24.0,1.115,22.391266666666667,,,2.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,65,19500.0,19800.0,,,,1.29,3.8,8.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,65,19500.0,19800.0,,,,4.74,5.87,31.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,65,19500.0,19800.0,,,,3.9,3.16,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,65,19500.0,19800.0,,,,12.37,4.97,63.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,65,19500.0,19800.0,,,,4.76,5.08,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,65,19500.0,19800.0,,,,5.97,8.09,41.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,65,19500.0,19800.0,,,,6.92,2.01,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,65,19500.0,19800.0,,,,9.1,6.36,59.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,65,19500.0,19800.0,,,,16.2,1.7,34.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,65,19500.0,19800.0,,,,27.31,1.43,43.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,65,19500.0,19800.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,65,19500.0,19800.0,,,,2.56,11.79,26.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,65,19500.0,19800.0,,,,5.4,9.2,47.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,65,19500.0,19800.0,,,,5.46,5.64,29.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,65,19500.0,19800.0,,,,3.59,9.43,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,65,19500.0,19800.0,,,,7.87,2.05,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,65,19500.0,19800.0,,,,4.91,4.92,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,65,19500.0,19800.0,,,,4.62,8.33,38.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,65,19500.0,19800.0,,,,7.41,3.92,28.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,65,19500.0,19800.0,,,,7.79,3.84,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,65,19500.0,19800.0,,,,5.65,1.16,4.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,84.0,6.341428571428572,6.223800000000001,,,7.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,252.0,7.7026315789473685,8.535933333333334,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,276.0,8.054782608695652,4.829266666666666,,,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,396.0,4.94625,50.156733333333335,,,33.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,192.0,7.419375,12.522766666666666,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,372.0,9.915483870967742,8.762,,,31.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,132.0,6.501818181818181,20.698900000000002,,,11.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,624.0,10.467450980392158,8.906033333333333,,,52.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,66,19800.0,20100.0,240.0,4.678947368421053,6.153766666666666,,,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,240.0,7.769500000000001,16.41156666666667,,,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,276.0,8.153636363636364,49.74006666666667,,,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,66,19800.0,20100.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,66,19800.0,20100.0,60.0,8.256,1.1068,,,5.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,66,19800.0,20100.0,144.0,10.201818181818181,1.7292999999999998,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,216.0,11.82611111111111,2.2862333333333336,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,480.0,11.684736842105263,4.356166666666667,,,40.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,108.0,7.60875,6.658733333333333,,,9.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,228.0,9.695,8.779266666666667,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,66,19800.0,20100.0,192.0,11.666666666666666,1.5976,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,66,19800.0,20100.0,156.0,12.17153846153846,1.5318333333333334,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,66,19800.0,20100.0,180.0,4.244,6.5069,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,66,19800.0,20100.0,228.0,4.27,6.520366666666667,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,204.0,9.888235294117647,2.7163999999999997,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,384.0,10.340625,18.9897,,,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,192.0,7.934,8.991933333333334,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,66,19800.0,20100.0,252.0,7.167,10.2101,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,66,19800.0,20100.0,36.0,0.35333333333333333,33.31373333333334,,,3.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,66,19800.0,20100.0,,,,1.91,3.65,11.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,66,19800.0,20100.0,,,,4.71,5.46,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,66,19800.0,20100.0,,,,5.89,3.99,33.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,66,19800.0,20100.0,,,,19.46,2.77,70.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,66,19800.0,20100.0,,,,4.0,4.68,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,66,19800.0,20100.0,,,,4.66,8.64,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,66,19800.0,20100.0,,,,11.08,1.75,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,66,19800.0,20100.0,,,,7.25,8.84,55.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,66,19800.0,20100.0,,,,11.9,1.91,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,66,19800.0,20100.0,,,,29.63,1.42,37.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,66,19800.0,20100.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,66,19800.0,20100.0,,,,2.67,11.04,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,66,19800.0,20100.0,,,,5.27,9.31,41.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,66,19800.0,20100.0,,,,3.15,3.94,9.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,66,19800.0,20100.0,,,,4.09,7.29,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,66,19800.0,20100.0,,,,18.2,1.51,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,66,19800.0,20100.0,,,,2.61,6.39,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,66,19800.0,20100.0,,,,8.46,6.54,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,66,19800.0,20100.0,,,,3.74,4.57,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,66,19800.0,20100.0,,,,4.02,5.7,29.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,66,19800.0,20100.0,,,,8.6,1.06,5.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,72.0,7.113333333333333,4.958666666666667,,,6.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,264.0,8.462727272727273,12.501666666666667,,,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,216.0,5.845555555555555,30.344800000000003,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,480.0,4.146315789473684,57.8815,,,40.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,240.0,8.6495,5.081200000000001,,,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,324.0,10.014074074074074,10.0602,,,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,108.0,8.393333333333334,3.2538,,,9.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,552.0,9.209999999999999,9.297166666666667,,,46.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,67,20100.0,20400.0,180.0,4.791333333333333,3.2634333333333334,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,240.0,6.515789473684211,38.24326666666666,,,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,324.0,6.786153846153846,55.3091,,,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,67,20100.0,20400.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,67,20100.0,20400.0,36.0,10.23,0.39503333333333335,,,3.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,67,20100.0,20400.0,252.0,8.913,3.566,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,264.0,11.936363636363637,1.996433333333333,,,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,396.0,11.06151515151515,4.230166666666666,,,33.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,132.0,11.592727272727272,1.1650666666666667,,,11.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,240.0,10.622499999999999,2.7681,,,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,67,20100.0,20400.0,228.0,10.917058823529413,2.2651,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,67,20100.0,20400.0,168.0,12.702857142857143,1.323,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,67,20100.0,20400.0,168.0,3.6064285714285718,6.2016,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,67,20100.0,20400.0,144.0,4.389166666666667,2.8264666666666667,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,168.0,10.022142857142857,3.1263666666666667,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,396.0,9.903870967741934,17.1203,,,33.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,84.0,8.629999999999999,1.9357666666666666,,,7.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,67,20100.0,20400.0,228.0,7.913529411764706,9.828966666666666,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,67,20100.0,20400.0,48.0,1.0775,23.6381,,,4.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,67,20100.0,20400.0,,,,1.44,2.93,6.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,67,20100.0,20400.0,,,,6.88,4.41,29.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,67,20100.0,20400.0,,,,6.53,3.32,29.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,67,20100.0,20400.0,,,,22.56,2.45,60.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,67,20100.0,20400.0,,,,4.19,5.26,25.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,67,20100.0,20400.0,,,,5.6,7.13,35.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,67,20100.0,20400.0,,,,9.95,1.51,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,67,20100.0,20400.0,,,,8.25,7.62,49.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,67,20100.0,20400.0,,,,16.57,1.44,29.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,67,20100.0,20400.0,,,,31.3,1.25,49.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,67,20100.0,20400.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,67,20100.0,20400.0,,,,2.26,11.45,28.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,67,20100.0,20400.0,,,,5.3,8.4,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,67,20100.0,20400.0,,,,1.17,11.89,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,67,20100.0,20400.0,,,,3.09,9.28,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,67,20100.0,20400.0,,,,9.68,1.44,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,67,20100.0,20400.0,,,,1.92,8.28,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,67,20100.0,20400.0,,,,8.83,6.53,39.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,67,20100.0,20400.0,,,,0.9,7.61,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,67,20100.0,20400.0,,,,3.83,7.11,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,67,20100.0,20400.0,,,,5.76,1.04,4.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,108.0,10.011111111111111,1.1262,,,9.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,360.0,6.5744827586206895,18.4986,,,30.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,168.0,6.405,21.857400000000002,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,468.0,6.097105263157895,48.4156,,,39.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,252.0,5.840476190476191,24.936133333333334,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,456.0,10.683235294117647,6.953333333333333,,,38.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,180.0,5.85,22.9211,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,732.0,9.800689655172414,10.0649,,,61.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,68,20400.0,20700.0,228.0,5.1305555555555555,3.8772,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,228.0,7.191052631578947,30.675033333333335,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,492.0,9.016052631578948,13.552,,,41.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,68,20400.0,20700.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,68,20400.0,20700.0,96.0,9.551428571428572,1.0469,,,8.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,68,20400.0,20700.0,324.0,9.500434782608695,4.4394,,,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,348.0,11.863793103448277,2.8828,,,29.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,564.0,11.259347826086955,5.388166666666667,,,47.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,228.0,7.307777777777777,7.436533333333333,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,372.0,9.144333333333332,10.4489,,,31.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,68,20400.0,20700.0,324.0,10.595999999999998,3.238366666666667,,,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,68,20400.0,20700.0,288.0,12.477083333333333,2.1653333333333333,,,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,68,20400.0,20700.0,168.0,3.8376923076923077,4.614866666666667,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,68,20400.0,20700.0,192.0,4.7212499999999995,4.033666666666666,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,228.0,9.116315789473685,6.9385,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,528.0,10.402619047619048,9.506400000000001,,,44.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,240.0,8.477894736842106,10.209033333333334,,,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,68,20400.0,20700.0,348.0,7.603333333333333,10.533933333333334,,,29.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,68,20400.0,20700.0,48.0,0.64,40.831066666666665,,,4.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,68,20400.0,20700.0,,,,1.99,3.0,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,68,20400.0,20700.0,,,,6.85,5.46,43.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,68,20400.0,20700.0,,,,7.16,2.53,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,68,20400.0,20700.0,,,,19.68,2.77,61.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,68,20400.0,20700.0,,,,6.11,3.91,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,68,20400.0,20700.0,,,,5.73,8.26,45.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,68,20400.0,20700.0,,,,11.0,1.74,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,68,20400.0,20700.0,,,,10.23,7.21,66.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,68,20400.0,20700.0,,,,11.53,1.45,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,68,20400.0,20700.0,,,,18.13,2.6,57.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,68,20400.0,20700.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,68,20400.0,20700.0,,,,3.31,10.86,37.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,68,20400.0,20700.0,,,,5.66,9.66,50.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,68,20400.0,20700.0,,,,4.16,4.39,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,68,20400.0,20700.0,,,,6.71,6.39,38.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,68,20400.0,20700.0,,,,7.67,1.96,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,68,20400.0,20700.0,,,,4.32,4.66,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,68,20400.0,20700.0,,,,6.79,8.07,50.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,68,20400.0,20700.0,,,,3.95,7.26,29.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,68,20400.0,20700.0,,,,7.24,4.23,37.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,68,20400.0,20700.0,,,,10.6,1.02,5.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,48.0,8.7475,0.5367,,,4.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,240.0,7.177368421052631,15.727400000000001,,,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,192.0,4.527333333333333,92.30083333333333,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,336.0,4.206521739130435,97.22386666666667,,,28.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,240.0,4.76,21.5239,,,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,300.0,6.765833333333333,77.65943333333334,,,25.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,168.0,10.176428571428572,1.7459999999999998,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,636.0,10.087307692307691,7.148333333333333,,,53.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,69,20700.0,21000.0,156.0,4.653076923076923,3.209566666666667,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,120.0,6.371,11.977233333333334,,,10.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,252.0,7.2355,32.763666666666666,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,69,20700.0,21000.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,69,20700.0,21000.0,72.0,11.248333333333333,0.5955,,,6.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,69,20700.0,21000.0,168.0,9.574615384615385,1.8028666666666666,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,240.0,11.937999999999999,2.276,,,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,552.0,11.258333333333335,4.835866666666667,,,46.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,120.0,11.234444444444444,1.3354,,,10.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,156.0,10.040909090909091,1.7499,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,69,20700.0,21000.0,132.0,11.554444444444444,0.7038,,,11.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,69,20700.0,21000.0,144.0,11.839999999999998,1.4076666666666666,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,69,20700.0,21000.0,132.0,4.281818181818182,3.0137666666666667,,,11.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,69,20700.0,21000.0,156.0,4.508333333333334,3.0376666666666665,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,204.0,10.368125000000001,1.7800333333333334,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,480.0,11.733157894736843,4.978800000000001,,,40.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,60.0,8.244,2.2484666666666664,,,5.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,69,20700.0,21000.0,192.0,9.442666666666666,15.048666666666668,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,69,20700.0,21000.0,36.0,0.8799999999999999,29.053833333333333,,,3.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,69,20700.0,21000.0,,,,0.65,3.97,5.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,69,20700.0,21000.0,,,,5.19,4.98,26.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,69,20700.0,21000.0,,,,51.24,0.51,30.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,69,20700.0,21000.0,,,,73.81,0.42,48.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,69,20700.0,21000.0,,,,38.87,0.64,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,69,20700.0,21000.0,,,,40.2,0.91,38.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,69,20700.0,21000.0,,,,3.66,3.45,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,69,20700.0,21000.0,,,,7.11,8.89,62.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,69,20700.0,21000.0,,,,10.93,1.58,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,69,20700.0,21000.0,,,,18.08,1.28,41.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,69,20700.0,21000.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,69,20700.0,21000.0,,,,1.99,12.06,26.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,69,20700.0,21000.0,,,,5.74,9.41,49.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,69,20700.0,21000.0,,,,1.11,11.15,10.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,69,20700.0,21000.0,,,,1.54,9.63,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,69,20700.0,21000.0,,,,9.83,1.4,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,69,20700.0,21000.0,,,,1.62,10.25,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,69,20700.0,21000.0,,,,4.8,9.12,42.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,69,20700.0,21000.0,,,,1.71,5.18,11.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,69,20700.0,21000.0,,,,2.87,4.87,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,69,20700.0,21000.0,,,,6.51,0.92,3.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,72.0,5.34,2.8530666666666664,,,6.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,252.0,8.447142857142856,8.295233333333334,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,420.0,5.2596875,39.25676666666667,,,35.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,816.0,3.9387037037037036,68.82106666666667,,,68.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,228.0,8.953157894736842,4.901066666666666,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,324.0,8.845185185185185,9.823466666666667,,,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,120.0,9.817,1.7409999999999999,,,10.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,504.0,11.080499999999999,5.303066666666667,,,42.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,70,21000.0,21300.0,252.0,4.520526315789474,5.157900000000001,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,360.0,7.192758620689656,24.167933333333334,,,30.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,444.0,6.680294117647058,33.328199999999995,,,37.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,70,21000.0,21300.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,70,21000.0,21300.0,48.0,10.45,0.5153333333333333,,,4.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,70,21000.0,21300.0,348.0,9.865185185185185,4.200366666666667,,,29.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,264.0,11.881904761904762,2.0093,,,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,372.0,11.973870967741936,3.2909,,,31.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,204.0,10.47529411764706,3.6357333333333335,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,360.0,10.553703703703704,6.4347,,,30.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,70,21000.0,21300.0,276.0,12.1265,2.3044333333333333,,,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,70,21000.0,21300.0,144.0,12.200909090909091,1.0845,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,70,21000.0,21300.0,192.0,4.35375,4.640366666666666,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,70,21000.0,21300.0,204.0,4.565882352941177,4.032066666666666,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,144.0,9.735454545454546,1.4762666666666666,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,420.0,11.133142857142857,14.677366666666666,,,35.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,216.0,9.748888888888889,14.558633333333335,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,70,21000.0,21300.0,288.0,10.173636363636364,23.81983333333333,,,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,70,21000.0,21300.0,24.0,0.32499999999999996,54.96616666666666,,,2.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,70,21000.0,21300.0,,,,1.72,1.84,8.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,70,21000.0,21300.0,,,,5.26,5.33,29.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,70,21000.0,21300.0,,,,29.63,1.77,54.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,70,21000.0,21300.0,,,,61.53,1.16,84.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,70,21000.0,21300.0,,,,4.2,4.77,26.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,70,21000.0,21300.0,,,,5.99,5.74,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,70,21000.0,21300.0,,,,2.79,2.69,11.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,70,21000.0,21300.0,,,,5.24,9.39,45.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,70,21000.0,21300.0,,,,20.44,1.81,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,70,21000.0,21300.0,,,,34.14,1.48,56.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,70,21000.0,21300.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,70,21000.0,21300.0,,,,2.28,11.34,25.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,70,21000.0,21300.0,,,,4.71,9.36,34.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,70,21000.0,21300.0,,,,2.53,9.21,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,70,21000.0,21300.0,,,,4.37,9.6,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,70,21000.0,21300.0,,,,7.2,2.06,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,70,21000.0,21300.0,,,,1.79,5.69,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,70,21000.0,21300.0,,,,7.1,8.11,40.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,70,21000.0,21300.0,,,,3.3,7.35,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,70,21000.0,21300.0,,,,4.67,6.26,28.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,70,21000.0,21300.0,,,,10.67,0.87,4.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,120.0,6.62,2.5213666666666668,,,10.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,288.0,6.665833333333333,10.293666666666667,,,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,192.0,8.18625,4.067366666666667,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,540.0,6.3,36.492066666666666,,,45.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,300.0,5.8608,12.783833333333334,,,25.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,432.0,9.17942857142857,8.199266666666666,,,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,120.0,8.041,9.620366666666667,,,10.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,492.0,10.535641025641025,7.010733333333333,,,41.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,71,21300.0,21600.0,168.0,4.648571428571429,3.3762666666666665,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,156.0,5.359230769230769,27.37006666666667,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,432.0,8.611515151515151,22.9963,,,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,71,21300.0,21600.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,71,21300.0,21600.0,48.0,12.416666666666666,0.3894666666666667,,,4.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,71,21300.0,21600.0,300.0,10.315,3.0957666666666666,,,25.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,240.0,12.1555,2.2375666666666665,,,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,420.0,11.584242424242424,3.548866666666667,,,35.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,204.0,8.311764705882354,4.770166666666666,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,288.0,10.333636363636364,3.7047000000000003,,,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,71,21300.0,21600.0,228.0,9.886842105263158,2.2021,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,71,21300.0,21600.0,108.0,12.32,1.0757666666666668,,,9.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,71,21300.0,21600.0,24.0,0.575,68.27976666666667,,,2.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,71,21300.0,21600.0,132.0,4.9818181818181815,2.318433333333333,,,11.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,216.0,9.508235294117647,9.661833333333334,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,432.0,11.770571428571428,3.9373666666666667,,,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,324.0,5.773333333333333,52.770133333333334,,,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,71,21300.0,21600.0,120.0,3.3133333333333335,62.5406,,,10.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,71,21300.0,21600.0,12.0,0.02,184.33616666666666,,,1.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,71,21300.0,21600.0,,,,1.43,4.32,10.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,71,21300.0,21600.0,,,,6.51,5.5,37.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,71,21300.0,21600.0,,,,4.44,3.58,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,71,21300.0,21600.0,,,,15.23,3.79,62.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,71,21300.0,21600.0,,,,5.78,4.99,31.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,71,21300.0,21600.0,,,,6.48,7.79,47.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,71,21300.0,21600.0,,,,8.67,1.58,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,71,21300.0,21600.0,,,,7.89,7.64,46.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,71,21300.0,21600.0,,,,11.72,1.77,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,71,21300.0,21600.0,,,,18.83,2.45,45.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,71,21300.0,21600.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,71,21300.0,21600.0,,,,2.41,11.78,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,71,21300.0,21600.0,,,,5.48,8.37,37.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,71,21300.0,21600.0,,,,2.4,8.02,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,71,21300.0,21600.0,,,,3.38,8.86,29.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,71,21300.0,21600.0,,,,31.05,0.38,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,71,21300.0,21600.0,,,,4.67,4.38,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,71,21300.0,21600.0,,,,4.03,9.49,38.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,71,21300.0,21600.0,,,,39.87,0.83,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,71,21300.0,21600.0,,,,25.26,0.72,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,71,21300.0,21600.0,,,,34.62,0.2,6.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,84.0,8.157142857142857,8.47,,,7.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,264.0,7.757142857142857,27.172066666666666,,,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,288.0,6.333333333333333,8.065800000000001,,,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,576.0,5.278636363636363,48.00966666666667,,,48.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,264.0,7.327272727272727,5.3502,,,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,348.0,8.452142857142857,17.70726666666667,,,29.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,120.0,4.0840000000000005,37.81993333333333,,,10.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,636.0,10.920769230769231,7.801200000000001,,,53.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,72,21600.0,21900.0,252.0,5.029999999999999,5.5597,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,144.0,6.232500000000001,22.032933333333332,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,444.0,8.198857142857142,44.64053333333333,,,37.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,72,21600.0,21900.0,144.0,3.9483333333333337,33.785266666666665,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,72,21600.0,21900.0,192.0,7.998,2.982766666666667,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,72,21600.0,21900.0,252.0,9.8845,2.9713,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,360.0,12.342,3.1997,,,30.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,360.0,11.222666666666667,3.451233333333333,,,30.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,204.0,9.777999999999999,5.5239666666666665,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,252.0,10.999500000000001,2.7142666666666666,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,72,21600.0,21900.0,204.0,11.557333333333332,1.7160666666666669,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,72,21600.0,21900.0,192.0,12.664375,1.9645333333333335,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,72,21600.0,21900.0,216.0,4.032777777777778,6.564133333333333,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,72,21600.0,21900.0,228.0,4.915789473684211,5.389033333333334,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,180.0,10.823333333333332,9.1602,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,432.0,10.923428571428571,5.3988,,,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,216.0,6.595882352941176,12.3709,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,72,21600.0,21900.0,204.0,5.781875,9.7453,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,72,21600.0,21900.0,72.0,1.0266666666666666,53.49196666666667,,,6.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,72,21600.0,21900.0,,,,1.8,3.55,10.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,72,21600.0,21900.0,,,,7.61,4.48,34.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,72,21600.0,21900.0,,,,5.97,4.15,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,72,21600.0,21900.0,,,,20.08,3.3,64.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,72,21600.0,21900.0,,,,4.23,4.75,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,72,21600.0,21900.0,,,,6.61,6.19,34.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,72,21600.0,21900.0,,,,13.88,1.02,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,72,21600.0,21900.0,,,,7.03,9.11,57.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,72,21600.0,21900.0,,,,12.9,1.25,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,72,21600.0,21900.0,,,,28.31,1.9,48.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,72,21600.0,21900.0,,,,18.05,0.98,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,72,21600.0,21900.0,,,,3.83,10.8,37.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,72,21600.0,21900.0,,,,4.87,7.73,35.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,72,21600.0,21900.0,,,,2.02,7.66,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,72,21600.0,21900.0,,,,3.24,8.86,25.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,72,21600.0,21900.0,,,,12.93,1.75,31.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,72,21600.0,21900.0,,,,2.89,6.91,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,72,21600.0,21900.0,,,,5.25,9.01,41.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,72,21600.0,21900.0,,,,5.47,3.95,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,72,21600.0,21900.0,,,,4.09,4.33,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,72,21600.0,21900.0,,,,10.98,1.05,9.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,60.0,8.931999999999999,0.8816666666666667,,,5.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,264.0,7.8315,11.0976,,,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,168.0,7.7057142857142855,2.7215333333333334,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,492.0,5.95425,30.829800000000002,,,41.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,204.0,7.328235294117647,8.875133333333332,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,312.0,10.838846153846154,9.148200000000001,,,26.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,168.0,6.683571428571428,4.3793,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,480.0,10.136410256410256,5.6971,,,40.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,73,21900.0,22200.0,192.0,4.554,3.9449,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,252.0,6.007142857142857,39.1467,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,360.0,7.694137931034483,65.38313333333333,,,30.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,73,21900.0,22200.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,73,21900.0,22200.0,60.0,10.008,0.5276333333333333,,,5.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,73,21900.0,22200.0,288.0,10.045,3.3103333333333333,,,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,300.0,12.621199999999998,2.2856333333333336,,,25.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,420.0,11.556,3.723066666666667,,,35.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,108.0,11.11625,1.2108,,,9.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,264.0,10.963809523809525,2.6246,,,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,73,21900.0,22200.0,216.0,12.081666666666667,1.9034333333333333,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,73,21900.0,22200.0,216.0,12.580588235294117,1.6628333333333334,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,73,21900.0,22200.0,168.0,3.6346153846153846,6.003633333333333,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,73,21900.0,22200.0,156.0,4.898461538461539,2.8735,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,156.0,7.711538461538462,14.465833333333334,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,420.0,11.535142857142858,10.2684,,,35.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,216.0,5.201764705882352,14.101733333333335,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,73,21900.0,22200.0,132.0,7.112727272727272,12.763966666666667,,,11.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,73,21900.0,22200.0,36.0,0.8466666666666667,49.40676666666667,,,3.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,73,21900.0,22200.0,,,,0.96,3.0,7.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,73,21900.0,22200.0,,,,4.87,6.08,31.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,73,21900.0,22200.0,,,,3.19,4.55,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,73,21900.0,22200.0,,,,13.44,4.05,56.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,73,21900.0,22200.0,,,,3.11,5.05,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,73,21900.0,22200.0,,,,4.69,7.57,33.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,73,21900.0,22200.0,,,,6.48,2.27,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,73,21900.0,22200.0,,,,7.72,6.55,51.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,73,21900.0,22200.0,,,,13.79,1.47,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,73,21900.0,22200.0,,,,27.51,1.77,52.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,73,21900.0,22200.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,73,21900.0,22200.0,,,,2.49,11.76,29.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,73,21900.0,22200.0,,,,4.85,7.89,37.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,73,21900.0,22200.0,,,,1.09,11.24,10.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,73,21900.0,22200.0,,,,2.61,10.93,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,73,21900.0,22200.0,,,,9.53,1.66,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,73,21900.0,22200.0,,,,3.74,2.84,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,73,21900.0,22200.0,,,,5.66,9.25,40.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,73,21900.0,22200.0,,,,5.19,3.65,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,73,21900.0,22200.0,,,,4.18,5.33,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,73,21900.0,22200.0,,,,8.14,0.77,4.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,84.0,8.535714285714286,1.1574,,,7.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,204.0,6.708823529411765,13.315566666666667,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,192.0,6.770625,9.355733333333333,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,396.0,6.237272727272727,30.682900000000004,,,33.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,252.0,8.627619047619048,20.845433333333332,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,360.0,9.757333333333333,5.014,,,30.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,144.0,7.733333333333333,22.912133333333333,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,516.0,10.095238095238095,6.194933333333333,,,43.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,74,22200.0,22500.0,180.0,4.814666666666667,3.290366666666667,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,180.0,7.463333333333334,3.7524,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,360.0,8.939666666666666,21.296033333333334,,,30.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,74,22200.0,22500.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,74,22200.0,22500.0,60.0,11.388,0.5860666666666666,,,5.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,74,22200.0,22500.0,228.0,10.024444444444445,2.976466666666667,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,180.0,11.43,9.275566666666666,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,432.0,11.139722222222222,4.251266666666666,,,36.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,228.0,9.09736842105263,4.754866666666667,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,288.0,8.371363636363636,12.023200000000001,,,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,74,22200.0,22500.0,312.0,9.760909090909092,2.9776666666666665,,,26.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,74,22200.0,22500.0,84.0,13.071428571428571,0.6646,,,7.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,74,22200.0,22500.0,84.0,2.545714285714286,4.247866666666666,,,7.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,74,22200.0,22500.0,168.0,3.8335714285714286,4.341366666666667,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,156.0,11.251538461538463,2.0886,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,360.0,11.734137931034484,7.291766666666668,,,30.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,156.0,7.6499999999999995,7.305033333333334,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,74,22200.0,22500.0,228.0,8.226315789473684,8.7348,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,74,22200.0,22500.0,48.0,1.0725,24.3382,,,4.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,74,22200.0,22500.0,,,,1.36,3.49,7.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,74,22200.0,22500.0,,,,5.46,4.49,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,74,22200.0,22500.0,,,,4.51,3.24,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,74,22200.0,22500.0,,,,15.82,3.13,48.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,74,22200.0,22500.0,,,,6.18,4.4,26.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,74,22200.0,22500.0,,,,5.06,7.92,37.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,74,22200.0,22500.0,,,,10.08,1.39,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,74,22200.0,22500.0,,,,6.82,7.99,46.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,74,22200.0,22500.0,,,,3.73,2.63,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,74,22200.0,22500.0,,,,16.85,2.54,45.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,74,22200.0,22500.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,74,22200.0,22500.0,,,,3.32,8.67,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,74,22200.0,22500.0,,,,3.86,8.95,35.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,74,22200.0,22500.0,,,,3.37,7.67,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,74,22200.0,22500.0,,,,7.37,4.63,30.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,74,22200.0,22500.0,,,,11.88,1.24,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,74,22200.0,22500.0,,,,1.38,10.69,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,74,22200.0,22500.0,,,,4.28,10.37,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,74,22200.0,22500.0,,,,2.73,7.05,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,74,22200.0,22500.0,,,,5.12,4.49,28.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,74,22200.0,22500.0,,,,11.26,0.93,5.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,120.0,7.495,2.2200666666666664,,,10.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,240.0,7.9595,9.668266666666666,,,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,180.0,6.918666666666667,9.962333333333333,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,480.0,5.8686842105263155,27.1753,,,40.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,216.0,6.122222222222223,15.297966666666667,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,300.0,8.976666666666667,8.994333333333334,,,25.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,84.0,6.005714285714285,3.780866666666667,,,7.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,576.0,9.845106382978724,7.111466666666667,,,48.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,75,22500.0,22800.0,228.0,4.824999999999999,4.194833333333333,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,216.0,7.803888888888888,21.357666666666667,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,324.0,7.825384615384616,25.48946666666667,,,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,75,22500.0,22800.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,75,22500.0,22800.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,75,22500.0,22800.0,168.0,10.239285714285714,2.1738666666666666,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,228.0,12.089444444444446,1.9579333333333333,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,468.0,10.94054054054054,4.342933333333334,,,39.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,144.0,10.341666666666667,1.5645,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,228.0,9.989999999999998,14.971933333333332,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,75,22500.0,22800.0,180.0,10.89,1.8141333333333334,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,75,22500.0,22800.0,168.0,11.517142857142858,1.4599666666666666,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,75,22500.0,22800.0,252.0,4.109,6.578733333333333,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,75,22500.0,22800.0,168.0,4.365384615384615,3.3197,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,144.0,8.201666666666666,5.093133333333333,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,408.0,10.139411764705883,9.965233333333334,,,34.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,192.0,4.79375,20.793133333333333,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,75,22500.0,22800.0,216.0,7.311111111111111,19.1112,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,75,22500.0,22800.0,48.0,0.8550000000000001,44.0507,,,4.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,75,22500.0,22800.0,,,,1.02,5.1,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,75,22500.0,22800.0,,,,5.64,4.71,33.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,75,22500.0,22800.0,,,,4.7,3.4,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,75,22500.0,22800.0,,,,12.86,4.16,58.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,75,22500.0,22800.0,,,,5.4,4.33,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,75,22500.0,22800.0,,,,4.89,6.28,28.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,75,22500.0,22800.0,,,,9.87,1.14,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,75,22500.0,22800.0,,,,7.22,8.19,55.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,75,22500.0,22800.0,,,,10.35,1.91,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,75,22500.0,22800.0,,,,15.79,2.62,39.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,75,22500.0,22800.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,75,22500.0,22800.0,,,,2.12,11.72,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,75,22500.0,22800.0,,,,5.37,9.2,41.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,75,22500.0,22800.0,,,,1.6,10.5,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,75,22500.0,22800.0,,,,4.51,5.99,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,75,22500.0,22800.0,,,,9.98,1.65,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,75,22500.0,22800.0,,,,2.78,4.05,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,75,22500.0,22800.0,,,,6.5,6.42,42.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,75,22500.0,22800.0,,,,4.82,2.89,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,75,22500.0,22800.0,,,,7.01,3.2,28.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,75,22500.0,22800.0,,,,11.24,1.03,5.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,60.0,7.8420000000000005,1.8049000000000002,,,5.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,252.0,7.475238095238095,10.180333333333333,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,216.0,6.703333333333333,12.413733333333333,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,444.0,5.558333333333334,23.265666666666664,,,37.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,204.0,6.055,12.3775,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,360.0,9.671724137931035,5.2703,,,30.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,204.0,6.511176470588235,26.866466666666664,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,492.0,9.522,11.951133333333333,,,41.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,76,22800.0,23100.0,180.0,4.3293333333333335,3.9881333333333333,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,216.0,5.266111111111111,39.3848,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,324.0,7.817692307692307,25.509500000000003,,,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,76,22800.0,23100.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,76,22800.0,23100.0,72.0,10.533333333333333,1.039,,,6.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,76,22800.0,23100.0,228.0,10.346666666666668,2.5784,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,192.0,11.375625,13.888800000000002,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,456.0,11.684324324324324,4.172366666666667,,,38.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,180.0,9.180714285714286,5.158433333333333,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,180.0,8.24,12.1537,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,76,22800.0,23100.0,156.0,10.33,1.4007666666666667,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,76,22800.0,23100.0,144.0,12.114166666666668,1.2419666666666667,,,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,76,22800.0,23100.0,132.0,3.221,5.146333333333334,,,11.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,76,22800.0,23100.0,132.0,4.809090909090909,2.369733333333333,,,11.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,168.0,10.120000000000001,8.207066666666666,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,420.0,10.327142857142857,19.4151,,,35.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,132.0,6.970999999999999,10.943200000000001,,,11.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,76,22800.0,23100.0,192.0,7.1814285714285715,12.7148,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,76,22800.0,23100.0,36.0,0.5366666666666667,39.50606666666667,,,3.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,76,22800.0,23100.0,,,,1.61,2.42,10.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,76,22800.0,23100.0,,,,5.41,5.29,34.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,76,22800.0,23100.0,,,,5.07,3.62,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,76,22800.0,23100.0,,,,14.84,3.46,55.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,76,22800.0,23100.0,,,,5.69,3.89,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,76,22800.0,23100.0,,,,4.68,8.61,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,76,22800.0,23100.0,,,,11.17,1.63,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,76,22800.0,23100.0,,,,7.9,6.9,52.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,76,22800.0,23100.0,,,,12.41,1.46,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,76,22800.0,23100.0,,,,19.78,2.03,49.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,76,22800.0,23100.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,76,22800.0,23100.0,,,,3.59,7.59,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,76,22800.0,23100.0,,,,4.02,10.31,39.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,76,22800.0,23100.0,,,,2.16,8.19,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,76,22800.0,23100.0,,,,3.93,5.6,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,76,22800.0,23100.0,,,,6.19,1.79,12.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,76,22800.0,23100.0,,,,4.01,4.19,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,76,22800.0,23100.0,,,,8.06,6.86,41.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,76,22800.0,23100.0,,,,3.38,4.44,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,76,22800.0,23100.0,,,,4.41,4.05,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,76,22800.0,23100.0,,,,7.65,0.95,4.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,60.0,8.278,0.7462333333333333,,,5.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,252.0,8.188095238095238,8.343233333333332,,,21.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,228.0,8.807368421052631,7.422433333333333,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,312.0,5.938,30.319399999999998,,,26.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,156.0,7.130769230769231,12.710533333333332,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_cab_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,384.0,10.12258064516129,7.371700000000001,,,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,168.0,6.912857142857143,24.290433333333333,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,444.0,9.851944444444445,10.182166666666667,,,37.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_b,e1_induction,1087778564,USC Gate 1,kpi_only_e1,77,23100.0,23400.0,216.0,4.597647058823529,4.059966666666667,,,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,168.0,8.710714285714285,5.4413,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_d_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,408.0,8.075757575757576,47.7399,,,34.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_e,e1_induction,1087778564,USC Gate 1,campus_entry,77,23100.0,23400.0,0.0,,0.0,,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_f_left,e1_induction,1087778564,USC Gate 1,kpi_only_e1,77,23100.0,23400.0,96.0,10.14875,0.9061666666666668,,,8.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_1_g_right,e1_induction,1087778564,USC Gate 1,kpi_only_e1,77,23100.0,23400.0,240.0,10.4465,2.8612333333333333,,,20.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,276.0,12.207826086956521,2.110266666666667,,,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_a_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,384.0,11.276875,3.9284333333333334,,,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,276.0,10.421739130434782,2.655,,,23.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,228.0,10.963333333333333,2.6324666666666667,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_c_right,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,77,23100.0,23400.0,180.0,10.922857142857142,1.8937666666666666,,,15.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_2_d_left,e1_induction,cluster_1087778544_5222533060,USC Gate 2,kpi_only_e1,77,23100.0,23400.0,192.0,12.65875,1.5861666666666665,,,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,77,23100.0,23400.0,204.0,3.34875,9.116133333333334,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_a_1,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_only,77,23100.0,23400.0,204.0,3.678125,5.281866666666667,,,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,156.0,10.053076923076922,8.921366666666666,,,13.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_b_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,336.0,9.835714285714285,15.336033333333335,,,28.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_left,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,168.0,9.227142857142857,24.714366666666667,,,14.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_c_right,e1_induction,UNMAPPED,Unmapped detector,unmapped,77,23100.0,23400.0,228.0,9.538888888888888,9.8091,,,19.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e1_usc_3_d,e1_induction,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,77,23100.0,23400.0,48.0,0.86,15.6497,,,4.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,77,23100.0,23400.0,,,,0.65,3.66,7.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_a_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,77,23100.0,23400.0,,,,5.45,4.75,28.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,77,23100.0,23400.0,,,,4.05,3.67,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_b_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_a_e2,77,23100.0,23400.0,,,,16.7,2.83,57.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_left,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,77,23100.0,23400.0,,,,4.38,4.02,18.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_cab_c_right,e2_lane_area,cluster_1111307407_323632095,Bottleneck / Cabangcalan / Talamban,group_b_e2,77,23100.0,23400.0,,,,4.73,8.54,35.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_left,e2_lane_area,1087778564,USC Gate 1,group_a_e2,77,23100.0,23400.0,,,,7.91,1.7,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_a_right,e2_lane_area,1087778564,USC Gate 1,group_a_e2,77,23100.0,23400.0,,,,7.57,7.06,44.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_left,e2_lane_area,1087778564,USC Gate 1,group_b_e2,77,23100.0,23400.0,,,,7.42,2.11,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_d_right,e2_lane_area,1087778564,USC Gate 1,group_b_e2,77,23100.0,23400.0,,,,20.23,2.49,44.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_1_e,e2_lane_area,1087778564,USC Gate 1,campus_entry,77,23100.0,23400.0,,,,0.0,,0.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,77,23100.0,23400.0,,,,2.35,11.72,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_a_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_a_e2,77,23100.0,23400.0,,,,4.71,8.6,32.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_left,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,77,23100.0,23400.0,,,,2.6,9.84,27.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_2_b_right,e2_lane_area,cluster_1087778544_5222533060,USC Gate 2,group_b_e2,77,23100.0,23400.0,,,,2.7,11.02,25.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_a,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,kpi_upstream,77,23100.0,23400.0,,,,11.79,1.58,17.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,77,23100.0,23400.0,,,,2.98,5.08,16.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_b_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_a_e2,77,23100.0,23400.0,,,,6.91,5.87,31.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_left,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,77,23100.0,23400.0,,,,6.65,4.02,24.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_c_right,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,group_b_e2,77,23100.0,23400.0,,,,4.42,4.97,22.0
+base_normal_1,base_normal_1_ppo_59_1781494596475,e2_usc_3_d,e2_lane_area,cluster1519100521_cluster_324580480_5222533058,USC Gate 3,overflow_reroute,77,23100.0,23400.0,,,,5.41,1.57,6.0
