@@ -10,6 +10,9 @@ from pathlib import Path
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 _DEFAULT_SCENARIO = "base_normal_1"
 _DEFAULT_MODEL_DIR = _PROJECT_ROOT / "data" / "models" / "ppo_cab"
+_PILOT_TIMESTEPS = 200_000
+_FULL_TIMESTEPS = 500_000
+_SMOKE_TIMESTEPS = 500
 
 
 def _ensure_torch() -> None:
@@ -31,21 +34,28 @@ def _ensure_torch() -> None:
 
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Train PPO on Cab junction (base_normal_1).")
+    parser = argparse.ArgumentParser(
+        description="Train PPO on Cab junction (base_normal_1). Phase 1 pilot default: 200k steps.",
+    )
     parser.add_argument("--scenario", type=str, default=_DEFAULT_SCENARIO)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--timesteps", type=int, default=100_000)
+    parser.add_argument(
+        "--timesteps",
+        type=int,
+        default=_PILOT_TIMESTEPS,
+        help=f"Training env steps (pilot default {_PILOT_TIMESTEPS})",
+    )
     parser.add_argument("--port", type=int, default=8814)
     parser.add_argument(
         "--model-dir",
         type=Path,
         default=_DEFAULT_MODEL_DIR,
-        help="Directory for checkpoints and final model",
+        help="Directory for checkpoints, final model, and VecNormalize stats",
     )
     parser.add_argument(
         "--save-freq",
         type=int,
-        default=10_000,
+        default=20_000,
         help="Checkpoint interval in timesteps (0 to disable intermediate saves)",
     )
     parser.add_argument(
@@ -54,9 +64,19 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Enable TensorBoard logging (requires: pip install tensorboard)",
     )
     parser.add_argument(
+        "--pilot",
+        action="store_true",
+        help=f"Phase 1 pilot run ({_PILOT_TIMESTEPS} timesteps)",
+    )
+    parser.add_argument(
+        "--full",
+        action="store_true",
+        help=f"Longer training run ({_FULL_TIMESTEPS} timesteps) after pilot gates pass",
+    )
+    parser.add_argument(
         "--smoke",
         action="store_true",
-        help="Short dev/CI run (500 timesteps)",
+        help=f"Short dev/CI run ({_SMOKE_TIMESTEPS} timesteps)",
     )
     return parser.parse_args(argv)
 
@@ -66,40 +86,58 @@ def main(argv: list[str] | None = None) -> int:
     _ensure_torch()
 
     from stable_baselines3 import PPO
+    from stable_baselines3.common.callbacks import CheckpointCallback
     from stable_baselines3.common.monitor import Monitor
+    from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 
     from sim.envs.cab_junction_env import CabJunctionEnv
 
     args = _parse_args(argv)
     if args.smoke:
-        args.timesteps = 500
+        args.timesteps = _SMOKE_TIMESTEPS
+    elif args.full:
+        args.timesteps = _FULL_TIMESTEPS
+    elif args.pilot:
+        args.timesteps = _PILOT_TIMESTEPS
 
     args.model_dir.mkdir(parents=True, exist_ok=True)
     run_name = f"ppo_{args.scenario}_seed{args.seed}"
     log_dir = args.model_dir / "logs" / run_name
     log_dir.mkdir(parents=True, exist_ok=True)
 
-    env = Monitor(
-        CabJunctionEnv(
+    def _make_monitored_env() -> Monitor:
+        inner = CabJunctionEnv(
             scenario_id=args.scenario,
             seed=args.seed,
             port=args.port,
-        ),
-        filename=str(log_dir / "monitor.csv"),
+        )
+        return Monitor(inner, filename=str(log_dir / "monitor.csv"))
+
+    vec_env = DummyVecEnv([_make_monitored_env])
+    vec_env = VecNormalize(
+        vec_env,
+        norm_obs=True,
+        norm_reward=True,
+        clip_obs=10.0,
+        clip_reward=10.0,
     )
 
     model = PPO(
         "MlpPolicy",
-        env,
+        vec_env,
         verbose=1,
         seed=args.seed,
+        learning_rate=3e-4,
+        n_steps=2048,
+        batch_size=64,
+        gamma=0.99,
+        gae_lambda=0.95,
+        ent_coef=0.01,
         tensorboard_log=str(args.model_dir / "tensorboard") if args.tensorboard else None,
     )
 
     callbacks = []
     if args.save_freq > 0:
-        from stable_baselines3.common.callbacks import CheckpointCallback
-
         callbacks.append(
             CheckpointCallback(
                 save_freq=args.save_freq,
@@ -115,10 +153,17 @@ def main(argv: list[str] | None = None) -> int:
             progress_bar=False,
         )
         final_path = args.model_dir / f"{run_name}_final.zip"
+        vec_path = args.model_dir / f"{run_name}_vecnormalize.pkl"
         model.save(str(final_path))
+        vec_env.save(str(vec_path))
         print(f"Saved final model: {final_path}")
+        print(f"Saved VecNormalize stats: {vec_path}")
+        print(
+            "Phase 1 gates: check TensorBoard for rising ep_rew_mean and "
+            "explained_variance > 0.1 before --full training.",
+        )
     finally:
-        env.close()
+        vec_env.close()
 
     return 0
 

@@ -8,24 +8,21 @@ from typing import Any
 import numpy as np
 
 from sim.algorithms.actuated_gapout import _is_green_phase_state
-from sim.builder.config_parser import ConfigParser
-
-_CAB_DETECTOR_ORDER: tuple[str, ...] = (
-    "e2_cab_a_left",
-    "e2_cab_a_right",
-    "e2_cab_b_left",
-    "e2_cab_b_right",
-    "e2_cab_c_left",
-    "e2_cab_c_right",
+from sim.algorithms.ppo_cab_constants import (
+    CAB_E1_DETECTOR_ORDER,
+    CAB_E2_DETECTOR_ORDER,
+    CAB_OBS_DIM,
+    DEFAULT_REWARD_SCALE,
 )
+from sim.builder.config_parser import ConfigParser
 
 
 def resolve_cab_tls_and_detectors(config_parser: ConfigParser) -> tuple[str, list[str]]:
     """Return Cab TLS id and ordered ``e2_cab_*`` detector ids from corridor config."""
     for tls_id, group in config_parser.get_detector_groups().items():
         e2_ids = list(group.gap_out.group_a_e2) + list(group.gap_out.group_b_e2)
-        if all(det_id in e2_ids for det_id in _CAB_DETECTOR_ORDER):
-            return tls_id, list(_CAB_DETECTOR_ORDER)
+        if all(det_id in e2_ids for det_id in CAB_E2_DETECTOR_ORDER):
+            return tls_id, list(CAB_E2_DETECTOR_ORDER)
     raise ValueError(
         "Cab TLS with e2_cab_* detectors not found in corridor_config signal_control.detector_groups.",
     )
@@ -56,6 +53,8 @@ class CabPpoController:
     TraCI controller for one Cab TLS: continuous green target in ``[min_green, max_green]`` s.
 
     Other junctions keep static net timing; this class only mutates the Cab program.
+
+    Phase 0 reward: per-step ``-Δwaiting - 0.5·Δqueue`` scaled by ``reward_scale``.
     """
 
     def __init__(
@@ -64,22 +63,30 @@ class CabPpoController:
         tls_id: str,
         detector_ids: list[str],
         *,
+        sumo_begin: float,
+        sumo_end: float,
+        kpi_collection_begin: float,
         min_green: float = 10.0,
         max_green: float = 60.0,
         max_queue: float = 20.0,
         max_count: float = 30.0,
         step_length: float = 0.5,
         decision_interval_sec: float = 2.5,
+        reward_scale: float = DEFAULT_REWARD_SCALE,
     ) -> None:
         self._traci = traci_conn
         self._tls_id = str(tls_id)
         self._detector_ids = list(detector_ids)
+        self._sumo_begin = float(sumo_begin)
+        self._sumo_end = float(sumo_end)
+        self._kpi_collection_begin = float(kpi_collection_begin)
         self._min_green = float(min_green)
         self._max_green = float(max_green)
         self._max_queue = float(max_queue)
         self._max_count = float(max_count)
         self._step_length = float(step_length)
         self._decision_interval_sec = float(decision_interval_sec)
+        self._reward_scale = float(reward_scale) if reward_scale > 0 else DEFAULT_REWARD_SCALE
         self._micro_steps_per_decision = max(
             1,
             int(round(self._decision_interval_sec / self._step_length)),
@@ -90,6 +97,9 @@ class CabPpoController:
         self._last_phase_index = -1
         self._green_phase_start: float = 0.0
         self._installed = False
+        self._prev_waiting_sum: float = 0.0
+        self._prev_mean_queue: float = 0.0
+        self._reward_state_initialized = False
 
     @property
     def tls_id(self) -> str:
@@ -106,6 +116,10 @@ class CabPpoController:
     @property
     def installed(self) -> bool:
         return self._installed
+
+    @property
+    def kpi_collection_begin(self) -> float:
+        return self._kpi_collection_begin
 
     def install_program(self) -> None:
         """Replace Cab TLS program so greens are RL-held and yellows stay short."""
@@ -183,6 +197,13 @@ class CabPpoController:
         self._last_phase_index = phase
         self._green_phase_start = sim_time if phase in self._green_indices else 0.0
         self._installed = True
+        self.reset_reward_state()
+
+    def reset_reward_state(self) -> None:
+        """Snapshot waiting/queue levels for delta reward on the next step."""
+        self._prev_waiting_sum = self.waiting_time_sum()
+        self._prev_mean_queue = self.mean_queue()
+        self._reward_state_initialized = True
 
     def sync_phase_tracking(self) -> None:
         """Refresh phase tracking from current TraCI state (call after each ``simulationStep``)."""
@@ -230,11 +251,15 @@ class CabPpoController:
             return 0.0
         return float(np.clip(value / scale, 0.0, 1.0))
 
+    def _normalized_sim_time(self, sim_time: float) -> float:
+        span = max(self._sumo_end - self._sumo_begin, 1.0)
+        return float(np.clip((sim_time - self._sumo_begin) / span, 0.0, 1.0))
+
     def get_observation(self) -> np.ndarray:
         sim_time = float(self._traci.simulation.getTime())
         phase = self._current_phase()
         elapsed = self._elapsed_green(sim_time)
-        n_phases = max(1, self._n_phases)
+        n_phases = max(1, self._n_phases if self._installed else max(phase + 1, 6))
 
         parts: list[float] = []
         for det_id in self._detector_ids:
@@ -243,11 +268,24 @@ class CabPpoController:
             parts.append(self._normalize_obs_component(self._read_detector_count(det_id), self._max_count))
         parts.append(self._normalize_obs_component(float(phase), float(n_phases)))
         parts.append(self._normalize_obs_component(elapsed, self._max_green))
+        parts.append(self._normalized_sim_time(sim_time))
 
         obs = np.asarray(parts, dtype=np.float32)
-        if obs.shape != (14,):
-            raise RuntimeError(f"Observation shape mismatch: expected (14,), got {obs.shape}")
+        if obs.shape != (CAB_OBS_DIM,):
+            raise RuntimeError(f"Observation shape mismatch: expected ({CAB_OBS_DIM},), got {obs.shape}")
         return obs
+
+    def mean_e1_occupancy_pct(self) -> float:
+        """Mean E1 loop occupancy (%) across ``e1_cab_*`` detectors."""
+        occs: list[float] = []
+        for det_id in CAB_E1_DETECTOR_ORDER:
+            try:
+                occs.append(float(self._traci.inductionloop.getLastStepOccupancy(det_id)) * 100.0)
+            except Exception as e:
+                raise RuntimeError(
+                    f"inductionloop.getLastStepOccupancy failed for detector_id={det_id!r}: {e}",
+                ) from e
+        return float(sum(occs) / len(occs))
 
     def maybe_force_switch(self) -> bool:
         """Force phase switch when max green exceeded; return True if switched."""
@@ -338,4 +376,17 @@ class CabPpoController:
         return float(sum(queues) / len(queues))
 
     def compute_reward(self) -> float:
-        return float(-self.waiting_time_sum() - 0.5 * self.mean_queue())
+        """Per-step reward from increments in waiting time and mean queue (Phase 0)."""
+        if not self._reward_state_initialized:
+            self.reset_reward_state()
+            return 0.0
+
+        wait = self.waiting_time_sum()
+        queue = self.mean_queue()
+        delta_wait = wait - self._prev_waiting_sum
+        delta_queue = queue - self._prev_mean_queue
+        self._prev_waiting_sum = wait
+        self._prev_mean_queue = queue
+
+        raw = -(delta_wait + 0.5 * delta_queue)
+        return float(raw / self._reward_scale)

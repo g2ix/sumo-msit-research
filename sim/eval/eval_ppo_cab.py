@@ -51,6 +51,11 @@ from sim.builder.sumocfg_builder import SumoCfgBuilder
 from sim.collectors.kpi_collector import KpiCollector
 from sim.controllers.puv_stop_manager import PuvStopManager
 from sim.envs.cab_junction_env import _import_traci_module
+from sim.train.ppo_training_utils import (
+    check_eval_sanity,
+    normalize_observation_for_model,
+    vecnormalize_path_for_model,
+)
 from sim.runner.sim_runner import (
     RunSummary,
     _load_env,
@@ -114,6 +119,8 @@ class PpoCabEvaluator:
         max_count: float = 30.0,
         decision_interval_sec: float = 2.5,
         smoke: bool = False,
+        vecnormalize_path: Path | None = None,
+        strict_sanity: bool = False,
     ) -> None:
         self._scenario_id = str(scenario_id)
         self._seed = int(seed)
@@ -129,6 +136,8 @@ class PpoCabEvaluator:
         self._max_count = float(max_count)
         self._decision_interval_sec = float(decision_interval_sec)
         self._smoke = bool(smoke)
+        self._vecnormalize_path = vecnormalize_path
+        self._strict_sanity = bool(strict_sanity)
         self._run_id = ""
 
     @property
@@ -277,6 +286,9 @@ class PpoCabEvaluator:
                 traci_mod,
                 tls_id,
                 detector_ids,
+                sumo_begin=sumo_begin,
+                sumo_end=sumo_end,
+                kpi_collection_begin=kpi_collection_begin,
                 min_green=self._min_green,
                 max_green=self._max_green,
                 max_queue=self._max_queue,
@@ -310,6 +322,7 @@ class PpoCabEvaluator:
             micro_remaining = 0
             last_sim_time = float(traci_mod.simulation.getTime())
             last_progress_sec = -1
+            e1_occ_samples: list[float] = []
 
             while True:
                 if traci_mod.simulation.getMinExpectedNumber() <= 0:
@@ -333,11 +346,17 @@ class PpoCabEvaluator:
                 if rl_active:
                     if micro_remaining <= 0:
                         obs = ppo_controller.get_observation()
-                        action, _ = model.predict(obs, deterministic=self._deterministic)
+                        model_obs = normalize_observation_for_model(obs, self._vecnormalize_path)
+                        action, _ = model.predict(model_obs, deterministic=self._deterministic)
                         ppo_controller.apply_green_action(np.asarray(action, dtype=np.float32))
                         micro_remaining = ppo_controller.micro_steps_per_decision
                     ppo_controller.maybe_force_switch()
                     micro_remaining -= 1
+                    if sim_time >= kpi_collection_begin:
+                        try:
+                            e1_occ_samples.append(ppo_controller.mean_e1_occupancy_pct())
+                        except Exception as e:
+                            logger.warning("mean_e1_occupancy_pct at t=%.1f: %s", sim_time, e)
 
                 try:
                     traci_mod.simulationStep()
@@ -396,6 +415,17 @@ class PpoCabEvaluator:
                     )
 
             summary["completed"] = summary.get("traci_fatal") is not True
+
+            mean_e1 = float(sum(e1_occ_samples) / len(e1_occ_samples)) if e1_occ_samples else 0.0
+            sanity = check_eval_sanity(mean_e1)
+            summary["sanity"] = sanity
+            summary["mean_e1_occ_pct_kpi_window"] = mean_e1
+            if not sanity["passed"]:
+                logger.warning("PPO eval sanity check FAILED: %s", sanity["reason"])
+                if self._strict_sanity:
+                    summary["completed"] = False
+                    summary["error"] = sanity["reason"]
+
             tripinfo_path = self._output_dir / self._run_id / "tripinfo.xml"
             try:
                 kpi_collector.finalize_from_tripinfo(tripinfo_path)
@@ -471,6 +501,17 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Short eval window (KPI begin + 120 s) for dev/CI",
     )
+    parser.add_argument(
+        "--vecnormalize",
+        type=Path,
+        default=None,
+        help="VecNormalize .pkl from training (default: auto-detect beside --model)",
+    )
+    parser.add_argument(
+        "--strict-sanity",
+        action="store_true",
+        help="Mark eval failed when mean E1 occupancy is below sanity threshold",
+    )
     return parser.parse_args(argv)
 
 
@@ -479,6 +520,17 @@ def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
     seeds = _parse_seeds(args)
     output_dir = args.output_dir or (_PROJECT_ROOT / "data" / "generated")
+
+    vec_path = args.vecnormalize or vecnormalize_path_for_model(args.model.resolve())
+    if vec_path.is_file():
+        print(f"Using VecNormalize stats: {vec_path}", flush=True)
+    else:
+        print(
+            f"WARNING: VecNormalize stats not found at {vec_path} — "
+            "using raw observations for model.predict",
+            flush=True,
+        )
+        vec_path = None
 
     results: list[RunSummary] = []
     failures = 0
@@ -493,10 +545,22 @@ def main(argv: list[str] | None = None) -> int:
             port=args.port + (seed % 100),
             output_dir=output_dir,
             smoke=args.smoke,
+            vecnormalize_path=vec_path,
+            strict_sanity=args.strict_sanity,
         )
         summary = evaluator.run()
         results.append(summary)
-        print(json.dumps({"run_id": summary.get("run_id"), "completed": summary.get("completed")}, indent=2))
+        print(
+            json.dumps(
+                {
+                    "run_id": summary.get("run_id"),
+                    "completed": summary.get("completed"),
+                    "sanity": summary.get("sanity"),
+                    "mean_e1_occ_pct": summary.get("mean_e1_occ_pct_kpi_window"),
+                },
+                indent=2,
+            ),
+        )
         if not summary.get("completed"):
             failures += 1
 

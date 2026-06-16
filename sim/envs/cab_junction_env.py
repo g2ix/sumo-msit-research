@@ -13,6 +13,7 @@ import numpy as np
 from gymnasium import spaces
 from traci.exceptions import FatalTraCIError
 
+from sim.algorithms.ppo_cab_constants import CAB_OBS_DIM
 from sim.algorithms.ppo_cab_controller import CabPpoController, resolve_cab_tls_and_detectors
 from sim.builder.config_parser import ConfigParser
 from sim.builder.demand_parser import DemandParser, DemandResult, build_corridor_private_demand_volumes
@@ -50,11 +51,11 @@ class CabJunctionEnv(gym.Env):
     """
     Single-junction PPO environment for the Cab (Talamban bottleneck) TLS.
 
-    Locked defaults: ``base_normal_1``, episode ``kpi_collection_begin`` → ``sumo_end``,
-    ``map.net.xml`` (fixed), continuous green ``[10, 60]`` s, 2.5 s decision interval.
+    Phase 0 alignment: episode ``sumo_begin`` → ``sumo_end`` with warmup; PPO control and
+    non-zero reward only after ``kpi_collection_begin``. Matches ``eval_ppo_cab`` rollout.
 
-    Training episodes use ``ppo_{scenario}_{seed}_{ts}`` run ids. For thesis KPI comparison
-    use ``python -m sim.eval.eval_ppo_cab`` (``{scenario}_ppo_{seed}_{ts}`` + warmup).
+    Training run ids: ``ppo_{scenario}_{seed}_{ts}``. Thesis KPI comparison:
+    ``python -m sim.eval.eval_ppo_cab``.
     """
 
     metadata: dict[str, Any] = {"render_modes": []}
@@ -91,7 +92,8 @@ class CabJunctionEnv(gym.Env):
         self._tls_id, self._detector_ids = resolve_cab_tls_and_detectors(self._config_parser)
 
         scenario = _load_scenario_dict(self._project_root, self._scenario_id)
-        self._episode_begin = float(scenario.get("kpi_collection_begin", scenario["sumo_begin"]))
+        self._sumo_begin = float(scenario["sumo_begin"])
+        self._kpi_collection_begin = float(scenario.get("kpi_collection_begin", self._sumo_begin))
         self._sumo_end = float(scenario["sumo_end"])
         self._step_length = float(scenario["step_length"])
         if self._step_length <= 0:
@@ -106,6 +108,7 @@ class CabJunctionEnv(gym.Env):
         self._puv_stop_manager: PuvStopManager | None = None
         self._ppo: CabPpoController | None = None
         self._run_id = ""
+        self._rl_active = False
 
         self.action_space = spaces.Box(
             low=np.float32(self._min_green),
@@ -116,7 +119,7 @@ class CabJunctionEnv(gym.Env):
         self.observation_space = spaces.Box(
             low=0.0,
             high=1.0,
-            shape=(14,),
+            shape=(CAB_OBS_DIM,),
             dtype=np.float32,
         )
 
@@ -148,6 +151,7 @@ class CabJunctionEnv(gym.Env):
         self._traci = None
         self._puv_stop_manager = None
         self._ppo = None
+        self._rl_active = False
 
     def _build_and_start_sumo(self) -> None:
         _load_env()
@@ -205,7 +209,7 @@ class CabJunctionEnv(gym.Env):
             net_file=str(net_path),
             route_file=str(rou_path),
             additional_files=[],
-            begin_time=self._episode_begin,
+            begin_time=self._sumo_begin,
             end_time=self._sumo_end,
             step_length=self._step_length,
             seed=self._seed,
@@ -261,6 +265,9 @@ class CabJunctionEnv(gym.Env):
             self._traci,
             self._tls_id,
             self._detector_ids,
+            sumo_begin=self._sumo_begin,
+            sumo_end=self._sumo_end,
+            kpi_collection_begin=self._kpi_collection_begin,
             min_green=self._min_green,
             max_green=self._max_green,
             max_queue=self._max_queue,
@@ -268,7 +275,6 @@ class CabJunctionEnv(gym.Env):
             step_length=self._step_length,
             decision_interval_sec=self._decision_interval_sec,
         )
-        self._ppo.install_program()
 
     def _sim_time(self) -> float:
         try:
@@ -304,6 +310,23 @@ class CabJunctionEnv(gym.Env):
             except Exception as e:
                 logger.warning("PuvStopManager.step at t=%.1f: %s", sim_time, e)
 
+    def _maybe_activate_rl(self) -> None:
+        """Install PPO TLS program when KPI window begins (matches eval rollout)."""
+        if self._rl_active:
+            return
+        sim_time = self._sim_time()
+        if sim_time < self._kpi_collection_begin:
+            return
+        ppo = self._ensure_ppo()
+        if not ppo.installed:
+            ppo.install_program()
+            logger.info(
+                "PPO control active at t=%.1f (Cab TLS %s, training)",
+                sim_time,
+                self._tls_id,
+            )
+        self._rl_active = True
+
     def reset(
         self,
         *,
@@ -322,26 +345,41 @@ class CabJunctionEnv(gym.Env):
             "run_id": self._run_id,
             "scenario_id": self._scenario_id,
             "tls_id": self._tls_id,
-            "episode_begin": self._episode_begin,
+            "sumo_begin": self._sumo_begin,
+            "kpi_collection_begin": self._kpi_collection_begin,
             "sumo_end": self._sumo_end,
             "sim_time": self._sim_time(),
+            "rl_active": self._rl_active,
         }
         return obs, info
 
     def step(self, action: Any) -> tuple[np.ndarray, float, bool, bool, dict[str, Any]]:
         ppo = self._ensure_ppo()
-        action_arr = np.asarray(action, dtype=np.float32).reshape(1)
-        step_info = ppo.apply_green_action(action_arr)
+        sim_time_before = self._sim_time()
+        self._maybe_activate_rl()
+
+        step_info: dict[str, Any] = {"rl_active": self._rl_active, "warmup_step": not self._rl_active}
+        if self._rl_active:
+            action_arr = np.asarray(action, dtype=np.float32).reshape(1)
+            step_info.update(ppo.apply_green_action(action_arr))
+        else:
+            step_info["action_skipped"] = True
 
         for _ in range(self._micro_steps_per_decision):
             if self._sim_time() >= self._sumo_end:
                 break
-            ppo.maybe_force_switch()
+            if self._rl_active:
+                ppo.maybe_force_switch()
             self._advance_micro_step()
+            self._maybe_activate_rl()
             if self._sim_time() >= self._sumo_end:
                 break
 
-        reward = ppo.compute_reward()
+        if self._rl_active:
+            reward = float(ppo.compute_reward())
+        else:
+            reward = 0.0
+
         obs = self._get_observation()
         sim_time = self._sim_time()
         terminated = sim_time >= self._sumo_end
@@ -350,6 +388,7 @@ class CabJunctionEnv(gym.Env):
         step_info.update(
             {
                 "sim_time": sim_time,
+                "sim_time_before": sim_time_before,
                 "reward": reward,
                 "mean_queue": ppo.mean_queue(),
                 "waiting_time_sum": ppo.waiting_time_sum(),
@@ -381,14 +420,17 @@ def main(argv: list[str] | None = None) -> int:
     )
     try:
         obs, reset_info = env.reset()
-        print(f"reset ok: obs_shape={obs.shape} sim_time={reset_info.get('sim_time')}")
+        print(
+            f"reset ok: obs_shape={obs.shape} sim_time={reset_info.get('sim_time')} "
+            f"kpi_begin={reset_info.get('kpi_collection_begin')}",
+        )
         action = env.action_space.sample()
         obs2, reward, terminated, truncated, step_info = env.step(action)
         print(
             f"step ok: reward={reward:.4f} terminated={terminated} truncated={truncated} "
-            f"sim_time={step_info.get('sim_time')}",
+            f"sim_time={step_info.get('sim_time')} rl_active={step_info.get('rl_active')}",
         )
-        print(f"obs_sample={obs2[:4].tolist()} ...")
+        print(f"obs_sample={obs2[:4].tolist()} ... dim={obs2.shape[0]}")
     finally:
         env.close()
     return 0
