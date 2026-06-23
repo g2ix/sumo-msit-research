@@ -2,19 +2,32 @@
 
 This document explains **what each generated file represents**, how it relates to the **simulation setup** (scenario, time window, signal algorithm), and how to interpret results for research or review. It is intended for advisors or collaborators who need to understand the **data products** without reading the full codebase.
 
+For how to run simulations and produce these outputs, see [`EXECUTION_GUIDE.md`](EXECUTION_GUIDE.md).
+
 ---
 
 ## 1. What constitutes one “run”?
 
-A **run** is one execution of the SUMO microsimulation with a fixed:
+A **run** is one execution of the SUMO microsimulation with fixed inputs:
 
-| Aspect | Where it comes from |
-|--------|---------------------|
-| **Network** | `sumo_assets/map.net.xml` for **fixed** runs; `sumo_assets/map2.net.xml` for **actuated** runs (when present). `SimRunner` records the path used as `sumo_net_path` in the run summary JSON. |
-| **Demand and routes** | Built from `config/corridor_config.json` and scenario JSON under `config/scenarios/` |
-| **Simulation clock** | `sumo_begin`, `sumo_end`, `step_length` in the scenario file (e.g. `base_peak_1.json`) |
-| **Randomness** | Integer **seed** (reproducible vehicle / pedestrian sampling) |
-| **Signal logic** | **`fixed`** (fixed-time programs in the network) vs **`actuated`** (TraCI-driven adaptive logic in this repo) |
+| Aspect | Source | Notes |
+|:-------|:-------|:------|
+| Network | `sumo_assets/map.net.xml` | Used for **fixed** and **ppo** runs |
+| Network (actuated) | `sumo_assets/map2.net.xml` | Preferred for **actuated** when present; falls back to `map.net.xml` |
+| Demand & routes | `config/corridor_config.json` + `config/scenarios/<id>.json` | Built per run by `RouteBuilder` |
+| Simulation clock | Scenario JSON: `sumo_begin`, `sumo_end`, `step_length` | e.g. `base_peak_1.json` |
+| Randomness | Integer **seed** | Reproducible vehicle / pedestrian sampling |
+| Signal logic | `fixed`, `actuated`, or `ppo` | See algorithm column below |
+
+`SimRunner` / `eval_ppo_cab` record the network path used as `sumo_net_path` in the run summary JSON.
+
+| Algorithm | Who controls signals | Network file |
+|:----------|:---------------------|:-------------|
+| `fixed` | All TLS — static net programs | `map.net.xml` |
+| `actuated` | Study TLS — gap-out via TraCI | `map2.net.xml` (if present) |
+| `ppo` | **Cab TLS only** — PPO policy; others static | `map.net.xml` |
+
+### Run folder layout
 
 Each run is stored under:
 
@@ -22,31 +35,36 @@ Each run is stored under:
 data/generated/<run_id>/
 ```
 
-**Run folder name (`run_id`)** usually encodes:
+**`run_id` naming pattern:**
 
 ```text
 <scenario_id>_<algorithm>_<seed>_<timestamp_ms>
 ```
 
-**Examples:**
+| Example `run_id` | Scenario | Algorithm | Seed |
+|:-----------------|:---------|:----------|:-----|
+| `base_peak_1_actuated_42_1777805574352` | `base_peak_1` | actuated | 42 |
+| `scenario_combined_fixed_42_1777792757849` | `scenario_combined` | fixed | 42 |
+| `base_normal_1_ppo_56_1781570802347` | `base_normal_1` | ppo | 56 |
 
-- `base_peak_1_actuated_42_1777805574352` — morning peak band, actuated control, seed 42.  
-- `scenario_combined_fixed_42_1777792757849` — full-day combined scenario, fixed-time, seed 42.
-
-The **timestamp** suffix makes each execution unique so outputs are never overwritten by the next run.
+The **timestamp** suffix (`<timestamp_ms>`) makes each execution unique so outputs are never overwritten.
 
 ---
 
-## 2. Scenarios and “time bands”
+## 2. Scenarios and time bands
 
-| Pattern | Meaning |
-|---------|---------|
-| `base_offpeak_1`, `base_offpeak_2` | Off-peak windows (different times of day) |
-| `base_normal_1`, `base_normal_2`, `base_normal_3` | Midday / shoulder-type windows |
-| `base_peak_1`, `base_peak_2` | Peak windows (AM / PM style split in config) |
-| `scenario_combined` | **Entire study horizon** in one continuous simulation (all bands stitched; see that scenario’s `notes` in JSON) |
+| Scenario ID | Time band | Typical use |
+|:------------|:----------|:------------|
+| `base_offpeak_1` | Off-peak 1 | Low-demand window |
+| `base_offpeak_2` | Off-peak 2 | Low-demand window |
+| `base_normal_1` | Normal 1 (05:00–06:30) | Default PPO scenario; school-opening |
+| `base_normal_2` | Normal 2 | Midday / shoulder |
+| `base_normal_3` | Normal 3 | Midday / shoulder |
+| `base_peak_1` | Peak 1 | Morning-style peak |
+| `base_peak_2` | Peak 2 | Afternoon-style peak |
+| `scenario_combined` | Full study horizon | All bands stitched in one run |
 
-Each `base_*` scenario corresponds to **one time band’s** demand and clock window. The **combined** scenario is for face-validity or full-corridor behavior, not necessarily the same statistical design as the per-band base runs.
+Each `base_*` scenario = **one time band’s** demand and clock window. `scenario_combined` is for face-validity or full-corridor behaviour — not the same statistical design as per-band `base_*` runs.
 
 ---
 
@@ -54,132 +72,196 @@ Each `base_*` scenario corresponds to **one time band’s** demand and clock win
 
 ### 3.1 Native SUMO outputs (XML)
 
-These are written **directly by SUMO** during the run (paths set in the generated `.sumocfg`).
+Written **directly by SUMO** during the run (paths set in the generated `.sumocfg`).
 
-| File | Role |
-|------|------|
-| **`summary.xml`** | One **`<step>`** per simulation step (or aggregated step, depending on SUMO settings): network-level counts (inserted, running, waiting, arrived, collisions, teleports), mean speed relative to speed limit, mean waiting time, mean travel time, etc. **Primary time series** for post-processing. |
-| **`tripinfo.xml`** | One **`<tripinfo>`** per completed vehicle trip: departure time, arrival time, duration, waiting time, route length, vehicle type, etc. Used for **trip-level** statistics and mean travel time over all trips. |
-| **`e1_output.xml`** | **Network-wide edgedata** (SUMO “E1-style” export in this project: edgedata / meandata). Often a **single interval over the full run** unless the simulation is configured for shorter edgedata intervals. |
-| **`e2_output.xml`** | **Network-wide lanedata** (lane-level means over the same reporting structure as E1 export). |
+| File | Granularity | Contains | Best for |
+|:-----|:------------|:---------|:---------|
+| `summary.xml` | Per simulation step | Inserted, running, waiting, arrived, collisions, teleports; mean speed, waiting time, travel time | **Primary time series**; network-level trends |
+| `tripinfo.xml` | Per completed trip | Departure, arrival, duration, waiting time, route length, vehicle type | Trip-level stats; mean travel time |
+| `e1_output.xml` | Network-wide edgedata | Whole-network edge means (often **one interval** for full run) | Spatial CSVs (`e1_by_edge.csv`) |
+| `e2_output.xml` | Network-wide lanedata | Whole-network lane means (same reporting as E1 export) | Spatial CSVs (`e2_by_lane.csv`) |
 
-**Important distinction:** `e1_output.xml` / `e2_output.xml` here are **global exports from the sumocfg**, not the same as the **named study detectors** in the next section. The post-processing script labels this situation when it **replicates** one network-wide mean into every time bin (see `e1_e2_aggregation` in Section 4).
+**Important:** `e1_output.xml` / `e2_output.xml` are **global sumocfg exports**, not the **named study detectors** in Section 3.2. Post-processing may **replicate** one network-wide mean into every time bin — see `e1_e2_aggregation` in Section 4.1.
 
 ### 3.2 Study corridor detectors (named E1 / E2)
 
-For **point and corridor study locations**, the project uses **`sumo_assets/detector.add.xml`** (induction loops and lane-area detectors). For each run, the build step emits a **run-scoped** copy:
+Point and corridor locations are defined in `sumo_assets/detector.add.xml`. Each run gets a **run-scoped** copy:
 
-| Path | Role |
-|------|------|
-| **`detector_run.add.xml`** | Same detector definitions as the template, but each detector’s **`file=`** attribute points under **this run’s** folder so outputs are not shared across runs. |
-| **`detectors/e1_*.xml`** | **Induction loop** outputs: typically **one `<interval>` per second** (`period="1"` in the template) with flow, occupancy, speed, vehicle counts, etc. **Raw, not re-binned** by our tools. |
-| **`detectors/e2_*.xml`** | **Lane-area detector** outputs: in the current template, **`period="300"`** seconds is common, so each `<interval>` is a **five-minute** SUMO reporting block (native to the detector definition, not an extra average added by our CSV scripts). |
+| Path | Detector type | Native interval | Contains |
+|:-----|:--------------|:----------------|:---------|
+| `detector_run.add.xml` | Config only | — | Detector defs with `file=` pointing into this run’s folder |
+| `detectors/e1_*.xml` | Induction loop (E1) | **1 s** (`period="1"`) | Flow, occupancy, speed, vehicle counts per second |
+| `detectors/e2_*.xml` | Lane-area (E2) | **300 s** (`period="300"`) | Occupancy, speed, vehicle counts per 5-min block |
 
-These files are the right place to look for **specific corridor segments** (naming such as `cab`, `usc` in the detector id) rather than whole-network means.
+Use `detectors/` for **specific corridor segments** (detector ids contain `cab`, `usc`, etc.) — not whole-network means.
 
-### 3.3 Other artifacts in `data/generated/`
+### 3.3 Other run artifacts
 
-| Artifact | Role |
-|----------|------|
-| **`<run_id>.sumocfg`** | SUMO configuration for that run (inputs, time, step length, output paths). |
-| **`<run_id>.rou.xml`** | Vehicle flows and related route definitions for that run. |
-| **`<run_id>_demand_supplement.rou.xml`** | Supplemental routes (e.g. persons) when used, merged into the main route file for execution. |
+| File | Purpose |
+|:-----|:--------|
+| `<run_id>.sumocfg` | SUMO config: inputs, time window, step length, output paths |
+| `<run_id>.rou.xml` | Vehicle flows and route definitions for this run |
+| `<run_id>_demand_supplement.rou.xml` | Supplemental routes (e.g. persons), merged at execution |
+| `<run_id>.sumo.log` | SUMO stderr/log — useful when TraCI disconnects |
 
 ---
 
 ## 4. CSV reports (after `scripts/build_all_reports.py`)
 
-Running:
+Regenerate from existing XML — **no need to re-run SUMO**:
 
 ```text
 python scripts/build_all_reports.py --run-dir data/generated/<run_id>
 ```
 
-regenerates analysis CSVs **from the XML already in that folder**. Typical outputs:
+### 4.0 Report files at a glance
+
+| CSV file | Source XML | Time binning | Spatial scope |
+|:---------|:-----------|:-------------|:--------------|
+| `master_traffic_data.csv` | `summary.xml`, `tripinfo.xml`, `e1/e2_output.xml` | 900 s (15 min) default | Network-level |
+| `e1_by_edge.csv` | `e1_output.xml` | Per export interval | Per edge |
+| `e2_by_lane.csv` | `e2_output.xml` | Per export interval | Per lane |
+| `detector_300s_bayesian_report.csv` | `detectors/e1_*.xml`, `detectors/e2_*.xml` | Re-binned to 300 s | Named study detectors |
+| `detector_intervals_long.csv` | `detectors/*.xml` | Native SUMO intervals | Named study detectors |
+| `global_comparison.csv` | Derived from multiple runs | One row per run | Cross-run summary |
 
 ### 4.1 `master_traffic_data.csv`
 
-**Purpose:** Regular **time bins** (default **900 s = 15 minutes**) for quick dashboards and congestion labeling.
+**Purpose:** Regular time bins for dashboards and congestion labelling.
 
-**Main inputs:** `summary.xml` (binned), `tripinfo.xml` (trip counts and mean duration per bin), and optionally multi-interval edgedata if present in `e1_output.xml`.
+**Main inputs:** `summary.xml` (binned), `tripinfo.xml` (trip counts and mean duration per bin), optional multi-interval edgedata from `e1_output.xml`.
 
-**Notable columns:**
+| Column | Type | Meaning |
+|:-------|:-----|:--------|
+| `interval_start_s` | int | Bin start (simulation seconds) |
+| `interval_end_s` | int | Bin end (simulation seconds) |
+| `traffic_volume_inserted` | float | Vehicles inserted in bin (from `summary.xml`) |
+| `throughput_arrived_delta` | float | Vehicles arrived in bin |
+| `e1_mean_flow` | float | Network edgedata flow — see aggregation note below |
+| `e1_mean_occ` | float | Network edgedata occupancy (fraction) |
+| `e2_mean_flow` | float | Network lanedata flow |
+| `e2_mean_occ` | float | Network lanedata occupancy (fraction) |
+| `congestion_level` | string | `Low` / `Moderate` / `High` from occupancy thresholds |
+| `e1_e2_aggregation` | string | How E1/E2 values were derived — see table below |
+| `e1_interval_detail` | string | Parser diagnostic (e.g. missing file) |
+| `e2_interval_detail` | string | Parser diagnostic |
 
-| Column | Meaning |
-|--------|---------|
-| `interval_start_s` / `interval_end_s` | Simulation time window for that row (seconds). |
-| `traffic_volume_inserted` / `throughput_arrived_delta` | Vehicles inserted / arrived (from summary), expressed per bin as implemented in the script. |
-| `e1_mean_flow`, `e1_mean_occ` | From edgedata when **multiple** edgedata intervals exist; otherwise **one network mean repeated** every bin (see below). |
-| `e2_mean_flow`, `e2_mean_occ` | Same logic for lanedata. |
-| `congestion_level` | **Low / Moderate / High** from occupancy **fraction** (SUMO percent divided by 100), thresholds **0.1** and **0.3**. |
-| `e1_e2_aggregation` | **`per_interval_edgedata`** if edgedata had several intervals aligned to bins; **`network_mean_replicated`** if the run only had a **single** full-simulation edgedata interval (common in this repo). |
-| `e1_interval_detail`, `e2_interval_detail` | Short diagnostic strings from parsing (e.g. missing file). |
+**Congestion thresholds** (occupancy fraction = SUMO percent ÷ 100):
 
-If `e1_e2_aggregation` is `network_mean_replicated`, **do not** interpret E1/E2 columns as varying over time within the run unless you change SUMO’s edgedata/lanedata output frequency.
+| Level | Occupancy range |
+|:------|:----------------|
+| Low | &lt; 0.10 |
+| Moderate | 0.10 – 0.30 |
+| High | &gt; 0.30 |
+
+**`e1_e2_aggregation` values:**
+
+| Value | Meaning | Interpretation caution |
+|:------|:--------|:-----------------------|
+| `per_interval_edgedata` | Multiple edgedata intervals aligned to bins | E1/E2 columns vary over time within the run |
+| `network_mean_replicated` | Single full-run edgedata interval repeated every bin | **Common in this repo** — do not treat E1/E2 as time-varying unless SUMO output frequency is changed |
 
 ### 4.2 `e1_by_edge.csv` and `e2_by_lane.csv`
 
-**Purpose:** **Spatial disaggregation** of the **network** edgedata/lanedata in `e1_output.xml` / `e2_output.xml`: one row per **edge** or per **lane**, enriched with network metadata (edge type, junction ids, optional study detector names that touch that edge/lane).
+| File | One row per | Enriched with | Use case |
+|:-----|:------------|:--------------|:---------|
+| `e1_by_edge.csv` | Network edge | Edge type, junction ids, study detector names | Map **where** network-wide flow/occupancy sits |
+| `e2_by_lane.csv` | Network lane | Lane metadata, detector overlap | Lane-level spatial breakdown |
 
-**Use case:** Maps or tables of **which parts of the network** carried flow or occupancy in the export interval—not the same as the per-second study loops in `detectors/`.
+Not the same as per-second study loops in `detectors/` — these come from global `e1_output.xml` / `e2_output.xml`.
 
 ### 4.3 `detector_300s_bayesian_report.csv`
 
-**Purpose:** **Study detectors only** (`detectors/e1_*.xml`, `detectors/e2_*.xml`), aligned to **300 s** bins for congestion / Bayesian-style workflows.
+| Property | Value |
+|:---------|:------|
+| Detectors included | Study E1/E2 only (`detectors/e1_*.xml`, `detectors/e2_*.xml`) |
+| Bin size | **300 s** (E1 fine series averaged into 300 s bins) |
+| Use case | Congestion / Bayesian-style workflows |
 
-**Caveat:** Fine (e.g. 1 s) E1 series are **averaged** into 300 s bins in this script. For **every native SUMO interval unchanged**, use `detector_intervals_long.csv` or the raw XML in `detectors/`.
+For **native SUMO intervals unchanged**, use `detector_intervals_long.csv` or raw XML in `detectors/`.
 
 ### 4.4 `detector_intervals_long.csv`
 
-**Purpose:** **One row per `<interval>`** in each study detector file under `detectors/`, with attributes as columns. **No 300 s re-binning**—this is a direct flattening of SUMO’s own reporting intervals (subject to each detector’s `period` in `detector.add.xml`).
+| Property | Value |
+|:---------|:------|
+| Granularity | One row per `<interval>` in each detector file |
+| Re-binning | **None** — direct flatten of SUMO output |
+| Interval length | Per detector `period` in `detector.add.xml` (E1: 1 s, E2: 300 s) |
+| Use case | Fine-grained detector analysis; export to long-format tools |
 
-**Use case:** Fine-grained analysis of specific detector locations, or exporting to tools that expect long-format event or interval data.
+### 4.5 `global_comparison.csv`
 
-### 4.5 `data/generated/global_comparison.csv`
+Written when `build_master_traffic_data.py` is run with `--runs` listing multiple run directories.
 
-**Purpose:** When `build_master_traffic_data.py` is run with **`--runs` listing multiple run directories**, it appends one **summary row per run** (mean travel time from tripinfo, total collisions, total arrived, trip count, flag for single-interval E1/E2). Optional trailing rows **`ACROSS_RUNS_MEAN`** and **`ACROSS_RUNS_STD`** summarize numeric columns across those runs.
+| Row type | Contents |
+|:---------|:---------|
+| Per-run row | Mean travel time, total collisions, total arrived, trip count, single-interval E1/E2 flag |
+| `ACROSS_RUNS_MEAN` | Mean of numeric columns across listed runs (optional) |
+| `ACROSS_RUNS_STD` | Std dev across listed runs (optional) |
 
-A single-run invocation may still write this file with **one data row** (plus no mean/std block if only one run).
+A single-run invocation may write **one data row** only (no mean/std block).
 
 ---
 
-## 5. How this supports comparing algorithms or scenarios
+## 5. Comparing algorithms or scenarios
 
-- **Same seed + same scenario**, different **`algorithm`** (`fixed` vs `actuated`): isolates the effect of the control policy for that demand slice.  
-- **Same algorithm**, different **scenario** (`base_peak_1` vs `base_normal_2`): isolates **time-of-day demand** and clock window.  
-- **`detector_intervals_long.csv`** or raw **`detectors/*.xml`**: strongest **spatial and temporal detail** for corridor KPIs.  
-- **`master_traffic_data.csv`**: best for **standardized time bins** and network-level narrative, with the caveat about **`network_mean_replicated`** for E1/E2.
+| Comparison | Hold constant | Vary | What it isolates |
+|:-----------|:--------------|:-----|:-----------------|
+| Control policy | Scenario + seed | `fixed` vs `actuated` vs `ppo` | Effect of signal algorithm on same demand |
+| Time of day | Algorithm + seed | Scenario (`base_peak_1` vs `base_normal_2`) | Demand / clock window effects |
+| Spatial detail | Run folder | File choice | See table below |
+
+| Analysis goal | Recommended file |
+|:--------------|:-----------------|
+| Corridor KPIs with full spatial + temporal detail | `detector_intervals_long.csv` or raw `detectors/*.xml` |
+| Standardized 15-min network narrative | `master_traffic_data.csv` |
+| Cross-run summary statistics | `global_comparison.csv` |
+| Cab / USC site-specific metrics | `detectors/e2_cab_*.xml`, `detectors/e2_usc_*.xml` |
+
+**Warmup vs KPI window:** KPI collection starts at `kpi_collection_begin` in the scenario JSON. Data before that is warmup — exclude it when comparing to thesis KPI definitions.
 
 ---
 
 ## 6. Regenerating reports without re-running SUMO
 
-If XML outputs already exist under `data/generated/<run_id>/`, reports can be rebuilt anytime:
+If XML outputs already exist under `data/generated/<run_id>/`, reports can be rebuilt anytime.
 
-```text
-python scripts/build_all_reports.py --run-dir data/generated/<run_id>
-```
-
-Individual pieces can also be run separately (see `scripts/build_master_traffic_data.py`, `scripts/build_detector_300s_bayes_report.py`, `scripts/export_detector_intervals_csv.py`).
-
----
-
-## 7. Quick reference table
-
-| Location | Content type | Typical use |
-|----------|----------------|-------------|
-| `summary.xml` | Per-step network state | Time series, validation |
-| `tripinfo.xml` | Per-trip outcomes | Travel time, completion |
-| `e1_output.xml`, `e2_output.xml` | Network edgedata/lanedata | Whole-network means; spatial CSVs |
-| `detectors/e1_*.xml`, `e2_*.xml` | Named detectors | Corridor / site-specific series |
-| `master_traffic_data.csv` | Binned dashboard | Trends, congestion level |
-| `e1_by_edge.csv`, `e2_by_lane.csv` | Spatial network export | Where congestion sits on the graph |
-| `detector_300s_bayesian_report.csv` | Study detectors, 300 s | Aggregated detector metrics |
-| `detector_intervals_long.csv` | Study detectors, native intervals | Raw interval-level tables |
-| `global_comparison.csv` | Cross-run rollups | Compare multiple runs at a glance |
+| Script | Primary output | Command |
+|:-------|:---------------|:--------|
+| All reports | Full CSV set | `python scripts/build_all_reports.py --run-dir data/generated/<run_id>` |
+| Master traffic only | `master_traffic_data.csv` | `python scripts/build_master_traffic_data.py --run-dir ...` |
+| Detector 300 s report | `detector_300s_bayesian_report.csv` | `python scripts/build_detector_300s_bayes_report.py --run-dir ...` |
+| Detector long format | `detector_intervals_long.csv` | `python scripts/export_detector_intervals_csv.py --run-dir ...` |
 
 ---
 
-For **actuated TraCI disconnects** (`FatalTraCIError`) and how to read `data/generated/<run_id>.sumo.log`, see `docs/TROUBLESHOOTING_ACTUATED_TRACI.md`.
+## 7. Quick reference — all outputs
 
-*Document version aligned with the repository’s `SimRunner`, `SumoCfgBuilder`, and `scripts/build_all_reports.py` workflow. For exact column sets, refer to the CSV headers and the scripts that emit them.*
+| Location | Format | Time resolution | Spatial scope | Typical use |
+|:---------|:-------|:----------------|:--------------|:------------|
+| `summary.xml` | XML | Per step | Network | Time series, validation |
+| `tripinfo.xml` | XML | Per trip | Per vehicle | Travel time, completion rate |
+| `e1_output.xml` | XML | Per export interval | Whole network (edges) | Network means; feeds `e1_by_edge.csv` |
+| `e2_output.xml` | XML | Per export interval | Whole network (lanes) | Network means; feeds `e2_by_lane.csv` |
+| `detectors/e1_*.xml` | XML | 1 s | Named detector | Fine-grained loop data |
+| `detectors/e2_*.xml` | XML | 300 s | Named detector | Lane-area occupancy series |
+| `master_traffic_data.csv` | CSV | 15 min bins | Network | Dashboards, congestion level |
+| `e1_by_edge.csv` | CSV | Per export interval | Per edge | Spatial congestion map |
+| `e2_by_lane.csv` | CSV | Per export interval | Per lane | Lane-level spatial breakdown |
+| `detector_300s_bayesian_report.csv` | CSV | 300 s bins | Study detectors | Aggregated detector metrics |
+| `detector_intervals_long.csv` | CSV | Native intervals | Study detectors | Raw interval tables |
+| `global_comparison.csv` | CSV | Per run | Cross-run | Multi-run comparison |
+
+---
+
+## 8. Related documentation
+
+| Document | Contents |
+|:---------|:---------|
+| [`EXECUTION_GUIDE.md`](EXECUTION_GUIDE.md) | How to run simulations, train PPO, and generate outputs |
+| [`TROUBLESHOOTING_ACTUATED_TRACI.md`](TROUBLESHOOTING_ACTUATED_TRACI.md) | `FatalTraCIError` diagnosis; reading `<run_id>.sumo.log` |
+| [`ACTUATED_FIXED_BASELINE_SPEC.md`](ACTUATED_FIXED_BASELINE_SPEC.md) | Fixed vs actuated signal logic |
+
+---
+
+*Aligned with `SimRunner`, `SumoCfgBuilder`, `eval_ppo_cab`, and `scripts/build_all_reports.py`. For exact column sets, refer to CSV headers and the scripts that emit them.*

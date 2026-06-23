@@ -91,6 +91,7 @@ def main(argv: list[str] | None = None) -> int:
     from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 
     from sim.envs.cab_junction_env import CabJunctionEnv
+    from sim.train.ppo_training_utils import make_training_run_id
 
     args = _parse_args(argv)
     if args.smoke:
@@ -101,9 +102,10 @@ def main(argv: list[str] | None = None) -> int:
         args.timesteps = _PILOT_TIMESTEPS
 
     args.model_dir.mkdir(parents=True, exist_ok=True)
-    run_name = f"ppo_{args.scenario}_seed{args.seed}"
+    run_name = make_training_run_id(scenario_id=args.scenario, seed=args.seed)
     log_dir = args.model_dir / "logs" / run_name
     log_dir.mkdir(parents=True, exist_ok=True)
+    print(f"Training run id: {run_name}", flush=True)
 
     def _make_monitored_env() -> Monitor:
         inner = CabJunctionEnv(
@@ -133,7 +135,7 @@ def main(argv: list[str] | None = None) -> int:
         gamma=0.99,
         gae_lambda=0.95,
         ent_coef=0.01,
-        tensorboard_log=str(args.model_dir / "tensorboard") if args.tensorboard else None,
+        tensorboard_log=str(args.model_dir / "tensorboard" / run_name) if args.tensorboard else None,
     )
 
     callbacks = []

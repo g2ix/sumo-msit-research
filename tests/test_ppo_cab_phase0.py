@@ -6,7 +6,7 @@ from unittest.mock import MagicMock
 
 from sim.algorithms.ppo_cab_constants import CAB_E2_DETECTOR_ORDER, CAB_OBS_DIM
 from sim.algorithms.ppo_cab_controller import CabPpoController
-from sim.train.ppo_training_utils import check_eval_sanity
+from sim.train.ppo_training_utils import check_eval_sanity, make_training_run_id
 
 
 def _make_controller(traci: MagicMock) -> CabPpoController:
@@ -19,6 +19,15 @@ def _make_controller(traci: MagicMock) -> CabPpoController:
         kpi_collection_begin=18_001.0,
         reward_scale=100.0,
     )
+
+
+def test_make_training_run_id_includes_timestamp() -> None:
+    run_id = make_training_run_id(
+        scenario_id="base_normal_1",
+        seed=56,
+        timestamp_ms=1781509512987,
+    )
+    assert run_id == "ppo_base_normal_1_seed56_1781509512987"
 
 
 def test_compute_reward_uses_delta_not_level() -> None:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -10,6 +11,21 @@ import numpy as np
 
 from sim.algorithms.ppo_cab_constants import CAB_OBS_DIM, MIN_SANITY_E1_OCC_PCT
 from sim.envs.cab_junction_env import CabJunctionEnv
+
+
+def make_training_run_id(
+    *,
+    scenario_id: str,
+    seed: int,
+    timestamp_ms: int | None = None,
+) -> str:
+    """
+    Unique training run id so repeated ``--seed`` values do not overwrite prior artifacts.
+
+    Pattern: ``ppo_<scenario>_seed<seed>_<timestamp_ms>`` (same suffix style as eval run folders).
+    """
+    ts_ms = int(time.time() * 1000) if timestamp_ms is None else int(timestamp_ms)
+    return f"ppo_{scenario_id}_seed{seed}_{ts_ms}"
 
 
 def make_cab_env_factory(
