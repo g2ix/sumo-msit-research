@@ -1,0 +1,154 @@
+% Talamban (Cab) bottleneck: Fixed vs Actuated vs PPO comparison
+% Source: talamban_bottleneck_run_summary.csv
+% Demand seeds 56--60; PPO model: cab_seed56_final (200k pilot training)
+%
+% Usage in thesis preamble:
+%   \usepackage{booktabs}
+%   \usepackage{multirow}
+%   \usepackage{siunitx}
+%
+% Usage in document:
+%   \input{side_quest/r_staging/analysis_talamban_bottleneck/talamban_bottleneck_comparison.tex}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Talamban bottleneck summary: PPO vs.\ actuated control across PUV demand scales (seeds 56--60, mean $\pm$ SD).}
+  \label{tab:talamban-summary}
+  \small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    PUV scale & PPO wins on E2 occ.\ (per seed) &
+    Mean E2 occ.\ (\%) & Mean E2 speed (m/s) & $\Delta$ E2 occ.\ vs.\ actuated \\
+    \midrule
+    1$\times$ baseline & 5/5 & 10.7 $\pm$ 0.4 & 4.06 $\pm$ 0.09 & $-$46\% \\
+    2$\times$            & 5/5 & 13.4 $\pm$ 1.0 & 3.87 $\pm$ 0.12 & $-$39\% \\
+    4$\times$            & 4/5 & 20.8 $\pm$ 6.7 & 3.19 $\pm$ 0.85 & $-$33\% \\
+    8$\times$            & 5/5 & 23.5 $\pm$ 6.0 & 2.49 $\pm$ 0.52 & $-$27\% \\
+    \bottomrule
+  \end{tabular}
+  \\[0.5em]
+  \footnotesize
+  E2 occupancy = queue/congestion at Cab approach detectors (lower is better).
+  PPO trained on \texttt{base\_normal\_1} (200\,000 steps); evaluated without retraining.
+\end{table}
+
+% ---------------------------------------------------------------------------
+% Detailed metrics by PUV scale
+% ---------------------------------------------------------------------------
+
+\begin{table}[htbp]
+  \centering
+  \caption{Talamban bottleneck detector metrics: 1$\times$ baseline demand (seeds 56--60, mean $\pm$ SD).}
+  \label{tab:talamban-1x}
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Metric & Fixed & Actuated & PPO \\
+    \midrule
+    E2 occupancy (\%)            & 19.74 $\pm$ 0.54 & 19.79 $\pm$ 0.64 & \textbf{10.66 $\pm$ 0.41} \\
+    E2 p95 occupancy (\%)        & 24.67 $\pm$ 1.28 & 24.88 $\pm$ 1.11 & \textbf{21.83 $\pm$ 0.66} \\
+    E2 speed (m/s)               &  1.98 $\pm$ 0.06 &  1.88 $\pm$ 0.02 & \textbf{ 4.06 $\pm$ 0.09} \\
+    E1 occupancy (\%)            & 47.98 $\pm$ 1.38 & 48.49 $\pm$ 2.43 & \textbf{21.25 $\pm$ 1.81} \\
+    E1 p95 occupancy (\%)        & 55.79 $\pm$ 3.78 & 54.90 $\pm$ 3.38 & \textbf{39.17 $\pm$ 6.52} \\
+    E1 flow (veh/h)              & 298.4 $\pm$ 4.6  & 297.5 $\pm$ 1.9  & 298.0 $\pm$ 2.9 \\
+    E1 speed (m/s)               &  7.02 $\pm$ 0.08 &  6.94 $\pm$ 0.07 & \textbf{ 7.20 $\pm$ 0.14} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Talamban bottleneck detector metrics: 2$\times$ PUV demand (seeds 56--60, mean $\pm$ SD).}
+  \label{tab:talamban-2x}
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Metric & Fixed & Actuated & PPO \\
+    \midrule
+    E2 occupancy (\%)            & 21.00 $\pm$ 0.33 & 22.09 $\pm$ 0.53 & \textbf{13.44 $\pm$ 0.99} \\
+    E2 p95 occupancy (\%)        & 25.59 $\pm$ 1.23 & 25.84 $\pm$ 0.87 & 25.81 $\pm$ 1.53 \\
+    E2 speed (m/s)               &  1.96 $\pm$ 0.08 &  1.84 $\pm$ 0.04 & \textbf{ 3.87 $\pm$ 0.12} \\
+    E1 occupancy (\%)            & 47.81 $\pm$ 2.71 & 47.62 $\pm$ 2.14 & \textbf{24.52 $\pm$ 1.07} \\
+    E1 p95 occupancy (\%)        & 53.95 $\pm$ 4.07 & 55.22 $\pm$ 4.97 & \textbf{43.16 $\pm$ 2.35} \\
+    E1 flow (veh/h)              & 307.1 $\pm$ 1.8  & 308.7 $\pm$ 1.7  & 305.1 $\pm$ 4.9 \\
+    E1 speed (m/s)               &  7.04 $\pm$ 0.06 &  7.01 $\pm$ 0.07 &  7.00 $\pm$ 0.09 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Talamban bottleneck detector metrics: 4$\times$ PUV demand (seeds 56--60, mean $\pm$ SD).}
+  \label{tab:talamban-4x}
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Metric & Fixed & Actuated & PPO \\
+    \midrule
+    E2 occupancy (\%)            & 28.08 $\pm$ 6.10 & 30.90 $\pm$ 2.60 & \textbf{20.79 $\pm$ 6.72} \\
+    E2 p95 occupancy (\%)        & 36.16 $\pm$ 12.56& 40.47 $\pm$ 7.34 & \textbf{27.71 $\pm$ 6.47} \\
+    E2 speed (m/s)               &  1.74 $\pm$ 0.26 &  1.39 $\pm$ 0.15 & \textbf{ 3.19 $\pm$ 0.85} \\
+    E1 occupancy (\%)            & 48.83 $\pm$ 5.63 & 51.46 $\pm$ 5.93 & \textbf{31.67 $\pm$ 9.94} \\
+    E1 p95 occupancy (\%)        & 59.02 $\pm$ 8.57 & 63.73 $\pm$ 5.08 & \textbf{43.18 $\pm$ 11.29}\\
+    E1 flow (veh/h)              & 313.5 $\pm$ 4.9  & 299.6 $\pm$ 4.7  & 316.3 $\pm$ 11.6 \\
+    E1 speed (m/s)               &  6.63 $\pm$ 0.53 &  6.14 $\pm$ 0.37 &  6.32 $\pm$ 0.71 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Talamban bottleneck detector metrics: 8$\times$ PUV demand (seeds 56--60, mean $\pm$ SD).}
+  \label{tab:talamban-8x}
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Metric & Fixed & Actuated & PPO \\
+    \midrule
+    E2 occupancy (\%)            & 36.36 $\pm$ 5.22 & 32.06 $\pm$ 3.25 & \textbf{23.52 $\pm$ 6.00} \\
+    E2 p95 occupancy (\%)        & 49.09 $\pm$ 2.81 & 42.96 $\pm$ 5.96 & \textbf{39.52 $\pm$ 10.48}\\
+    E2 speed (m/s)               &  1.25 $\pm$ 0.18 &  1.24 $\pm$ 0.08 & \textbf{ 2.49 $\pm$ 0.52} \\
+    E1 occupancy (\%)            & 57.04 $\pm$ 3.14 & 54.52 $\pm$ 3.80 & \textbf{37.28 $\pm$ 8.03} \\
+    E1 p95 occupancy (\%)        & 68.16 $\pm$ 3.94 & 66.60 $\pm$ 5.19 & \textbf{58.32 $\pm$ 12.69}\\
+    E1 flow (veh/h)              & 252.9 $\pm$ 9.1  & 259.6 $\pm$ 4.5  & 260.9 $\pm$ 11.2 \\
+    E1 speed (m/s)               &  5.58 $\pm$ 0.33 &  5.71 $\pm$ 0.23 &  5.76 $\pm$ 0.56 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Per-seed mean E2 occupancy (\%) at the Talamban bottleneck (lower indicates less queueing).}
+  \label{tab:talamban-e2-per-seed}
+  \small
+  \begin{tabular}{@{}llrrrrr@{}}
+    \toprule
+    PUV scale & Signal & Seed 56 & Seed 57 & Seed 58 & Seed 59 & Seed 60 \\
+    \midrule
+    \multirow{3}{*}{1$\times$}
+      & Fixed    & 20.6 & 19.2 & 19.5 & 19.7 & 20.1 \\
+      & Actuated & 20.7 & 19.4 & 19.9 & 19.0 & 19.8 \\
+      & PPO      & \textbf{11.1} & \textbf{10.6} & \textbf{10.8} & \textbf{10.0} & \textbf{10.7} \\
+    \midrule
+    \multirow{3}{*}{2$\times$}
+      & Fixed    & 21.4 & 20.7 & 20.8 & 20.8 & 21.3 \\
+      & Actuated & 21.3 & 22.4 & 22.3 & 22.6 & 21.9 \\
+      & PPO      & \textbf{15.0} & \textbf{13.6} & \textbf{13.1} & \textbf{12.4} & \textbf{13.2} \\
+    \midrule
+    \multirow{3}{*}{4$\times$}
+      & Fixed    & 37.7 & 30.6 & 24.0 & 24.5 & \textbf{23.6} \\
+      & Actuated & 26.3 & 32.3 & 31.2 & 32.0 & 32.6 \\
+      & PPO      & \textbf{16.2} & \textbf{16.3} & \textbf{18.8} & \textbf{20.2} & 32.4 \\
+    \midrule
+    \multirow{3}{*}{8$\times$}
+      & Fixed    & 33.3 & 45.6 & 33.9 & 33.6 & 35.5 \\
+      & Actuated & 26.7 & 33.8 & 35.2 & 31.9 & 32.8 \\
+      & PPO      & \textbf{25.5} & \textbf{14.9} & \textbf{20.9} & \textbf{25.2} & \textbf{31.1} \\
+    \bottomrule
+  \end{tabular}
+  \\[0.5em]
+  \footnotesize
+  PPO model: \texttt{cab\_seed56\_final} (200\,000 training steps on \texttt{base\_normal\_1}).
+  Bold = lowest E2 occupancy for that seed and scale.
+  At 4$\times$ scale, seed~60 is the only replicate where PPO did not achieve the lowest E2 occupancy.
+\end{table}

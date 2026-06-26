@@ -2,8 +2,8 @@
 # SIDE TRACK: Talamban–Cabangcalan bottleneck (E1 + E2)
 #
 # Compares PUV scaling scenarios at the corridor bottleneck junction:
-#   base_normal_1 (1x baseline)
-#   base_normal_1_puv_scaled2x / 4x / 8x
+#   base_normal_1 (1x baseline) — fixed / actuated; PPO = ppo_cab_base_normal_1 (training/eval)
+#   base_normal_1_puv_scaled2x / 4x / 8x — fixed / actuated only (no scaled PPO)
 #
 # KPIs (aligned with research detector layout):
 #   E1 induction loops  — e1_cab_*  (flow, speed, occupancy)
@@ -40,6 +40,10 @@ SCENARIO_LABELS <- c(
   "base_normal_1_puv_scaled4x" = "PUV 4x",
   "base_normal_1_puv_scaled8x" = "PUV 8x"
 )
+# Cab junction PPO: ``_cab_<model_tag>_ppo_`` eval runs; training rollouts in ppo_cab_* / legacy ppo_base_*.
+PPO_CAB_SCENARIOS <- c("ppo_cab_base_normal_1", "ppo_base_normal_1")
+JUNCTION_TAG <- "cab"
+PPO_RUN_RE <- paste0("_", JUNCTION_TAG, "_(seed[0-9]+(_[0-9]+)?_final_)?ppo_")
 CAB_E1 <- c(
   "e1_cab_a_left", "e1_cab_a_right",
   "e1_cab_b_left", "e1_cab_b_right",
@@ -55,9 +59,25 @@ out_dir <- file.path(staging_root, "analysis_talamban_bottleneck")
 if (!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
 
 manifest <- read.csv(manifest_path, stringsAsFactors = FALSE) %>%
-  filter(scenario %in% TARGET_SCENARIOS)
+  filter(scenario %in% TARGET_SCENARIOS | scenario %in% PPO_CAB_SCENARIOS) %>%
+  filter(
+    scenario %in% PPO_CAB_SCENARIOS |
+      grepl(paste0("_", JUNCTION_TAG, "_(seed[0-9]+(_[0-9]+)?_final_)?(fixed|actuated|ppo)_"), run) |
+      (!grepl("_(cab|usc1|usc2|usc3)_(fixed|actuated|ppo)_", run) & !grepl("_ppo_", run))
+  )
 cat(sprintf("\nRuns in scope: %d across %d scenarios\n",
             nrow(manifest), length(unique(manifest$scenario))))
+
+signal_from_run <- function(scenario, run) {
+  if (scenario %in% PPO_CAB_SCENARIOS || grepl(PPO_RUN_RE, run)) return("ppo")
+  if (grepl("_actuated_", run)) return("actuated")
+  if (grepl("_ppo_", run)) return("ppo")
+  "fixed"
+}
+
+scale_scenario_from_run <- function(scenario) {
+  if (scenario %in% PPO_CAB_SCENARIOS) "base_normal_1" else scenario
+}
 
 # ------------------------------------------------------------------------
 # 1. Extract junction-level E1/E2 KPIs per 15-min bin
@@ -128,12 +148,9 @@ all_data <- data.frame()
 for (i in seq_len(nrow(manifest))) {
   tmp <- process_run(manifest$detector_csv[i], manifest$puj_csv[i], 900)
   if (!is.null(tmp) && nrow(tmp) > 0) {
-    tmp$scenario <- manifest$scenario[i]
+    tmp$scenario <- scale_scenario_from_run(manifest$scenario[i])
     tmp$run <- manifest$run[i]
-    tmp$signal <- ifelse(
-      grepl("_actuated_", manifest$run[i]), "actuated",
-      ifelse(grepl("_ppo_", manifest$run[i]), "ppo", "fixed")
-    )
+    tmp$signal <- signal_from_run(manifest$scenario[i], manifest$run[i])
     all_data <- bind_rows(all_data, tmp)
   }
 }

@@ -102,7 +102,11 @@ def main(argv: list[str] | None = None) -> int:
         args.timesteps = _PILOT_TIMESTEPS
 
     args.model_dir.mkdir(parents=True, exist_ok=True)
-    run_name = make_training_run_id(scenario_id=args.scenario, seed=args.seed)
+    run_name = make_training_run_id(
+        scenario_id=args.scenario,
+        seed=args.seed,
+        junction_key="cab",
+    )
     log_dir = args.model_dir / "logs" / run_name
     log_dir.mkdir(parents=True, exist_ok=True)
     print(f"Training run id: {run_name}", flush=True)

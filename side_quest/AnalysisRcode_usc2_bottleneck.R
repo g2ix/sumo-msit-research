@@ -1,0 +1,380 @@
+# ========================================================================
+# SIDE TRACK: USC Gate 2 bottleneck (E1 + E2)
+#
+# Compares PUV scaling scenarios at USC Gate 2 (cluster_1087778544_5222533060):
+#   base_normal_1 (1x baseline) — fixed / actuated; PPO = ppo_usc2_base_normal_1 only
+#   base_normal_1_puv_scaled2x / 4x / 8x — fixed / actuated only (no scaled PPO)
+#
+# KPIs (aligned with signal_control.detector_groups gap-out layout):
+#   E1 induction loops  — e1_usc_2_a_*, e1_usc_2_b_*  (flow, speed, occupancy)
+#   E2 lane-area queues — e2_usc_2_a_*, e2_usc_2_b_*  (occupancy, speed)
+#
+# Prereq:  python scripts/exploratory/stage_for_r_analysis.py --all-runs
+# Run:     Rscript side_quest/AnalysisRcode_usc2_bottleneck.R
+# Outputs: side_quest/r_staging/analysis_usc2_bottleneck/
+# ========================================================================
+
+if (nzchar(Sys.getenv("R_LIBS_USER"))) .libPaths(c(Sys.getenv("R_LIBS_USER"), .libPaths()))
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(bnlearn)
+
+staging_root <- "D:/sumo-msit-research/side_quest/r_staging"
+manifest_path <- file.path(staging_root, "manifest.csv")
+if (!file.exists(manifest_path)) {
+  stop(paste0("manifest.csv not found at ", manifest_path,
+              "\nRun first:  python scripts/exploratory/stage_for_r_analysis.py --all-runs"))
+}
+
+JUNCTION_LABEL <- "USC Gate 2"
+TARGET_SCENARIOS <- c(
+  "base_normal_1",
+  "base_normal_1_puv_scaled2x",
+  "base_normal_1_puv_scaled4x",
+  "base_normal_1_puv_scaled8x"
+)
+SCENARIO_LABELS <- c(
+  "base_normal_1" = "1x baseline",
+  "base_normal_1_puv_scaled2x" = "PUV 2x",
+  "base_normal_1_puv_scaled4x" = "PUV 4x",
+  "base_normal_1_puv_scaled8x" = "PUV 8x"
+)
+# USC Gate 2 junction PPO evals: ``_usc2_<model_tag>_ppo_``; training rollouts in ppo_usc2_* folders.
+PPO_USC2_SCENARIO <- "ppo_usc2_base_normal_1"
+JUNCTION_TAG <- "usc2"
+PPO_RUN_RE <- paste0("_", JUNCTION_TAG, "_(seed[0-9]+(_[0-9]+)?_final_)?ppo_")
+USC2_E1 <- c(
+  "e1_usc_2_a_left", "e1_usc_2_a_right",
+  "e1_usc_2_b_left", "e1_usc_2_b_right"
+)
+USC2_E2 <- c(
+  "e2_usc_2_a_left", "e2_usc_2_a_right",
+  "e2_usc_2_b_left", "e2_usc_2_b_right"
+)
+
+out_dir <- file.path(staging_root, "analysis_usc2_bottleneck")
+if (!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
+
+manifest <- read.csv(manifest_path, stringsAsFactors = FALSE) %>%
+  filter(scenario %in% TARGET_SCENARIOS | scenario == PPO_USC2_SCENARIO) %>%
+  filter(
+    scenario == PPO_USC2_SCENARIO |
+      grepl(paste0("_", JUNCTION_TAG, "_(seed[0-9]+(_[0-9]+)?_final_)?(fixed|actuated|ppo)_"), run) |
+      (!grepl("_(cab|usc1|usc2|usc3)_(fixed|actuated|ppo)_", run) & !grepl("_ppo_", run))
+  )
+cat(sprintf("\n%s — runs in scope: %d across %d scenarios\n",
+            JUNCTION_LABEL, nrow(manifest), length(unique(manifest$scenario))))
+
+signal_from_run <- function(scenario, run) {
+  if (scenario == PPO_USC2_SCENARIO || grepl(PPO_RUN_RE, run)) return("ppo")
+  if (grepl("_actuated_", run)) return("actuated")
+  if (grepl("_ppo_", run)) return("ppo")
+  "fixed"
+}
+
+scale_scenario_from_run <- function(scenario) {
+  if (scenario == PPO_USC2_SCENARIO) "base_normal_1" else scenario
+}
+
+# ------------------------------------------------------------------------
+# 1. Extract junction-level E1/E2 KPIs per 15-min bin
+# ------------------------------------------------------------------------
+aggregate_puj <- function(puj_csv, bin_seconds) {
+  if (!file.exists(puj_csv)) return(NULL)
+  puj <- read.csv(puj_csv, stringsAsFactors = FALSE)
+  if (nrow(puj) == 0) return(NULL)
+  puj %>%
+    mutate(interval_start_s = floor(depart_time / bin_seconds) * bin_seconds) %>%
+    group_by(interval_start_s) %>%
+    summarise(puj_count = n(),
+              stop_duration = sum(total_stop_duration, na.rm = TRUE),
+              .groups = "drop")
+}
+
+process_run <- function(detector_csv, puj_csv, bin_seconds = 900) {
+  if (!file.exists(detector_csv)) return(NULL)
+  d <- read.csv(detector_csv, stringsAsFactors = FALSE)
+
+  e1 <- d %>%
+    filter(detector_id %in% USC2_E1) %>%
+    mutate(
+      interval_start_s = floor(interval_start_s / bin_seconds) * bin_seconds,
+      e1_flow = suppressWarnings(as.numeric(e1_flow)),
+      e1_speed = suppressWarnings(as.numeric(e1_speed)),
+      e1_occupancy_pct = suppressWarnings(as.numeric(e1_occupancy_pct))
+    ) %>%
+    group_by(interval_start_s) %>%
+    summarise(
+      e1_flow = mean(e1_flow, na.rm = TRUE),
+      e1_speed = mean(e1_speed, na.rm = TRUE),
+      e1_occupancy_pct = mean(e1_occupancy_pct, na.rm = TRUE),
+      .groups = "drop"
+    )
+
+  e2 <- d %>%
+    filter(detector_id %in% USC2_E2) %>%
+    mutate(
+      interval_start_s = floor(interval_start_s / bin_seconds) * bin_seconds,
+      e2_occupancy_pct = suppressWarnings(as.numeric(e2_occupancy_pct)),
+      e2_speed = suppressWarnings(as.numeric(e2_speed))
+    ) %>%
+    group_by(interval_start_s) %>%
+    summarise(
+      e2_occupancy_pct = mean(e2_occupancy_pct, na.rm = TRUE),
+      e2_speed = mean(e2_speed, na.rm = TRUE),
+      .groups = "drop"
+    )
+
+  if (nrow(e1) == 0 && nrow(e2) == 0) return(NULL)
+
+  merged <- full_join(e1, e2, by = "interval_start_s")
+  puj_df <- aggregate_puj(puj_csv, bin_seconds)
+  if (!is.null(puj_df)) {
+    merged <- merged %>%
+      left_join(puj_df, by = "interval_start_s") %>%
+      mutate(puj_count = ifelse(is.na(puj_count), 0, puj_count),
+             stop_duration = ifelse(is.na(stop_duration), 0, stop_duration))
+  } else {
+    merged$puj_count <- 0
+    merged$stop_duration <- 0
+  }
+  merged
+}
+
+all_data <- data.frame()
+for (i in seq_len(nrow(manifest))) {
+  tmp <- process_run(manifest$detector_csv[i], manifest$puj_csv[i], 900)
+  if (!is.null(tmp) && nrow(tmp) > 0) {
+    tmp$scenario <- scale_scenario_from_run(manifest$scenario[i])
+    tmp$run <- manifest$run[i]
+    tmp$signal <- signal_from_run(manifest$scenario[i], manifest$run[i])
+    all_data <- bind_rows(all_data, tmp)
+  }
+}
+
+all_data <- all_data %>%
+  mutate(
+    puv_scale = factor(
+      scenario,
+      levels = TARGET_SCENARIOS,
+      labels = unname(SCENARIO_LABELS[TARGET_SCENARIOS])
+    ),
+    hour = (interval_start_s / 3600) %% 24
+  ) %>%
+  filter(!is.na(e1_occupancy_pct) | !is.na(e2_occupancy_pct))
+
+cat(sprintf("Total 15-min bins: %d\n", nrow(all_data)))
+write.csv(all_data, file.path(out_dir, "usc2_bottleneck_raw.csv"), row.names = FALSE)
+
+# ------------------------------------------------------------------------
+# 2. Scenario summary (run-level means, then aggregate across seeds)
+# ------------------------------------------------------------------------
+run_summary <- all_data %>%
+  group_by(scenario, puv_scale, run, signal) %>%
+  summarise(
+    mean_e1_flow = mean(e1_flow, na.rm = TRUE),
+    mean_e1_speed = mean(e1_speed, na.rm = TRUE),
+    mean_e1_occ = mean(e1_occupancy_pct, na.rm = TRUE),
+    p95_e1_occ = quantile(e1_occupancy_pct, 0.95, na.rm = TRUE),
+    mean_e2_occ = mean(e2_occupancy_pct, na.rm = TRUE),
+    p95_e2_occ = quantile(e2_occupancy_pct, 0.95, na.rm = TRUE),
+    mean_e2_speed = mean(e2_speed, na.rm = TRUE),
+    mean_puj = mean(puj_count, na.rm = TRUE),
+    .groups = "drop"
+  )
+write.csv(run_summary, file.path(out_dir, "usc2_bottleneck_run_summary.csv"), row.names = FALSE)
+
+scenario_summary <- run_summary %>%
+  group_by(scenario, puv_scale) %>%
+  summarise(
+    n_runs = n(),
+    e1_flow_mean = mean(mean_e1_flow, na.rm = TRUE),
+    e1_flow_sd = sd(mean_e1_flow, na.rm = TRUE),
+    e1_speed_mean = mean(mean_e1_speed, na.rm = TRUE),
+    e1_occ_mean = mean(mean_e1_occ, na.rm = TRUE),
+    e1_occ_p95 = mean(p95_e1_occ, na.rm = TRUE),
+    e2_occ_mean = mean(mean_e2_occ, na.rm = TRUE),
+    e2_occ_p95 = mean(p95_e2_occ, na.rm = TRUE),
+    e2_speed_mean = mean(mean_e2_speed, na.rm = TRUE),
+    puj_mean = mean(mean_puj, na.rm = TRUE),
+    .groups = "drop"
+  )
+write.csv(scenario_summary, file.path(out_dir, "usc2_bottleneck_scenario_summary.csv"), row.names = FALSE)
+
+cat("\n===== USC Gate 2 bottleneck summary =====\n")
+print(as.data.frame(scenario_summary))
+
+# ------------------------------------------------------------------------
+# 3. EDA plots — E1 vs E2 by PUV scale
+# ------------------------------------------------------------------------
+p_e1_occ <- ggplot(all_data, aes(x = puv_scale, y = e1_occupancy_pct, fill = puv_scale)) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  labs(title = "E1 occupancy at USC Gate 2",
+       subtitle = "Mean across e1_usc_2_* loops per 15-min bin",
+       x = "PUV demand scale (normal_1 band)", y = "E1 occupancy (%)") +
+  theme_minimal() + theme(legend.position = "none", axis.text.x = element_text(angle = 15, hjust = 1))
+ggsave(file.path(out_dir, "U2_01_e1_occupancy_by_scale.png"), p_e1_occ, width = 8, height = 5)
+
+p_e2_occ <- ggplot(all_data, aes(x = puv_scale, y = e2_occupancy_pct, fill = puv_scale)) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  labs(title = "E2 queue occupancy at USC Gate 2",
+       subtitle = "Mean across e2_usc_2_* lane-area detectors per 15-min bin",
+       x = "PUV demand scale (normal_1 band)", y = "E2 occupancy (%)") +
+  theme_minimal() + theme(legend.position = "none", axis.text.x = element_text(angle = 15, hjust = 1))
+ggsave(file.path(out_dir, "U2_02_e2_occupancy_by_scale.png"), p_e2_occ, width = 8, height = 5)
+
+p_e1_flow <- ggplot(all_data, aes(x = puv_scale, y = e1_flow, fill = puv_scale)) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  labs(title = "E1 flow at USC Gate 2",
+       x = "PUV demand scale", y = "Flow (veh/h per loop avg)") +
+  theme_minimal() + theme(legend.position = "none", axis.text.x = element_text(angle = 15, hjust = 1))
+ggsave(file.path(out_dir, "U2_03_e1_flow_by_scale.png"), p_e1_flow, width = 8, height = 5)
+
+p_speed <- ggplot(
+  all_data %>% select(puv_scale, e1_speed, e2_speed) %>%
+    pivot_longer(c(e1_speed, e2_speed), names_to = "detector", values_to = "speed"),
+  aes(x = puv_scale, y = speed, fill = detector)
+) +
+  geom_boxplot(outlier.alpha = 0.2, position = position_dodge(0.8)) +
+  scale_fill_manual(values = c("e1_speed" = "steelblue", "e2_speed" = "darkorange"),
+                    labels = c("E1 speed", "E2 speed")) +
+  labs(title = "Speed at USC Gate 2 (E1 vs E2)",
+       x = "PUV demand scale", y = "Speed (m/s)", fill = "") +
+  theme_minimal() + theme(axis.text.x = element_text(angle = 15, hjust = 1))
+ggsave(file.path(out_dir, "U2_04_speed_e1_vs_e2_by_scale.png"), p_speed, width = 9, height = 5)
+
+p_scatter <- ggplot(all_data, aes(x = e1_occupancy_pct, y = e2_occupancy_pct, color = puv_scale)) +
+  geom_point(alpha = 0.35, size = 1.5) +
+  geom_smooth(method = "loess", se = FALSE, linewidth = 0.8) +
+  labs(title = "E1 vs E2 occupancy — USC Gate 2 coupling",
+       x = "E1 occupancy (%)", y = "E2 queue occupancy (%)", color = "PUV scale") +
+  theme_minimal()
+ggsave(file.path(out_dir, "U2_05_e1_vs_e2_scatter.png"), p_scatter, width = 9, height = 6)
+
+p_puj <- ggplot(all_data, aes(x = puj_count, y = e2_occupancy_pct, color = puv_scale)) +
+  geom_point(alpha = 0.3, size = 1.2) +
+  geom_smooth(method = "loess", se = TRUE, linewidth = 0.7) +
+  labs(title = "PUJ departures vs E2 queue occupancy (USC Gate 2)",
+       x = "PUJ count (network, per 15 min)", y = "E2 occupancy (%)", color = "PUV scale") +
+  theme_minimal()
+ggsave(file.path(out_dir, "U2_06_puj_vs_e2_occ.png"), p_puj, width = 9, height = 6)
+
+bar_df <- scenario_summary %>%
+  select(puv_scale, e1_occ_mean, e2_occ_mean) %>%
+  pivot_longer(c(e1_occ_mean, e2_occ_mean), names_to = "metric", values_to = "value")
+p_bar <- ggplot(bar_df, aes(x = puv_scale, y = value, fill = metric)) +
+  geom_col(position = position_dodge(0.8), width = 0.7) +
+  geom_text(aes(label = sprintf("%.1f", value)), position = position_dodge(0.8), vjust = -0.3, size = 3) +
+  scale_fill_manual(values = c("e1_occ_mean" = "steelblue", "e2_occ_mean" = "darkorange"),
+                    labels = c("E1 occ mean", "E2 occ mean")) +
+  labs(title = "Mean occupancy at USC Gate 2 by PUV scale",
+       x = "PUV demand scale", y = "Occupancy (%)", fill = "") +
+  theme_minimal() + theme(axis.text.x = element_text(angle = 15, hjust = 1))
+ggsave(file.path(out_dir, "U2_07_mean_occ_bar.png"), p_bar, width = 8, height = 5)
+
+p_sig <- ggplot(run_summary, aes(x = puv_scale, y = mean_e2_occ, fill = signal)) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  labs(title = "E2 occupancy by PUV scale and signal control (USC Gate 2)",
+       x = "PUV demand scale", y = "Run-mean E2 occupancy (%)", fill = "Signal") +
+  theme_minimal() + theme(axis.text.x = element_text(angle = 15, hjust = 1))
+ggsave(file.path(out_dir, "U2_08_e2_by_signal.png"), p_sig, width = 8, height = 5)
+
+# ------------------------------------------------------------------------
+# 4. Bayesian network — Gate 2 congestion vs PUV scale + PUJ/stop
+# ------------------------------------------------------------------------
+.qbreaks <- function(x) unique(quantile(x, probs = c(0, 1/3, 2/3, 1), na.rm = TRUE))
+.cut3 <- function(x) {
+  br <- .qbreaks(x)
+  if (length(br) < 3) return(factor(rep("medium", length(x)), levels = c("low", "medium", "high")))
+  labs <- c("low", "medium", "high")[seq_len(length(br) - 1)]
+  factor(cut(x, breaks = br, include.lowest = TRUE, labels = labs), levels = c("low", "medium", "high"))
+}
+
+bn_rows <- all_data %>%
+  filter(!is.na(e2_occupancy_pct)) %>%
+  mutate(
+    puv_scale = as.factor(puv_scale),
+    signal = as.factor(signal),
+    puj_cat = .cut3(puj_count),
+    stop_cat = .cut3(stop_duration),
+    e1_occ_cat = .cut3(e1_occupancy_pct),
+    e2_occ_cat = .cut3(e2_occupancy_pct)
+  ) %>%
+  select(puv_scale, signal, puj_cat, stop_cat, e1_occ_cat, e2_occ_cat) %>%
+  na.omit()
+
+if (nrow(bn_rows) >= 50) {
+  whitelist <- matrix(c(
+    "puv_scale", "e2_occ_cat",
+    "signal", "e2_occ_cat",
+    "puj_cat", "e2_occ_cat",
+    "stop_cat", "e2_occ_cat",
+    "e1_occ_cat", "e2_occ_cat"
+  ), ncol = 2, byrow = TRUE)
+  colnames(whitelist) <- c("from", "to")
+  bl <- list()
+  for (v in c("puv_scale", "signal")) {
+    for (u in c("e2_occ_cat", "e1_occ_cat", "puj_cat", "stop_cat", "puv_scale", "signal")) {
+      if (u != v) bl[[length(bl) + 1]] <- c(u, v)
+    }
+  }
+  bl[[length(bl) + 1]] <- c("e2_occ_cat", "puj_cat")
+  bl[[length(bl) + 1]] <- c("e2_occ_cat", "stop_cat")
+  bl[[length(bl) + 1]] <- c("e2_occ_cat", "e1_occ_cat")
+  blacklist <- do.call(rbind, bl)
+  colnames(blacklist) <- c("from", "to")
+
+  set.seed(2026)
+  boot_res <- boot.strength(bn_rows, R = 200, algorithm = "hc",
+                            algorithm.args = list(whitelist = whitelist, blacklist = blacklist),
+                            cpdag = FALSE)
+  avg_dag <- averaged.network(boot_res, threshold = 0.85)
+  fitted_bn <- bn.fit(avg_dag, data = bn_rows, method = "mle")
+
+  png(file.path(out_dir, "U2_DAG_bottleneck.png"), width = 900, height = 650, res = 100)
+  plot(avg_dag, main = "USC Gate 2 BN (E2 high-occupancy target)")
+  dev.off()
+
+  dag_edges <- data.frame(
+    from = arcs(avg_dag)[, 1], to = arcs(avg_dag)[, 2],
+    strength = boot_res[match(paste(arcs(avg_dag)[, 1], arcs(avg_dag)[, 2]),
+                              paste(boot_res$from, boot_res$to)), "strength"]
+  )
+  write.csv(dag_edges, file.path(out_dir, "usc2_bottleneck_dag_edges.csv"), row.names = FALSE)
+
+  query_safe <- function(fitted, evidence_list, event_var, event_value, n = 5e4) {
+    tryCatch({
+      if (length(evidence_list) == 0) {
+        smp <- rbn(fitted, n = n); mean(smp[[event_var]] == event_value, na.rm = TRUE)
+      } else {
+        smp <- cpdist(fitted, nodes = event_var, evidence = evidence_list, method = "lw", n = n)
+        mean(smp[[event_var]] == event_value, na.rm = TRUE)
+      }
+    }, error = function(e) NA_real_)
+  }
+
+  scale_levels <- levels(bn_rows$puv_scale)
+  scale_marg <- data.frame()
+  for (s in scale_levels) {
+    p <- query_safe(fitted_bn, list(puv_scale = s), "e2_occ_cat", "high")
+    scale_marg <- rbind(scale_marg, data.frame(puv_scale = s, prob_high_e2 = p))
+  }
+  write.csv(scale_marg, file.path(out_dir, "usc2_bottleneck_p_high_e2_by_scale.csv"), row.names = FALSE)
+
+  p_bn <- ggplot(scale_marg, aes(x = puv_scale, y = prob_high_e2, fill = puv_scale)) +
+    geom_col(width = 0.6) +
+    geom_text(aes(label = sprintf("%.2f", prob_high_e2)), vjust = -0.3) +
+    ylim(0, 1) +
+    labs(title = "P(High E2 occupancy) by PUV scale — USC Gate 2",
+         x = "PUV demand scale", y = "P(High E2 queue occupancy)") +
+    theme_minimal() + theme(legend.position = "none", axis.text.x = element_text(angle = 15, hjust = 1))
+  ggsave(file.path(out_dir, "U2_10_bn_high_e2_by_scale.png"), p_bn, width = 8, height = 5)
+
+  cat("\nP(High E2 occupancy) by PUV scale:\n")
+  print(scale_marg)
+} else {
+  cat("\nSkipping BN: insufficient rows (", nrow(bn_rows), ")\n", sep = "")
+}
+
+cat("\n===== Outputs saved to:", out_dir, "=====\n")

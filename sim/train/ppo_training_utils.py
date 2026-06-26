@@ -10,22 +10,33 @@ from typing import Any
 import numpy as np
 
 from sim.algorithms.ppo_cab_constants import CAB_OBS_DIM, MIN_SANITY_E1_OCC_PCT
+from sim.algorithms.ppo_junction_profile import get_ppo_junction_profile
 from sim.envs.cab_junction_env import CabJunctionEnv
+from sim.envs.junction_env import TlsJunctionEnv
+from sim.ppo_run_naming import (
+    make_sim_run_id,
+    make_training_env_run_id,
+    make_training_run_id,
+    staging_scenario_id_for_junction_ppo,
+)
+
+__all__ = [
+    "make_sim_run_id",
+    "make_training_env_run_id",
+    "make_training_run_id",
+    "staging_scenario_id_for_junction_ppo",
+]
 
 
-def make_training_run_id(
+def default_model_dir_for_junction(
+    junction_key: str,
     *,
-    scenario_id: str,
-    seed: int,
-    timestamp_ms: int | None = None,
-) -> str:
-    """
-    Unique training run id so repeated ``--seed`` values do not overwrite prior artifacts.
-
-    Pattern: ``ppo_<scenario>_seed<seed>_<timestamp_ms>`` (same suffix style as eval run folders).
-    """
-    ts_ms = int(time.time() * 1000) if timestamp_ms is None else int(timestamp_ms)
-    return f"ppo_{scenario_id}_seed{seed}_{ts_ms}"
+    project_root: Path | None = None,
+) -> Path:
+    """Return ``data/models/ppo_<junction>/`` under the project root."""
+    root = project_root or Path(__file__).resolve().parent.parent.parent
+    profile = get_ppo_junction_profile(junction_key)
+    return root / "data" / "models" / profile.model_dir_name
 
 
 def make_cab_env_factory(
@@ -42,6 +53,26 @@ def make_cab_env_factory(
     return _init
 
 
+def make_junction_env_factory(
+    *,
+    junction_key: str,
+    scenario_id: str,
+    seed: int,
+    port: int,
+) -> Callable[[], TlsJunctionEnv]:
+    """Return a zero-arg factory for ``DummyVecEnv``."""
+
+    def _init() -> TlsJunctionEnv:
+        return TlsJunctionEnv(
+            junction_key=junction_key,
+            scenario_id=scenario_id,
+            seed=seed,
+            port=port,
+        )
+
+    return _init
+
+
 def vecnormalize_path_for_model(model_path: Path) -> Path:
     """Default VecNormalize pickle path alongside a ``*_final.zip`` model."""
     name = model_path.name
@@ -51,7 +82,11 @@ def vecnormalize_path_for_model(model_path: Path) -> Path:
     return model_path.with_suffix(".vecnormalize.pkl")
 
 
-def load_vecnormalize_stats(vec_path: Path) -> dict[str, Any] | None:
+def load_vecnormalize_stats(
+    vec_path: Path,
+    *,
+    junction_key: str = "cab",
+) -> dict[str, Any] | None:
     """
     Load observation normalization statistics from a saved VecNormalize pickle.
 
@@ -63,10 +98,19 @@ def load_vecnormalize_stats(vec_path: Path) -> dict[str, Any] | None:
     _ensure_torch()
     from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 
-    def _stub_env() -> CabJunctionEnv:
-        return CabJunctionEnv()
+    key = junction_key.strip().lower()
+    factory = (
+        make_cab_env_factory(scenario_id="base_normal_1", seed=42, port=8814)
+        if key == "cab"
+        else make_junction_env_factory(
+            junction_key=key,
+            scenario_id="base_normal_1",
+            seed=42,
+            port=8814,
+        )
+    )
 
-    venv = DummyVecEnv([_stub_env])
+    venv = DummyVecEnv([factory])
     try:
         vec_norm = VecNormalize.load(str(vec_path), venv)
         return {
@@ -94,11 +138,13 @@ def normalize_observation(obs: np.ndarray, stats: dict[str, Any]) -> np.ndarray:
 def normalize_observation_for_model(
     obs: np.ndarray,
     vec_path: Path | None,
+    *,
+    junction_key: str = "cab",
 ) -> np.ndarray:
     """Normalize ``obs`` when a VecNormalize pickle exists; otherwise return raw obs."""
     if vec_path is None:
         return np.asarray(obs, dtype=np.float32)
-    stats = load_vecnormalize_stats(vec_path)
+    stats = load_vecnormalize_stats(vec_path, junction_key=junction_key)
     if stats is None:
         return np.asarray(obs, dtype=np.float32)
     return normalize_observation(obs, stats)
@@ -136,6 +182,11 @@ def _ensure_torch() -> None:
         ) from e
 
 
-def assert_obs_dim(obs: np.ndarray) -> None:
-    if np.asarray(obs).shape != (CAB_OBS_DIM,):
-        raise ValueError(f"Expected observation shape ({CAB_OBS_DIM},), got {np.asarray(obs).shape}")
+def assert_obs_dim(obs: np.ndarray, *, junction_key: str = "cab") -> None:
+    expected = (
+        CAB_OBS_DIM
+        if junction_key.strip().lower() == "cab"
+        else get_ppo_junction_profile(junction_key).obs_dim
+    )
+    if np.asarray(obs).shape != (expected,):
+        raise ValueError(f"Expected observation shape ({expected},), got {np.asarray(obs).shape}")

@@ -27,6 +27,7 @@ from sim.builder.route_builder import RouteBuilder, _merge_supplement_into_main_
 from sim.builder.sumocfg_builder import SumoCfgBuilder
 from sim.collectors.kpi_collector import KpiCollector
 from sim.controllers.puv_stop_manager import PuvStopManager
+from sim.ppo_run_naming import make_sim_run_id
 from sim.runner.person_trace import (
     PersonTraceCollector,
     person_trace_enabled,
@@ -321,6 +322,7 @@ class SimRunner:
         algorithm: str,
         seed: int,
         *,
+        junction_key: str | None = None,
         gui: bool = False,
         use_traci: bool = True,
         port: int = 8813,
@@ -331,6 +333,7 @@ class SimRunner:
         self._scenario_id = str(scenario_id)
         self._algorithm = str(algorithm)
         self._seed = int(seed)
+        self._junction_key = str(junction_key).strip().lower() if junction_key else None
         self._gui = bool(gui)
         self._use_traci = bool(use_traci)
         self._port = int(port)
@@ -346,9 +349,17 @@ class SimRunner:
         """Execute build → SUMO → TraCI loop → teardown; return summary dict."""
         _load_env()
         ts_ms = int(time.time() * 1000)
-        self._run_id = _sanitize_run_id_part(
-            f"{self._scenario_id}_{self._algorithm}_{self._seed}_{ts_ms}",
-        )
+        if self._junction_key:
+            run_stem = make_sim_run_id(
+                scenario_id=self._scenario_id,
+                algorithm=self._algorithm,
+                seed=self._seed,
+                junction_key=self._junction_key,
+                timestamp_ms=ts_ms,
+            )
+        else:
+            run_stem = f"{self._scenario_id}_{self._algorithm}_{self._seed}_{ts_ms}"
+        self._run_id = _sanitize_run_id_part(run_stem)
 
         summary: RunSummary = {
             "run_id": self._run_id,
@@ -358,6 +369,8 @@ class SimRunner:
             "completed": False,
             "error": None,
         }
+        if self._junction_key:
+            summary["junction_key"] = self._junction_key
 
         try:
             scenario = _load_scenario_dict(self._project_root, self._scenario_id)
@@ -766,6 +779,13 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Signal algorithm",
     )
     parser.add_argument("--seed", type=int, default=42, help="Simulation seed")
+    parser.add_argument(
+        "--junction",
+        type=str,
+        default=None,
+        choices=("cab", "usc1", "usc2", "usc3"),
+        help="Study junction tag in run id (e.g. base_normal_1_cab_actuated_56_<ts>)",
+    )
     parser.add_argument("--gui", action="store_true", help="Run sumo-gui (SUMO_GUI_BINARY / SUMO_HOME)")
     parser.add_argument(
         "--no-traci",
@@ -810,6 +830,7 @@ def main(argv: list[str] | None = None) -> int:
         args.scenario,
         args.algorithm,
         args.seed,
+        junction_key=args.junction,
         gui=args.gui,
         use_traci=not args.no_traci,
         port=args.port,

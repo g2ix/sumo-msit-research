@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import math
 import re
 import sys
@@ -55,15 +56,41 @@ from build_bayesian_exploratory import (  # noqa: E402
 
 
 DETECTOR_BIN_S = 300
-_ALGO_RE = re.compile(r"_(fixed|actuated|ppo)_(\d+)_(\d+)$")
+_JUNCTION_TAG = r"(?:cab|usc1|usc2|usc3)"
+_PPO_MODEL_TAG = r"seed\d+(?:_\d+)?_final"
+_ALGO_RE = re.compile(
+    rf"_{_JUNCTION_TAG}_(?:{_PPO_MODEL_TAG}_)?(fixed|actuated|ppo)_(\d+)_(\d+)$",
+)
+_LEGACY_ALGO_RE = re.compile(r"_(fixed|actuated|ppo)_(\d+)_(\d+)$")
 _SEED_TS_RE = re.compile(r"_(\d+)_(\d+)$")
 
 
-def scenario_id_from_run(run_id: str) -> str:
-    """``base_normal_1_puv_scaled2x_fixed_100_1780449064545`` -> ``base_normal_1_puv_scaled2x``."""
+def scenario_id_from_run(run_id: str, run_dir: Path | None = None) -> str:
+    """
+    Derive staging scenario id from run folder name (and optional ``run_meta.json``).
+
+    Simulation runs: ``<scenario>_<junction>_<algo>_<seed>_<ts>``,
+    PPO eval: ``<scenario>_<junction>_<model_tag>_ppo_<eval_seed>_<ts>``,
+    or legacy ``<scenario>_<algo>_<seed>_<ts>``. Training episode folders:
+    ``ppo_<junction>_<scenario>_<seed>_<ts>``.
+    """
+    if run_dir is not None:
+        meta_path = run_dir / "run_meta.json"
+        if meta_path.is_file():
+            try:
+                meta = json.loads(meta_path.read_text(encoding="utf-8"))
+                staging_id = meta.get("staging_scenario_id")
+                if staging_id:
+                    return str(staging_id)
+            except (OSError, json.JSONDecodeError, TypeError):
+                pass
+
     m = _ALGO_RE.search(run_id)
     if m:
         return run_id[: m.start()]
+    m_legacy = _LEGACY_ALGO_RE.search(run_id)
+    if m_legacy:
+        return run_id[: m_legacy.start()]
     m2 = _SEED_TS_RE.search(run_id)
     if m2:
         return run_id[: m2.start()]
@@ -208,7 +235,7 @@ def stage_run(
 ) -> dict[str, Any] | None:
     run_dir = run_dir.resolve()
     run_id = run_dir.name
-    scenario_id = scenario_id_from_run(run_id)
+    scenario_id = scenario_id_from_run(run_id, run_dir)
     rou_xml = (gen_dir / f"{run_id}.rou.xml").resolve()
 
     det_rows = build_detector_rows(run_dir, run_id, scenario_id, mapping, bin_s)

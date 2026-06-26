@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from sim.algorithms.ppo_junction_profile import PPO_JUNCTION_KEYS
 from sim.runner.sim_runner import SimRunner, _PROJECT_ROOT, _load_scenario_dict
 
 logger = logging.getLogger(__name__)
@@ -59,6 +60,13 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--seed-start", type=int, default=None, help="First seed (default: scenario JSON)")
     parser.add_argument("--seed-count", type=int, default=None, help="Number of seeds (default: scenario JSON)")
+    parser.add_argument(
+        "--junction",
+        type=str,
+        default=None,
+        choices=PPO_JUNCTION_KEYS,
+        help="Study junction tag in run id (e.g. cab, usc2)",
+    )
     parser.add_argument("--gui", action="store_true", help="Run sumo-gui for each replicate")
     parser.add_argument(
         "--no-traci",
@@ -125,6 +133,7 @@ def main(argv: list[str] | None = None) -> int:
             scenario_id,
             algorithm,
             seed,
+            junction_key=args.junction,
             gui=args.gui,
             use_traci=not args.no_traci,
             port=args.port,
