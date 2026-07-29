@@ -1,0 +1,34 @@
+{
+  "_notes": [
+    "E1 detectors used for GEH/MAPE calibration (V1/V2).",
+    "observed_flow_vehph in data/validation/jica_hourly_flows.csv must match these detector IDs.",
+    "Primary thesis field sites: Cab bottleneck + USC Gate 3 (see Thesis Proposal §4.1.3)."
+  ],
+  "sites": [
+    {
+      "junction_key": "cab",
+      "label": "Cab / Talamban bottleneck",
+      "detectors": [
+        {"detector_id": "e1_cab_a_left", "approach": "A left"},
+        {"detector_id": "e1_cab_a_right", "approach": "A right"},
+        {"detector_id": "e1_cab_b_left", "approach": "B left"},
+        {"detector_id": "e1_cab_b_right", "approach": "B right"},
+        {"detector_id": "e1_cab_c_left", "approach": "C left"},
+        {"detector_id": "e1_cab_c_right", "approach": "C right"}
+      ]
+    },
+    {
+      "junction_key": "usc3",
+      "label": "USC Gate 3 (Bunzel corridor)",
+      "detectors": [
+        {"detector_id": "e1_usc_3_a", "approach": "A"},
+        {"detector_id": "e1_usc_3_a_1", "approach": "A alt"},
+        {"detector_id": "e1_usc_3_b_left", "approach": "B left"},
+        {"detector_id": "e1_usc_3_b_right", "approach": "B right"},
+        {"detector_id": "e1_usc_3_c_left", "approach": "C left"},
+        {"detector_id": "e1_usc_3_c_right", "approach": "C right"},
+        {"detector_id": "e1_usc_3_d", "approach": "D overflow"}
+      ]
+    }
+  ]
+}

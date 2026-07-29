@@ -20,6 +20,7 @@ import logging
 import sys
 from pathlib import Path
 
+from sim.cli_scenarios import add_scenario_arguments, resolve_scenario_ids_from_args
 from sim.eval.eval_ppo_junction import PpoJunctionEvaluator, _parse_seeds
 from sim.runner.sim_runner import RunSummary
 from sim.train.ppo_training_utils import vecnormalize_path_for_model
@@ -39,7 +40,7 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         required=True,
         help="Path to stable-baselines3 .zip (final or checkpoint)",
     )
-    parser.add_argument("--scenario", type=str, default=_DEFAULT_SCENARIO)
+    add_scenario_arguments(parser)
     parser.add_argument(
         "--seed",
         type=int,
@@ -106,6 +107,12 @@ class PpoCabEvaluator(PpoJunctionEvaluator):
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     args = _parse_args(argv)
+    try:
+        scenario_ids = resolve_scenario_ids_from_args(args, default=_DEFAULT_SCENARIO)
+    except ValueError as e:
+        print(str(e), file=sys.stderr)
+        return 2
+
     seeds = _parse_seeds(args)
     output_dir = args.output_dir or (_PROJECT_ROOT / "data" / "generated")
 
@@ -123,35 +130,40 @@ def main(argv: list[str] | None = None) -> int:
     results: list[RunSummary] = []
     failures = 0
 
-    for seed in seeds:
-        print(f"\n=== PPO eval: {args.scenario} | seed={seed} | model={args.model.name} ===", flush=True)
-        evaluator = PpoJunctionEvaluator(
-            _JUNCTION_KEY,
-            args.scenario,
-            seed,
-            args.model,
-            deterministic=not args.stochastic,
-            port=args.port + (seed % 100),
-            output_dir=output_dir,
-            smoke=args.smoke,
-            vecnormalize_path=vec_path,
-            strict_sanity=args.strict_sanity,
-        )
-        summary = evaluator.run()
-        results.append(summary)
-        print(
-            json.dumps(
-                {
-                    "run_id": summary.get("run_id"),
-                    "completed": summary.get("completed"),
-                    "sanity": summary.get("sanity"),
-                    "mean_e1_occ_pct": summary.get("mean_e1_occ_pct_kpi_window"),
-                },
-                indent=2,
-            ),
-        )
-        if not summary.get("completed"):
-            failures += 1
+    for scenario_id in scenario_ids:
+        for seed in seeds:
+            print(
+                f"\n=== PPO eval: {scenario_id} | seed={seed} | model={args.model.name} ===",
+                flush=True,
+            )
+            evaluator = PpoJunctionEvaluator(
+                _JUNCTION_KEY,
+                scenario_id,
+                seed,
+                args.model,
+                deterministic=not args.stochastic,
+                port=args.port + (seed % 100),
+                output_dir=output_dir,
+                smoke=args.smoke,
+                vecnormalize_path=vec_path,
+                strict_sanity=args.strict_sanity,
+            )
+            summary = evaluator.run()
+            results.append(summary)
+            print(
+                json.dumps(
+                    {
+                        "scenario_id": scenario_id,
+                        "run_id": summary.get("run_id"),
+                        "completed": summary.get("completed"),
+                        "sanity": summary.get("sanity"),
+                        "mean_e1_occ_pct": summary.get("mean_e1_occ_pct_kpi_window"),
+                    },
+                    indent=2,
+                ),
+            )
+            if not summary.get("completed"):
+                failures += 1
 
     if len(results) > 1:
         print(

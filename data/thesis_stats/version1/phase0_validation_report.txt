@@ -1,0 +1,9 @@
+Phase validation: phase0_run_index
+Overall: PASS
+
+[PASS] runs_discovered: found 630 deduplicated complete run(s)
+[PASS] parse_confidence: 0 run(s) relied on run_meta fallback (prefer canonical run ids)
+[PASS] single_ppo_model_tag: PPO model tags seen: ['seed56_final']
+[PASS] seed_count_requirement: all groups meet require_n
+[PASS] paired_triplets: 210 scenario×seed row(s) have fixed+actuated+ppo
+[PASS] spot_check_scenario_base_offpeak_1: 90 indexed run(s) for spot-check

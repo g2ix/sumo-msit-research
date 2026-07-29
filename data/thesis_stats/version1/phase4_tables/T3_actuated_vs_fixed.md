@@ -1,0 +1,39 @@
+# Table — Paired tests: Actuated Vs Fixed
+
+| Scenario | KPI | n pairs | Mean Δ | t p | Wilcoxon p | Better |
+| --- | --- | --- | --- | --- | --- | --- |
+| base_normal_1 | k1_avd | 30 | 7.202 | 0.0000 | 0.0000 | fixed |
+| base_normal_1 | k2_ql_mean | 30 | 0.000 | nan | nan | fixed |
+| base_normal_1 | k3_tp_per_hour | 30 | -131.469 | 0.0000 | 0.0000 | fixed |
+| base_normal_1 | k4_tct_mean | 30 | 0.000 | nan | nan | fixed |
+| base_normal_1 | k5_sf_mean | 30 | 0.221 | 0.0000 | 0.0000 | fixed |
+| base_normal_2 | k1_avd | 30 | 411.485 | 0.0000 | 0.0000 | fixed |
+| base_normal_2 | k2_ql_mean | 30 | 0.000 | nan | nan | fixed |
+| base_normal_2 | k3_tp_per_hour | 30 | -1295.046 | 0.0000 | 0.0000 | fixed |
+| base_normal_2 | k4_tct_mean | 30 | 0.000 | nan | nan | fixed |
+| base_normal_2 | k5_sf_mean | 30 | 15.680 | 0.0000 | 0.0000 | fixed |
+| base_normal_3 | k1_avd | 30 | 258.759 | 0.0000 | 0.0000 | fixed |
+| base_normal_3 | k2_ql_mean | 30 | 0.000 | nan | nan | fixed |
+| base_normal_3 | k3_tp_per_hour | 30 | -538.521 | 0.0000 | 0.0000 | fixed |
+| base_normal_3 | k4_tct_mean | 30 | 0.000 | nan | nan | fixed |
+| base_normal_3 | k5_sf_mean | 30 | 10.401 | 0.0000 | 0.0000 | fixed |
+| base_offpeak_1 | k1_avd | 30 | 1.700 | 0.0013 | 0.0012 | fixed |
+| base_offpeak_1 | k2_ql_mean | 30 | 0.086 | 0.0000 | 0.0000 | fixed |
+| base_offpeak_1 | k3_tp_per_hour | 30 | -51.467 | 0.0000 | 0.0000 | fixed |
+| base_offpeak_1 | k4_tct_mean | 30 | -56.197 | 0.0431 | 0.0841 | actuated |
+| base_offpeak_1 | k5_sf_mean | 30 | 0.157 | 0.0000 | 0.0000 | fixed |
+| base_offpeak_2 | k1_avd | 30 | -42.180 | 0.0002 | 0.0001 | actuated |
+| base_offpeak_2 | k2_ql_mean | 30 | 0.000 | nan | nan | fixed |
+| base_offpeak_2 | k3_tp_per_hour | 30 | 4.367 | 0.1692 | 0.2756 | actuated |
+| base_offpeak_2 | k4_tct_mean | 30 | 0.000 | nan | nan | fixed |
+| base_offpeak_2 | k5_sf_mean | 30 | -0.897 | 0.0000 | 0.0000 | actuated |
+| base_peak_1 | k1_avd | 30 | 48.575 | 0.0046 | 0.0040 | fixed |
+| base_peak_1 | k2_ql_mean | 30 | 0.000 | nan | nan | fixed |
+| base_peak_1 | k3_tp_per_hour | 30 | -1158.444 | 0.0000 | 0.0000 | fixed |
+| base_peak_1 | k4_tct_mean | 30 | 0.000 | nan | nan | fixed |
+| base_peak_1 | k5_sf_mean | 30 | -5.936 | 0.0000 | 0.0000 | actuated |
+| base_peak_2 | k1_avd | 30 | 57.608 | 0.0041 | 0.0050 | fixed |
+| base_peak_2 | k2_ql_mean | 30 | 0.000 | nan | nan | fixed |
+| base_peak_2 | k3_tp_per_hour | 30 | -61.859 | 0.5239 | 0.3285 | fixed |
+| base_peak_2 | k4_tct_mean | 30 | 0.000 | nan | nan | fixed |
+| base_peak_2 | k5_sf_mean | 30 | 2.681 | 0.0000 | 0.0000 | fixed |

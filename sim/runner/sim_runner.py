@@ -27,6 +27,7 @@ from sim.builder.route_builder import RouteBuilder, _merge_supplement_into_main_
 from sim.builder.sumocfg_builder import SumoCfgBuilder
 from sim.collectors.kpi_collector import KpiCollector
 from sim.controllers.puv_stop_manager import PuvStopManager
+from sim.cli_scenarios import add_scenario_arguments, resolve_scenario_ids_from_args
 from sim.ppo_run_naming import make_sim_run_id
 from sim.runner.person_trace import (
     PersonTraceCollector,
@@ -770,7 +771,7 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Run environment checks and exit 0 if all pass, 1 otherwise",
     )
-    parser.add_argument("--scenario", type=str, default=None, help="Scenario id (e.g. base_peak_1)")
+    add_scenario_arguments(parser)
     parser.add_argument(
         "--algorithm",
         type=str,
@@ -819,27 +820,45 @@ def main(argv: list[str] | None = None) -> int:
         ok = validate_environment()
         return 0 if ok else 1
 
-    if not args.scenario or not args.algorithm:
-        print(
-            "Provide --scenario and --algorithm (or use --validate).",
-            file=sys.stderr,
-        )
+    if not args.algorithm:
+        print("Provide --algorithm (or use --validate).", file=sys.stderr)
         return 2
 
-    runner = SimRunner(
-        args.scenario,
-        args.algorithm,
-        args.seed,
-        junction_key=args.junction,
-        gui=args.gui,
-        use_traci=not args.no_traci,
-        port=args.port,
-        demand_multiplier=args.demand_multiplier,
-        output_dir=args.output_dir,
-    )
-    summary = runner.run()
-    print(json.dumps({"run_id": summary.get("run_id"), "completed": summary.get("completed")}, indent=2))
-    return 0 if summary.get("completed") else 1
+    try:
+        scenario_ids = resolve_scenario_ids_from_args(args)
+    except ValueError as e:
+        print(str(e), file=sys.stderr)
+        return 2
+
+    failures = 0
+    results: list[dict[str, object]] = []
+    for scenario_id in scenario_ids:
+        runner = SimRunner(
+            scenario_id,
+            args.algorithm,
+            args.seed,
+            junction_key=args.junction,
+            gui=args.gui,
+            use_traci=not args.no_traci,
+            port=args.port,
+            demand_multiplier=args.demand_multiplier,
+            output_dir=args.output_dir,
+        )
+        summary = runner.run()
+        entry = {
+            "scenario_id": scenario_id,
+            "run_id": summary.get("run_id"),
+            "completed": summary.get("completed"),
+        }
+        results.append(entry)
+        print(json.dumps(entry, indent=2))
+        if not summary.get("completed"):
+            failures += 1
+
+    if len(results) > 1:
+        print(json.dumps({"total": len(results), "failures": failures, "results": results}, indent=2))
+
+    return 0 if failures == 0 else 1
 
 
 if __name__ == "__main__":

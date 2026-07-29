@@ -1,0 +1,79 @@
+# Table — Paired tests: Ppo Vs Fixed
+
+| Scenario | KPI | n pairs | Mean Δ | t p | Wilcoxon p | Better |
+| --- | --- | --- | --- | --- | --- | --- |
+| base_normal_1 | k1_avd | 30 | -23.748 | 0.0000 | 0.0000 | ppo |
+| base_normal_1 | k2_ql_mean | 30 | 0.000 | nan | nan | fixed |
+| base_normal_1 | k3_tp_per_hour | 30 | 24.471 | 0.0002 | 0.0003 | ppo |
+| base_normal_1 | k4_tct_mean | 30 | 0.000 | nan | nan | fixed |
+| base_normal_1 | k5_sf_mean | 30 | -0.120 | 0.0358 | 0.0016 | ppo |
+| base_normal_2 | k1_avd | 30 | 185.365 | 0.0000 | 0.0000 | fixed |
+| base_normal_2 | k2_ql_mean | 30 | 0.000 | nan | nan | fixed |
+| base_normal_2 | k3_tp_per_hour | 30 | -622.030 | 0.0000 | 0.0000 | fixed |
+| base_normal_2 | k4_tct_mean | 30 | 0.000 | nan | nan | fixed |
+| base_normal_2 | k5_sf_mean | 30 | 11.098 | 0.0000 | 0.0000 | fixed |
+| base_normal_3 | k1_avd | 30 | 248.178 | 0.0000 | 0.0000 | fixed |
+| base_normal_3 | k2_ql_mean | 30 | 0.000 | nan | nan | fixed |
+| base_normal_3 | k3_tp_per_hour | 30 | -621.977 | 0.0000 | 0.0000 | fixed |
+| base_normal_3 | k4_tct_mean | 30 | 0.000 | nan | nan | fixed |
+| base_normal_3 | k5_sf_mean | 30 | 14.504 | 0.0000 | 0.0000 | fixed |
+| base_offpeak_1 | k1_avd | 30 | -15.502 | 0.0018 | 0.0005 | ppo |
+| base_offpeak_1 | k2_ql_mean | 30 | -0.680 | 0.0000 | 0.0000 | ppo |
+| base_offpeak_1 | k3_tp_per_hour | 30 | -1.140 | 0.5389 | 0.1800 | fixed |
+| base_offpeak_1 | k4_tct_mean | 30 | -141.791 | 0.0000 | 0.0000 | ppo |
+| base_offpeak_1 | k5_sf_mean | 30 | 0.436 | 0.0001 | 0.0000 | fixed |
+| base_offpeak_2 | k1_avd | 30 | -27.730 | 0.0609 | 0.0497 | ppo |
+| base_offpeak_2 | k2_ql_mean | 30 | 0.000 | nan | nan | fixed |
+| base_offpeak_2 | k3_tp_per_hour | 30 | 5.680 | 0.0602 | 0.1414 | ppo |
+| base_offpeak_2 | k4_tct_mean | 30 | 0.000 | nan | nan | fixed |
+| base_offpeak_2 | k5_sf_mean | 30 | -0.146 | 0.5584 | 0.5425 | ppo |
+| base_peak_1 | k1_avd | 30 | 203.238 | 0.0000 | 0.0000 | fixed |
+| base_peak_1 | k2_ql_mean | 30 | 0.000 | nan | nan | fixed |
+| base_peak_1 | k3_tp_per_hour | 30 | -1407.362 | 0.0000 | 0.0000 | fixed |
+| base_peak_1 | k4_tct_mean | 30 | 0.000 | nan | nan | fixed |
+| base_peak_1 | k5_sf_mean | 30 | 7.908 | 0.0000 | 0.0000 | fixed |
+| base_peak_2 | k1_avd | 30 | -22.775 | 0.2424 | 0.2621 | ppo |
+| base_peak_2 | k2_ql_mean | 30 | 0.000 | nan | nan | fixed |
+| base_peak_2 | k3_tp_per_hour | 30 | -197.527 | 0.1270 | 0.1048 | fixed |
+| base_peak_2 | k4_tct_mean | 30 | 0.000 | nan | nan | fixed |
+| base_peak_2 | k5_sf_mean | 30 | 9.164 | 0.0000 | 0.0000 | fixed |
+
+# Table — Paired tests: Ppo Vs Actuated
+
+| Scenario | KPI | n pairs | Mean Δ | t p | Wilcoxon p | Better |
+| --- | --- | --- | --- | --- | --- | --- |
+| base_normal_1 | k1_avd | 30 | -30.951 | 0.0000 | 0.0000 | ppo |
+| base_normal_1 | k2_ql_mean | 30 | 0.000 | nan | nan | actuated |
+| base_normal_1 | k3_tp_per_hour | 30 | 155.940 | 0.0000 | 0.0000 | ppo |
+| base_normal_1 | k4_tct_mean | 30 | 0.000 | nan | nan | actuated |
+| base_normal_1 | k5_sf_mean | 30 | -0.341 | 0.0000 | 0.0000 | ppo |
+| base_normal_2 | k1_avd | 30 | -226.120 | 0.0000 | 0.0000 | ppo |
+| base_normal_2 | k2_ql_mean | 30 | 0.000 | nan | nan | actuated |
+| base_normal_2 | k3_tp_per_hour | 30 | 673.015 | 0.0000 | 0.0000 | ppo |
+| base_normal_2 | k4_tct_mean | 30 | 0.000 | nan | nan | actuated |
+| base_normal_2 | k5_sf_mean | 30 | -4.582 | 0.0000 | 0.0000 | ppo |
+| base_normal_3 | k1_avd | 30 | -10.581 | 0.5364 | 0.2988 | ppo |
+| base_normal_3 | k2_ql_mean | 30 | 0.000 | nan | nan | actuated |
+| base_normal_3 | k3_tp_per_hour | 30 | -83.456 | 0.0425 | 0.0549 | actuated |
+| base_normal_3 | k4_tct_mean | 30 | 0.000 | nan | nan | actuated |
+| base_normal_3 | k5_sf_mean | 30 | 4.104 | 0.0000 | 0.0000 | actuated |
+| base_offpeak_1 | k1_avd | 30 | -17.202 | 0.0006 | 0.0004 | ppo |
+| base_offpeak_1 | k2_ql_mean | 30 | -0.766 | 0.0000 | 0.0000 | ppo |
+| base_offpeak_1 | k3_tp_per_hour | 30 | 50.327 | 0.0000 | 0.0000 | ppo |
+| base_offpeak_1 | k4_tct_mean | 30 | -85.594 | 0.0085 | 0.0058 | ppo |
+| base_offpeak_1 | k5_sf_mean | 30 | 0.279 | 0.0045 | 0.0001 | actuated |
+| base_offpeak_2 | k1_avd | 30 | 14.450 | 0.2572 | 0.5561 | actuated |
+| base_offpeak_2 | k2_ql_mean | 30 | 0.000 | nan | nan | actuated |
+| base_offpeak_2 | k3_tp_per_hour | 30 | 1.313 | 0.5967 | 0.5715 | ppo |
+| base_offpeak_2 | k4_tct_mean | 30 | 0.000 | nan | nan | actuated |
+| base_offpeak_2 | k5_sf_mean | 30 | 0.751 | 0.0021 | 0.0017 | actuated |
+| base_peak_1 | k1_avd | 30 | 154.663 | 0.0000 | 0.0000 | actuated |
+| base_peak_1 | k2_ql_mean | 30 | 0.000 | nan | nan | actuated |
+| base_peak_1 | k3_tp_per_hour | 30 | -248.918 | 0.0053 | 0.0040 | actuated |
+| base_peak_1 | k4_tct_mean | 30 | 0.000 | nan | nan | actuated |
+| base_peak_1 | k5_sf_mean | 30 | 13.845 | 0.0000 | 0.0000 | actuated |
+| base_peak_2 | k1_avd | 30 | -80.383 | 0.0001 | 0.0001 | ppo |
+| base_peak_2 | k2_ql_mean | 30 | 0.000 | nan | nan | actuated |
+| base_peak_2 | k3_tp_per_hour | 30 | -135.669 | 0.2024 | 0.2621 | actuated |
+| base_peak_2 | k4_tct_mean | 30 | 0.000 | nan | nan | actuated |
+| base_peak_2 | k5_sf_mean | 30 | 6.482 | 0.0000 | 0.0000 | actuated |

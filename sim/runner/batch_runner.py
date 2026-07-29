@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from sim.algorithms.ppo_junction_profile import PPO_JUNCTION_KEYS
+from sim.cli_scenarios import add_scenario_arguments, resolve_scenario_ids_from_args
 from sim.runner.sim_runner import SimRunner, _PROJECT_ROOT, _load_scenario_dict
 
 logger = logging.getLogger(__name__)
@@ -43,7 +44,10 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Run SimRunner in a loop over seeds (and optional algorithms).",
     )
-    parser.add_argument("--scenario", type=str, required=True, help="Scenario id (e.g. base_normal_2)")
+    add_scenario_arguments(
+        parser,
+        scenario_help="Scenario id (e.g. base_normal_2); use with or instead of --scenarios",
+    )
     parser.add_argument(
         "--algorithm",
         type=str,
@@ -99,24 +103,43 @@ def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
     algorithms = args.algorithms or ["fixed"]
 
-    scenario = _load_scenario_dict(_PROJECT_ROOT, args.scenario)
-    seed_list = resolve_seeds(
-        scenario,
-        seeds=_parse_seed_list(args.seeds) if args.seeds else None,
-        seed_start=args.seed_start,
-        seed_count=args.seed_count,
-    )
+    try:
+        scenario_ids = resolve_scenario_ids_from_args(args)
+    except ValueError as e:
+        print(str(e), file=sys.stderr)
+        return 2
 
-    plan: list[tuple[str, str, int]] = [
-        (args.scenario, algo, seed) for algo in algorithms for seed in seed_list
-    ]
+    explicit_seeds = _parse_seed_list(args.seeds) if args.seeds else None
+    plan: list[tuple[str, str, int]] = []
+    seeds_by_scenario: dict[str, list[int]] = {}
+    for scenario_id in scenario_ids:
+        scenario = _load_scenario_dict(_PROJECT_ROOT, scenario_id)
+        seed_list = resolve_seeds(
+            scenario,
+            seeds=explicit_seeds,
+            seed_start=args.seed_start,
+            seed_count=args.seed_count,
+        )
+        seeds_by_scenario[scenario_id] = seed_list
+        for algo in algorithms:
+            for seed in seed_list:
+                plan.append((scenario_id, algo, seed))
+
     total = len(plan)
-    print(
-        f"Batch: scenario={args.scenario} algorithms={algorithms} "
-        f"seeds={seed_list[0]}..{seed_list[-1]} ({len(seed_list)} seeds) "
-        f"-> {total} run(s)",
-        flush=True,
-    )
+    if len(scenario_ids) == 1:
+        only_seeds = seeds_by_scenario[scenario_ids[0]]
+        print(
+            f"Batch: scenario={scenario_ids[0]} algorithms={algorithms} "
+            f"seeds={only_seeds[0]}..{only_seeds[-1]} ({len(only_seeds)} seeds) "
+            f"-> {total} run(s)",
+            flush=True,
+        )
+    else:
+        print(
+            f"Batch: scenarios={scenario_ids} algorithms={algorithms} "
+            f"-> {total} run(s)",
+            flush=True,
+        )
 
     if args.dry_run:
         for i, (sc, algo, seed) in enumerate(plan, start=1):
@@ -169,12 +192,13 @@ def main(argv: list[str] | None = None) -> int:
     if manifest_path is None:
         ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         out_dir = args.output_dir or (_PROJECT_ROOT / "data" / "generated")
-        manifest_path = out_dir / f"{args.scenario}_batch_{ts}.json"
+        label = scenario_ids[0] if len(scenario_ids) == 1 else f"multi_{len(scenario_ids)}_scenarios"
+        manifest_path = out_dir / f"{label}_batch_{ts}.json"
 
     manifest = {
-        "scenario_id": args.scenario,
+        "scenario_ids": scenario_ids,
         "algorithms": algorithms,
-        "seeds": seed_list,
+        "seeds_by_scenario": seeds_by_scenario,
         "started_at": started_at,
         "finished_at": datetime.now(timezone.utc).isoformat(),
         "total_planned": total,
